@@ -55,17 +55,18 @@ void main() {
  * member-region nodes alongside the champagne-gold historical tour footprints.
  */
 export class TourGlobe {
-  constructor(canvas, footprintLocations, memberLocations = [], onSelect = null) {
+  constructor(canvas, footprintLocations, memberLocations = [], formerLocations = [], onSelect = null) {
     this.canvas = canvas;
     this.footprints = footprintLocations;
     this.members = memberLocations;
-    this.allLocations = [...footprintLocations, ...memberLocations];
+    this.former = formerLocations;
+    this.allLocations = [...footprintLocations, ...memberLocations, ...formerLocations];
     this.onSelect = onSelect;
     this.supported = false;
     this.disposed = false;
     this.focusId = null;
-    this.filter = 'all'; // 'all' | 'footprint' | 'member'
-    this.rotation = { lon: 98, lat: 24 };
+    this.filter = 'all'; // 'all' | 'footprint' | 'member' | 'former'
+    this.rotation = { lon: 108, lat: 20 };
     this.vel = { lon: 0, lat: 0 };
     this.dragging = false;
     this.lastPointer = { x: 0, y: 0 };
@@ -169,15 +170,27 @@ export class TourGlobe {
         new THREE.LineSegments(coastGeo, new THREE.LineBasicMaterial({ color: 0xbdebd8, transparent: true, opacity: 0.72 }))
       );
 
-      // Golden great-circle arcs connecting early tour footprints
-      [[0, 1], [1, 2], [2, 0]].forEach(([i, j]) => {
-        const start = latLonToVec3(footprintLocations[i].lon, footprintLocations[i].lat, 1.515);
-        const end = latLonToVec3(footprintLocations[j].lon, footprintLocations[j].lat, 1.515);
-        const mid = start.clone().add(end).multiplyScalar(0.5).normalize().multiplyScalar(1.92);
+      // Golden great-circle arcs connecting the 5 early tour footprints
+      const fpById = new Map(footprintLocations.map((l) => [l.id, l]));
+      [
+        ['tw-fp', 'my-fp'],
+        ['my-fp', 'thailand'],
+        ['thailand', 'germany'],
+        ['germany', 'russia'],
+        ['tw-fp', 'germany'],
+      ].forEach(([aId, bId]) => {
+        const aLoc = fpById.get(aId);
+        const bLoc = fpById.get(bId);
+        if (!aLoc || !bLoc) return;
+        const start = latLonToVec3(aLoc.lon, aLoc.lat, 1.515);
+        const end = latLonToVec3(bLoc.lon, bLoc.lat, 1.515);
+        const dist = start.distanceTo(end);
+        const midHeight = 1.66 + Math.min(0.42, dist * 0.16);
+        const mid = start.clone().add(end).multiplyScalar(0.5).normalize().multiplyScalar(midHeight);
         const curve = new THREE.QuadraticBezierCurve3(start, mid, end);
         const line = new THREE.Line(
           new THREE.BufferGeometry().setFromPoints(curve.getPoints(48)),
-          new THREE.LineBasicMaterial({ color: 0xe8c78a, transparent: true, opacity: 0.65 })
+          new THREE.LineBasicMaterial({ color: 0xe8c78a, transparent: true, opacity: 0.58 })
         );
         this.globeGroup.add(line);
         this.arcLines.push(line);
@@ -187,14 +200,14 @@ export class TourGlobe {
       footprintLocations.forEach((loc, idx) => {
         this.addMarker(loc, {
           color: 0xf2d194,
-          coreRadius: 0.046,
-          ringInner: 0.068,
-          ringOuter: 0.098,
-          phase: idx * 1.4,
+          coreRadius: 0.044,
+          ringInner: 0.064,
+          ringOuter: 0.094,
+          phase: idx * 1.2,
         });
       });
 
-      // Softly glowing celadon-jade micro-beacons for schematic member regions
+      // Softly glowing celadon-jade micro-beacons for current member regions
       memberLocations.forEach((loc, idx) => {
         this.addMarker(loc, {
           color: 0x8fffe4,
@@ -202,6 +215,17 @@ export class TourGlobe {
           ringInner: 0.044,
           ringOuter: 0.066,
           phase: idx * 0.9 + 0.5,
+        });
+      });
+
+      // Delicate starlight-lavender micro-beacons for earlier/former member regions
+      formerLocations.forEach((loc, idx) => {
+        this.addMarker(loc, {
+          color: 0xc8b8ff,
+          coreRadius: 0.026,
+          ringInner: 0.042,
+          ringOuter: 0.064,
+          phase: idx * 1.1 + 1.2,
         });
       });
 
@@ -244,7 +268,7 @@ export class TourGlobe {
       m.group.visible = mode === 'all' || m.loc.kind === mode;
     });
     this.arcLines.forEach((line) => {
-      line.visible = mode !== 'member';
+      line.visible = mode === 'all' || mode === 'footprint';
     });
   }
 

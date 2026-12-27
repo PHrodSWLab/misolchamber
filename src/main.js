@@ -7,11 +7,13 @@ import anime from 'animejs';
 import {
   REALMS,
   VOICES,
+  VOICE_FAMILIES,
   PERFORMANCES,
   PROJECTS,
   CONSTELLATION_NODES,
   GLOBE_LOCATIONS,
   MEMBER_REGIONS,
+  FORMER_MEMBER_REGIONS,
   CONTACT_DRAFTS,
   PRELUDE_SCORE,
   HALL_IMAGE,
@@ -847,10 +849,14 @@ function selectVoice(idx, audition = false) {
   const v = VOICES[idx];
   const vDict = tr().voices;
   const vLoc = vDict?.items?.[idx] || v;
-  $$('#chairTabs button').forEach((b, i) => b.classList.toggle('active', i === idx));
+  $$('#chairTabs button[data-voice-idx]').forEach((b) => {
+    b.classList.toggle('active', Number(b.dataset.voiceIdx) === idx);
+  });
 
   const auditionText = (vDict?.auditionBtn || '試聽{name}單音 ♪').replace('{name}', vLoc.name);
   const soloText = (vDict?.soloBtn || '至總譜獨奏{name} ↑').replace('{name}', vLoc.name);
+  const canAudition = Boolean(v.audioPart);
+  const canSolo = Boolean(v.scorePartId);
 
   const bio = $('#voiceBio');
   bio.innerHTML = `
@@ -862,21 +868,29 @@ function selectVoice(idx, audition = false) {
     <p class="voice-tip">${escapeHtml(vLoc.tip)}</p>
     <span class="voice-ring-badge">✧ ${escapeHtml(vLoc.ringHint)}</span>
     ${
-      idx > 0
+      canAudition || canSolo
         ? `<div class="voice-actions">
-            <button type="button" class="text-link" id="auditionVoiceBtn">${escapeHtml(auditionText)}</button>
-            <button type="button" class="text-link" id="isolateVoiceBtn">${escapeHtml(soloText)}</button>
+            ${canAudition ? `<button type="button" class="text-link" id="auditionVoiceBtn">${escapeHtml(auditionText)}</button>` : ''}
+            ${canSolo ? `<button type="button" class="text-link" id="isolateVoiceBtn">${escapeHtml(soloText)}</button>` : ''}
           </div>`
         : ''
     }
   `;
 
-  if (idx > 0) {
-    const partId = PRELUDE_SCORE.partMeta[idx - 1]?.id;
-    const demoMidi = [74, 69, 60, 50][idx - 1] || 60;
-    $('#auditionVoiceBtn')?.addEventListener('click', () => audio.previewNote(partId, demoMidi, 1.6));
+  const triggerAudition = () => {
+    if (v.audioPart === 'glass') {
+      audio.playRealmChord(['D4', 'A4', 'E5', 'F5']);
+    } else if (v.audioPart && v.demoMidi) {
+      audio.previewNote(v.audioPart, v.demoMidi, 1.55);
+    }
+  };
+
+  if (canAudition) {
+    $('#auditionVoiceBtn')?.addEventListener('click', triggerAudition);
+  }
+  if (canSolo) {
     $('#isolateVoiceBtn')?.addEventListener('click', () => {
-      audio.soloPart(partId);
+      audio.soloPart(v.scorePartId);
       $$('#partToggles .v12-part-btn').forEach((b) => b.classList.toggle('muted', audio.mutedParts.has(b.dataset.part)));
       verovioApi?.setMutedParts(audio.mutedParts);
       $('#desk').scrollIntoView({ behavior: 'smooth' });
@@ -887,18 +901,14 @@ function selectVoice(idx, audition = false) {
   stage3d?.selectVoice(idx);
   buildSeatingSvg($('#seatSvg'), VOICES, idx, audio.voiceLevels);
 
-  if (audition && idx > 0) {
-    const partId = PRELUDE_SCORE.partMeta[idx - 1]?.id;
-    const demoMidi = [74, 69, 60, 50][idx - 1] || 60;
-    audio.previewNote(partId, demoMidi, 1.5);
-  }
+  if (audition && canAudition) triggerAudition();
   if (!isLightMode) {
     anime({
       targets: bio.children,
       opacity: [0, 1],
       translateY: [8, 0],
-      delay: anime.stagger(40),
-      duration: 420,
+      delay: anime.stagger(35),
+      duration: 380,
       easing: 'easeOutCubic',
     });
   }
@@ -906,12 +916,45 @@ function selectVoice(idx, audition = false) {
 
 function initVoices() {
   const wrap = $('#chairTabs');
-  VOICES.forEach((v, i) => {
+  wrap.classList.add('chair-groups');
+  wrap.replaceChildren();
+
+  const makeVoiceBtn = (v, i) => {
     const btn = document.createElement('button');
     btn.type = 'button';
+    btn.dataset.voiceIdx = String(i);
     btn.textContent = tr().voices?.items?.[i]?.name || v.name;
-    btn.addEventListener('click', () => selectVoice(i, i > 0));
-    wrap.appendChild(btn);
+    btn.addEventListener('click', () => selectVoice(i, Boolean(v.audioPart)));
+    return btn;
+  };
+
+  // Conductor row
+  const condRow = document.createElement('div');
+  condRow.className = 'chair-group';
+  const condLabel = document.createElement('span');
+  condLabel.className = 'chair-family-label';
+  condLabel.textContent = 'Podium';
+  const condPills = document.createElement('div');
+  condPills.className = 'chair-pills';
+  condPills.appendChild(makeVoiceBtn(VOICES[0], 0));
+  condRow.append(condLabel, condPills);
+  wrap.appendChild(condRow);
+
+  // Full Symphony family rows
+  VOICE_FAMILIES.forEach((fam) => {
+    const row = document.createElement('div');
+    row.className = 'chair-group';
+    const label = document.createElement('span');
+    label.className = 'chair-family-label';
+    label.dataset.familyId = fam.id;
+    label.textContent = tr().voices?.families?.[fam.id] || fam.label;
+    const pills = document.createElement('div');
+    pills.className = 'chair-pills';
+    VOICES.forEach((v, i) => {
+      if (v.family === fam.id) pills.appendChild(makeVoiceBtn(v, i));
+    });
+    row.append(label, pills);
+    wrap.appendChild(row);
   });
 
   const stageWrap = $('#stage3dWrap');
@@ -1038,7 +1081,7 @@ function initConstellation() {
     if (!globePromise) {
       globePromise = import('./webgl/tourGlobe.js')
         .then(({ TourGlobe }) => {
-          globe = new TourGlobe(globeCanvas, GLOBE_LOCATIONS, MEMBER_REGIONS);
+          globe = new TourGlobe(globeCanvas, GLOBE_LOCATIONS, MEMBER_REGIONS, FORMER_MEMBER_REGIONS);
           if (!globe.supported) {
             globeCanvas.parentElement.classList.add('is-fallback');
           } else {
@@ -1057,13 +1100,13 @@ function initConstellation() {
     return globePromise;
   };
 
-  const allGlobeLocs = [...GLOBE_LOCATIONS, ...MEMBER_REGIONS];
+  const allGlobeLocs = [...GLOBE_LOCATIONS, ...MEMBER_REGIONS, ...FORMER_MEMBER_REGIONS];
   const renderFallback = () => {
     renderFallbackGlobe($('#globeFallback'), allGlobeLocs, fallbackGlobeState.focus, fallbackGlobeState.lon, fallbackGlobeState.lat);
   };
   renderFallback();
 
-  const selectGlobeLoc = (loc, locLabel, isMember) => {
+  const selectGlobeLoc = (loc, locLabel, kind) => {
     fallbackGlobeState.focus = allGlobeLocs.indexOf(loc);
     fallbackGlobeState.lon = loc.lon;
     fallbackGlobeState.lat = loc.lat;
@@ -1073,7 +1116,8 @@ function initConstellation() {
       $('#atlasInfo').textContent = loc.detail;
     } else {
       const f = tr().friends;
-      $('#atlasInfo').textContent = `${locLabel} (${loc.latin}) — ${isMember ? f.memberLabel : f.cityLabel}`;
+      const groupText = kind === 'former' ? f.formerLabel : kind === 'member' ? f.memberLabel : f.cityLabel;
+      $('#atlasInfo').textContent = `${locLabel} (${loc.latin}) — ${groupText}`;
     }
     if (globe) globe.focusById(loc.id);
     else ensureGlobe();
@@ -1086,7 +1130,7 @@ function initConstellation() {
     btn.className = 'city-btn';
     btn.dataset.id = loc.id;
     btn.textContent = tr().friends?.cities?.[idx] || loc.name;
-    btn.addEventListener('click', () => selectGlobeLoc(loc, tr().friends?.cities?.[idx] || loc.name, false));
+    btn.addEventListener('click', () => selectGlobeLoc(loc, tr().friends?.cities?.[idx] || loc.name, 'footprint'));
     $('#globeCityButtons').appendChild(btn);
   });
 
@@ -1096,8 +1140,18 @@ function initConstellation() {
     btn.className = 'city-btn is-member';
     btn.dataset.id = loc.id;
     btn.textContent = tr().friends?.members?.[idx] || loc.name;
-    btn.addEventListener('click', () => selectGlobeLoc(loc, tr().friends?.members?.[idx] || loc.name, true));
+    btn.addEventListener('click', () => selectGlobeLoc(loc, tr().friends?.members?.[idx] || loc.name, 'member'));
     $('#globeMemberButtons').appendChild(btn);
+  });
+
+  FORMER_MEMBER_REGIONS.forEach((loc, idx) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'city-btn is-former';
+    btn.dataset.id = loc.id;
+    btn.textContent = tr().friends?.former?.[idx] || loc.name;
+    btn.addEventListener('click', () => selectGlobeLoc(loc, tr().friends?.former?.[idx] || loc.name, 'former'));
+    $('#globeFormerButtons')?.appendChild(btn);
   });
 
   $$('.legend-btn').forEach((btn) => {
@@ -1154,11 +1208,14 @@ function initConstellation() {
     if (legendBtns[0] && f.legend?.[0]) legendBtns[0].textContent = f.legend[0];
     if (legendBtns[1] && f.legend?.[1]) legendBtns[1].innerHTML = `<i class="dot-gold"></i> ${escapeHtml(f.legend[1])}`;
     if (legendBtns[2] && f.legend?.[2]) legendBtns[2].innerHTML = `<i class="dot-jade"></i> ${escapeHtml(f.legend[2])}`;
+    if (legendBtns[3] && f.legend?.[3]) legendBtns[3].innerHTML = `<i class="dot-lavender"></i> ${escapeHtml(f.legend[3])}`;
     const cityLabels = $$('#globeControls .city-label');
     if (cityLabels[0]) cityLabels[0].textContent = f.cityLabel;
     if (cityLabels[1]) cityLabels[1].textContent = f.memberLabel;
+    if (cityLabels[2]) cityLabels[2].textContent = f.formerLabel;
     $$('#globeCityButtons .city-btn').forEach((b, i) => { if (f.cities?.[i]) b.textContent = f.cities[i]; });
     $$('#globeMemberButtons .city-btn').forEach((b, i) => { if (f.members?.[i]) b.textContent = f.members[i]; });
+    $$('#globeFormerButtons .city-btn').forEach((b, i) => { if (f.former?.[i]) b.textContent = f.former[i]; });
     $$('#nebulaLabels .nebula-node-btn').forEach((b, i) => { if (f.nodes?.[i]?.name) b.textContent = f.nodes[i].name; });
     $$('#starNodes .star-node').forEach((b, i) => { if (f.nodes?.[i]?.name) b.textContent = f.nodes[i].name; });
   };
@@ -1621,8 +1678,22 @@ function applyLanguage(lang) {
   setText('#voices .body-prose', d.voices.prose);
   setText('#voices .stage-frame-top span:last-child', d.voices.stageHint);
   setText('#voices .stage-frame-bottom small', d.voices.stageNote);
-  $$('#chairTabs button').forEach((b, i) => { if (d.voices.items?.[i]?.name) b.textContent = d.voices.items[i].name; });
-  $$('#stage3dLabels .stage3d-label span').forEach((sp, i) => { if (d.voices.items?.[i]?.name) sp.textContent = d.voices.items[i].name; });
+  $$('#chairTabs .chair-family-label[data-family-id]').forEach((el) => {
+    const famLabel = d.voices.families?.[el.dataset.familyId];
+    if (famLabel) el.textContent = famLabel;
+  });
+  $$('#chairTabs button[data-voice-idx]').forEach((b) => {
+    const i = Number(b.dataset.voiceIdx);
+    if (d.voices.items?.[i]?.name) b.textContent = d.voices.items[i].name;
+  });
+  $$('#stage3dLabels .stage3d-label').forEach((btn, i) => {
+    const locName = d.voices.items?.[i]?.name;
+    if (!locName) return;
+    const sp = btn.querySelector('span');
+    if (sp) sp.textContent = locName;
+    btn.title = locName;
+    btn.setAttribute('aria-label', locName);
+  });
   selectVoice(activeChair, false);
 
   // 04 / Projects

@@ -1,6 +1,6 @@
 # 迷獸室內樂團 · MISOL Chamber Orchestra
 
-Official website of **MISOL Chamber Orchestra (迷獸室內樂團)** — founded June 28, 2016 by Sirius Navis (天狼納維斯).
+Official website of **MISOL Chamber Orchestra (迷獸室內樂團)** — founded June 28, 2016 by Navisk Skywoofer (天狼納維斯).
 
 Marking 10 continuous years (2016–2026) with a permanent organizational structure and **70 resident members**, performing both inside and outside the furry fandom.
 

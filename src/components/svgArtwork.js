@@ -124,15 +124,22 @@ export function renderFallbackGlobe(svgEl, locations, focusIdx, lon = 95, lat = 
   for (let a = -180; a < 180; a += 30) trace((i) => [a, i / 2]);
 
   const labelOffset = {
-    thailand: [-26, -11, 'end'],
+    'tw-fp': [16, -6, 'start'],
+    'my-fp': [-12, 8, 'end'],
+    thailand: [-18, -11, 'end'],
     germany: [10, -14, 'start'],
     russia: [0, -13, 'middle'],
-    tw: [16, -5, 'start'],
-    hk: [-14, 15, 'end'],
-    my: [-14, 4, 'end'],
-    sg: [14, 18, 'start'],
-    jp: [14, -10, 'start'],
-    gb: [-12, 16, 'end'],
+    tw: [16, 12, 'start'],
+    cn: [0, -12, 'middle'],
+    hk: [-12, 16, 'end'],
+    my: [12, 14, 'start'],
+    id: [10, 14, 'start'],
+    gb: [-12, 14, 'end'],
+    kr: [12, -8, 'start'],
+    'us-former': [0, -12, 'middle'],
+    'fr-former': [-12, 12, 'end'],
+    'de-former': [14, 12, 'start'],
+    'th-former': [12, -8, 'start'],
   };
   const markers = locations
     .map((loc, i) => {
@@ -140,14 +147,15 @@ export function renderFallbackGlobe(svgEl, locations, focusIdx, lon = 95, lat = 
       if (z < 0) return '';
       const active = i === focusIdx;
       const isMember = loc.kind === 'member';
+      const isFormer = loc.kind === 'former';
       const [dx, dy, anchor] = labelOffset[loc.id] || [0, -13, 'middle'];
-      const color = active ? '#9bffeb' : isMember ? '#8fffe4' : '#f2d194';
-      const showLabel = !isMember || active || ['tw', 'my', 'sg', 'jp', 'gb', 'hk'].includes(loc.id);
+      const color = active ? '#9bffeb' : isFormer ? '#c8b8ff' : isMember ? '#8fffe4' : '#f2d194';
+      const showLabel = !isMember && !isFormer || active || ['tw', 'cn', 'my', 'id', 'kr', 'gb', 'us-former', 'fr-former'].includes(loc.id);
       return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})" fill="${color}">
-        <circle r="${isMember ? 8 : 11}" opacity="0.22"/><circle r="${isMember ? 3 : 4}"/>
+        <circle r="${isMember || isFormer ? 8 : 11}" opacity="0.22"/><circle r="${isMember || isFormer ? 3 : 4}"/>
         ${
           showLabel
-            ? `<text x="${dx}" y="${dy}" text-anchor="${anchor}" font-size="${isMember ? 11 : 12.5}" font-family="'Noto Serif TC',serif" style="paint-order:stroke fill;stroke:#061320;stroke-width:3.5px;stroke-linejoin:round">${escapeHtml(loc.name)}</text>`
+            ? `<text x="${dx}" y="${dy}" text-anchor="${anchor}" font-size="${isMember || isFormer ? 10.5 : 12}" font-family="'Noto Serif TC',serif" style="paint-order:stroke fill;stroke:#061320;stroke-width:3.5px;stroke-linejoin:round">${escapeHtml(loc.name)}</text>`
             : ''
         }
       </g>`;
@@ -170,36 +178,33 @@ export function renderFallbackGlobe(svgEl, locations, focusIdx, lon = 95, lat = 
 }
 
 /**
- * Renders the refined chamber orchestra stage seating diagram SVG with glowing acoustic arcs.
+ * Renders the full symphony orchestra SVG fallback seating diagram with acoustic arcs.
  */
 export function buildSeatingSvg(svgEl, voices, activeIndex, voiceLevels = [0, 0, 0, 0]) {
-  const arcs = [94, 148, 202]
+  const arcs = [94, 148, 206]
     .map(
       (r, idx) =>
-        `<path class="seat-arc" d="M${250 - r} 236 a${r} ${r} 0 0 1 ${2 * r} 0" fill="none" stroke="#c9ad78" stroke-opacity="${0.4 - idx * 0.08}" stroke-width="${idx === 0 ? 1.0 : 0.75}" stroke-dasharray="${idx === 2 ? '3 6' : 'none'}"/>`
+        `<path class="seat-arc" d="M${250 - r} 244 a${r} ${r} 0 0 1 ${2 * r} 0" fill="none" stroke="#c9ad78" stroke-opacity="${0.4 - idx * 0.08}" stroke-width="${idx === 0 ? 1.0 : 0.75}" stroke-dasharray="${idx === 2 ? '3 6' : 'none'}"/>`
     )
     .join('');
 
-  // Subtle floor concentric timber lines below conductor podium
   const stageBase = `
-    <ellipse cx="250" cy="242" rx="224" ry="22" fill="rgba(222,193,142,0.035)" stroke="#dec18e" stroke-opacity="0.16" stroke-width="0.75"/>
-    <path d="M250 242 L250 56 M250 242 L120 174 M250 242 L250 148 M250 242 L380 174" stroke="#dec18e" stroke-opacity="0.12" stroke-width="0.7" stroke-dasharray="2 5"/>
+    <ellipse cx="250" cy="248" rx="224" ry="20" fill="rgba(222,193,142,0.035)" stroke="#dec18e" stroke-opacity="0.16" stroke-width="0.75"/>
   `;
 
   const seats = voices
     .map((v, j) => {
       const [x, y] = v.seat;
-      const clampedY = j === 0 ? 242 : y - 8;
       const isSelected = activeIndex === j;
-      const level = j > 0 ? voiceLevels[j - 1] || 0 : 0;
+      const vIdx = v.scoreVoiceIdx ?? -1;
+      const level = vIdx >= 0 ? voiceLevels[vIdx] || 0 : 0;
       const color = isSelected ? '#95f5e6' : '#e2c590';
-      const pulseR = 20 + level * 16 + (isSelected ? 6 : 0);
-      return `<g class="seat-node" data-seat="${j}" transform="translate(${x} ${clampedY})" style="cursor:pointer" role="button" tabindex="0" aria-label="選擇${escapeHtml(v.name)}">
-        <circle class="seat-halo" r="${pulseR.toFixed(1)}" fill="${color}" fill-opacity="${(isSelected ? 0.14 : 0.05 + level * 0.14).toFixed(2)}" stroke="${color}" stroke-opacity="${isSelected ? 0.85 : 0.35}" stroke-width="${isSelected ? 1.3 : 0.8}"/>
-        <circle r="${isSelected ? 7.2 : 5.2}" fill="${color}"/>
-        ${isSelected ? `<circle r="12.5" fill="none" stroke="${color}" stroke-opacity="0.55" stroke-width="0.8"/>` : ''}
-        <text y="${j === 0 ? 37 : 38}" text-anchor="middle" fill="${isSelected ? '#eafffb' : '#ebd5a7'}" font-size="13.5" font-family="'Noto Serif TC','Songti TC',serif" letter-spacing="0.15em" style="paint-order:stroke fill;stroke:#06121b;stroke-width:5px;stroke-linejoin:round">${escapeHtml(v.name)}</text>
-        ${j > 0 ? `<text y="53" text-anchor="middle" fill="#90b2b5" font-size="10" font-family="Georgia,serif" letter-spacing="0.11em" style="paint-order:stroke fill;stroke:#06121b;stroke-width:4px;stroke-linejoin:round">${escapeHtml(v.latin)}</text>` : ''}
+      const pulseR = 14 + level * 12 + (isSelected ? 5 : 0);
+      const label = isSelected ? v.name : v.short || v.name;
+      return `<g class="seat-node" data-seat="${j}" transform="translate(${x} ${y})" style="cursor:pointer" role="button" tabindex="0" aria-label="選擇${escapeHtml(v.name)}">
+        <circle class="seat-halo" r="${pulseR.toFixed(1)}" fill="${color}" fill-opacity="${(isSelected ? 0.16 : 0.05 + level * 0.14).toFixed(2)}" stroke="${color}" stroke-opacity="${isSelected ? 0.85 : 0.35}" stroke-width="${isSelected ? 1.3 : 0.8}"/>
+        <circle r="${isSelected ? 6.2 : 4.2}" fill="${color}"/>
+        <text y="${j === 0 ? 22 : 20}" text-anchor="middle" fill="${isSelected ? '#eafffb' : '#ebd5a7'}" font-size="${isSelected ? 11.5 : 9.5}" font-family="Georgia,'Noto Serif TC',serif" letter-spacing="0.08em" style="paint-order:stroke fill;stroke:#06121b;stroke-width:4px;stroke-linejoin:round">${escapeHtml(label)}</text>
       </g>`;
     })
     .join('');

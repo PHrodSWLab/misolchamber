@@ -76,27 +76,27 @@ export class OrchestraStage3D {
       this.camera = new THREE.PerspectiveCamera(34, 1.45, 0.1, 60);
 
       this.root = new THREE.Group();
-      this.root.position.set(0, -0.45, 0.8);
+      this.root.position.set(0, -0.58, 1.38);
       this.scene.add(this.root);
 
       // Clean architectural studio lighting
-      this.scene.add(new THREE.AmbientLight(0x52737c, 1.05));
-      const key = new THREE.DirectionalLight(0xfff1d8, 2.2);
-      key.position.set(-4.5, 9, 5.5);
-      const fill = new THREE.DirectionalLight(0x88e6d8, 0.9);
-      fill.position.set(6, 5, -3);
-      const back = new THREE.DirectionalLight(0xd9b677, 0.65);
-      back.position.set(0, 4, -8);
+      this.scene.add(new THREE.AmbientLight(0x567882, 1.12));
+      const key = new THREE.DirectionalLight(0xfff1d8, 2.35);
+      key.position.set(-5, 11, 6);
+      const fill = new THREE.DirectionalLight(0x88e6d8, 0.95);
+      fill.position.set(6.5, 6, -3);
+      const back = new THREE.DirectionalLight(0xd9b677, 0.72);
+      back.position.set(0, 5, -9.5);
       this.scene.add(key, fill, back);
 
-      // Front semicircular dark slate/oak STAGE apron
+      // Front semicircular dark slate/oak conductor apron
       const apronShape = new THREE.Shape();
-      apronShape.absarc(0, 0, 1.88, Math.PI, 0, true);
-      apronShape.lineTo(1.88, -0.35);
-      apronShape.lineTo(-1.88, -0.35);
+      apronShape.absarc(0, 0, 1.72, Math.PI, 0, true);
+      apronShape.lineTo(1.72, -0.34);
+      apronShape.lineTo(-1.72, -0.34);
       apronShape.closePath();
       const apronGeo = new THREE.ExtrudeGeometry(apronShape, {
-        depth: 0.18,
+        depth: 0.16,
         bevelEnabled: true,
         bevelSize: 0.03,
         bevelThickness: 0.03,
@@ -105,57 +105,83 @@ export class OrchestraStage3D {
       apronGeo.rotateX(-Math.PI / 2);
       const apron = new THREE.Mesh(
         apronGeo,
-        new THREE.MeshStandardMaterial({ color: 0x0e232e, roughness: 0.55, metalness: 0.25 })
+        new THREE.MeshStandardMaterial({ color: 0x0d212c, roughness: 0.54, metalness: 0.25 })
       );
       this.root.add(apron);
 
-      // Subtle brass stage trim arc
-      const stageTrim = new THREE.Mesh(
-        new THREE.TorusGeometry(1.88, 0.02, 10, 64, Math.PI),
-        new THREE.MeshStandardMaterial({ color: 0xdec18e, roughness: 0.35, metalness: 0.78 })
-      );
-      stageTrim.rotation.x = Math.PI / 2;
-      stageTrim.rotation.z = Math.PI;
-      stageTrim.position.y = 0.22;
-      this.root.add(stageTrim);
+      // Concentric brass acoustic stage trim arcs (podium apron + riser steps)
+      const trimMat = new THREE.MeshStandardMaterial({ color: 0xdec18e, roughness: 0.35, metalness: 0.78 });
+      [
+        { r: 1.72, y: 0.2, tube: 0.018 },
+        { r: 2.7, y: 0.52, tube: 0.011 },
+        { r: 4.06, y: 1.04, tube: 0.01 },
+      ].forEach((arc) => {
+        const trim = new THREE.Mesh(new THREE.TorusGeometry(arc.r, arc.tube, 8, 72, Math.PI), trimMat);
+        trim.rotation.x = Math.PI / 2;
+        trim.rotation.z = Math.PI;
+        trim.position.y = arc.y;
+        this.root.add(trim);
+      });
 
-      // Quiet architectural outer balcony/hall silhouette blocks (like reference image_2 flanking blocks)
+      // Quiet architectural outer acoustic shell gallery framing the symphony semicircle
       const hallMat = new THREE.MeshStandardMaterial({
-        color: 0x102833,
-        roughness: 0.62,
+        color: 0x0f2530,
+        roughness: 0.65,
         metalness: 0.18,
         transparent: true,
-        opacity: 0.58,
+        opacity: 0.52,
       });
       [
-        { r1: 3.72, r2: 4.55, a1: 2.38, a2: 3.06, h: 1.45 }, // outer left gallery
-        { r1: 3.72, r2: 4.65, a1: 1.88, a2: 2.32, h: 1.78 }, // mid-left gallery
-        { r1: 3.85, r2: 4.75, a1: 1.15, a2: 1.82, h: 1.98 }, // rear upper gallery
-        { r1: 3.72, r2: 4.55, a1: 0.08, a2: 0.72, h: 1.38 }, // outer right gallery
+        { r1: 4.94, r2: 5.45, a1: 2.38, a2: 3.08, h: 1.85 },
+        { r1: 4.94, r2: 5.48, a1: 1.56, a2: 2.34, h: 2.18 },
+        { r1: 4.94, r2: 5.48, a1: 0.76, a2: 1.52, h: 2.18 },
+        { r1: 4.94, r2: 5.45, a1: 0.06, a2: 0.72, h: 1.85 },
       ].forEach((b) => {
-        const mesh = new THREE.Mesh(createWedgeGeometry(b.r1, b.r2, b.a1, b.a2, b.h, 0.03), hallMat);
+        const mesh = new THREE.Mesh(createWedgeGeometry(b.r1, b.r2, b.a1, b.a2, b.h, 0.028), hallMat);
         mesh.position.y = 0.0;
         this.root.add(mesh);
       });
 
-      // Curated museum palette for the 5 sculptural voice wedges:
-      // 0: Conductor, 1: Flute, 2: Violin, 3: Viola, 4: Cello
+      // Full Symphony Orchestra 15-section layout (aligned 1:1 with VOICES indices in misolData.js):
+      // 0: Conductor | 1: Vln I | 2: Vln II | 3: Viola | 4: Cello | 5: Double Bass
+      // 6: Harp/Piano | 7: Flute | 8: Oboe | 9: Clarinet | 10: Bassoon
+      // 11: Horn | 12: Trumpet | 13: Trombone/Tuba | 14: Timpani/Percussion
       const defs = [
-        { type: 'circle', r: 0.58, h: 0.36, y: 0.18, x: 0, z: -0.65, color: 0xdec18e, emissive: 0x6b4e23, labelY: 0.92 },
-        { type: 'wedge', r1: 2.75, r2: 3.62, a1: 1.12, a2: 2.02, h: 1.28, y: 0.0, color: 0x7fd8ce, emissive: 0x1c5956, labelY: 1.75 }, // Flute (rear center high tier)
-        { type: 'wedge', r1: 1.98, r2: 3.25, a1: 2.08, a2: 3.04, h: 0.78, y: 0.0, color: 0xdcb975, emissive: 0x5c461b, labelY: 1.32 }, // Violin (left sweeping tier)
-        { type: 'wedge', r1: 1.98, r2: 2.68, a1: 1.14, a2: 2.00, h: 0.88, y: 0.0, color: 0x5ca49b, emissive: 0x194742, labelY: 1.38 }, // Viola (center inner tier)
-        { type: 'wedge', r1: 1.98, r2: 3.25, a1: 0.10, a2: 1.06, h: 0.78, y: 0.0, color: 0xb97b50, emissive: 0x4f2c17, labelY: 1.32 }, // Cello (right sweeping tier)
+        // 0: Conductor Podium
+        { type: 'circle', r: 0.48, h: 0.30, y: 0.16, x: 0, z: -0.62, color: 0xead09e, emissive: 0x6b4e23, labelY: 0.85 },
+        // Row 1 — Strings (front semicircular sweep, low tier h=0.40..0.46)
+        { type: 'wedge', r1: 1.78, r2: 2.66, a1: 2.38, a2: 3.06, h: 0.42, y: 0.0, color: 0xe3bf78, emissive: 0x5c461b, labelY: 0.90 }, // 1 Violin I
+        { type: 'wedge', r1: 1.78, r2: 2.66, a1: 1.64, a2: 2.32, h: 0.44, y: 0.0, color: 0xcfa55e, emissive: 0x523b16, labelY: 0.92 }, // 2 Violin II
+        { type: 'wedge', r1: 1.78, r2: 2.66, a1: 0.88, a2: 1.56, h: 0.46, y: 0.0, color: 0x5ca49b, emissive: 0x194742, labelY: 0.94 }, // 3 Viola
+        { type: 'wedge', r1: 1.78, r2: 2.66, a1: 0.10, a2: 0.82, h: 0.48, y: 0.0, color: 0xb97b50, emissive: 0x4f2c17, labelY: 0.96 }, // 4 Cello
+        // Row 2 — Outer Wings (Double Bass right, Harp/Keyboard left)
+        { type: 'wedge', r1: 2.74, r2: 3.74, a1: 0.08, a2: 0.56, h: 0.72, y: 0.0, color: 0x8f5b39, emissive: 0x3b2110, labelY: 1.18 }, // 5 Double Bass
+        { type: 'wedge', r1: 2.74, r2: 3.74, a1: 2.58, a2: 3.06, h: 0.68, y: 0.0, color: 0xdfd3b4, emissive: 0x4d432f, labelY: 1.14 }, // 6 Harp & Piano
+        // Row 2/3 — Raised Center Woodwinds
+        { type: 'wedge', r1: 2.74, r2: 3.36, a1: 1.59, a2: 2.08, h: 0.78, y: 0.0, color: 0x82ddd2, emissive: 0x1c5956, labelY: 1.24 }, // 7 Flute / Piccolo
+        { type: 'wedge', r1: 2.74, r2: 3.36, a1: 1.06, a2: 1.55, h: 0.78, y: 0.0, color: 0x62bfb6, emissive: 0x164a47, labelY: 1.24 }, // 8 Oboe / Eng. Horn
+        { type: 'wedge', r1: 3.44, r2: 4.02, a1: 1.59, a2: 2.08, h: 0.98, y: 0.0, color: 0x4b9a9c, emissive: 0x143e40, labelY: 1.44 }, // 9 Clarinet
+        { type: 'wedge', r1: 3.44, r2: 4.02, a1: 1.06, a2: 1.55, h: 0.98, y: 0.0, color: 0x37767c, emissive: 0x0f2f33, labelY: 1.44 }, // 10 Bassoon
+        // Row 3/4 — Brass Arc
+        { type: 'wedge', r1: 2.74, r2: 3.92, a1: 2.13, a2: 2.53, h: 0.98, y: 0.0, color: 0xcc9d54, emissive: 0x4f3817, labelY: 1.44 }, // 11 French Horn
+        { type: 'wedge', r1: 4.12, r2: 4.74, a1: 1.59, a2: 2.18, h: 1.28, y: 0.0, color: 0xd99b47, emissive: 0x5c3810, labelY: 1.72 }, // 12 Trumpet
+        { type: 'wedge', r1: 2.82, r2: 3.96, a1: 0.61, a2: 1.01, h: 1.12, y: 0.0, color: 0xa6693a, emissive: 0x422410, labelY: 1.56 }, // 13 Trombone / Tuba
+        // Row 4 — Elevated Rear Crown Percussion & Timpani
+        { type: 'wedge', r1: 4.12, r2: 4.86, a1: 0.72, a2: 1.54, h: 1.42, y: 0.0, color: 0x8d796f, emissive: 0x362b26, labelY: 1.88 }, // 14 Timpani / Perc.
       ];
+
+      this.camYaw = 0.12;
+      this.camPitch = 0.64;
+      this.camDist = 12.15;
 
       defs.forEach((d, idx) => {
         let geo;
         let anchor;
         if (d.type === 'circle') {
-          geo = new THREE.CylinderGeometry(d.r, d.r + 0.05, d.h, 40);
+          geo = new THREE.CylinderGeometry(d.r, d.r + 0.04, d.h, 36);
           anchor = new THREE.Vector3(d.x, d.y + d.labelY, d.z);
         } else {
-          geo = createWedgeGeometry(d.r1, d.r2, d.a1, d.a2, d.h, 0.045);
+          geo = createWedgeGeometry(d.r1, d.r2, d.a1, d.a2, d.h, 0.036);
           const midA = (d.a1 + d.a2) * 0.5;
           const midR = (d.r1 + d.r2) * 0.5;
           anchor = new THREE.Vector3(Math.cos(midA) * midR, d.labelY, -Math.sin(midA) * midR);
@@ -164,7 +190,7 @@ export class OrchestraStage3D {
         const mat = new THREE.MeshStandardMaterial({
           color: d.color,
           emissive: d.emissive,
-          emissiveIntensity: idx === 0 ? 0.52 : 0.18,
+          emissiveIntensity: idx === 0 ? 0.52 : 0.16,
           roughness: 0.36,
           metalness: 0.32,
         });
@@ -178,9 +204,8 @@ export class OrchestraStage3D {
         mesh.userData.baseY = mesh.position.y;
         mesh.userData.baseEmissive = d.emissive;
 
-        // Subtle crisp wireframe edge overlay for architectural precision
         const edges = new THREE.EdgesGeometry(geo, 28);
-        const edgeMat = new THREE.LineBasicMaterial({ color: 0xf4e4c2, transparent: true, opacity: 0.24 });
+        const edgeMat = new THREE.LineBasicMaterial({ color: 0xf4e4c2, transparent: true, opacity: 0.22 });
         mesh.add(new THREE.LineSegments(edges, edgeMat));
 
         this.root.add(mesh);
@@ -205,16 +230,16 @@ export class OrchestraStage3D {
     this.labelEls = this.voices.map((v, idx) => {
       const btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'stage3d-label' + (idx === 0 ? ' active' : '');
+      btn.className = 'stage3d-label stage3d-label--symph' + (idx === 0 ? ' active' : '');
+      btn.setAttribute('aria-label', v.name);
+      btn.title = v.name;
+      const shortEl = document.createElement('abbr');
+      shortEl.textContent = v.short || v.name;
       const titleEl = document.createElement('span');
       titleEl.textContent = v.name;
+      btn.appendChild(shortEl);
       btn.appendChild(titleEl);
-      if (idx > 0) {
-        const subEl = document.createElement('small');
-        subEl.textContent = v.latin;
-        btn.appendChild(subEl);
-      }
-      btn.addEventListener('click', () => this.onSelect?.(idx, idx > 0));
+      btn.addEventListener('click', () => this.onSelect?.(idx, Boolean(v.audioPart)));
       this.labelLayer.appendChild(btn);
       return btn;
     });
@@ -242,8 +267,8 @@ export class OrchestraStage3D {
         const dx = e.clientX - this.lastPtr.x;
         const dy = e.clientY - this.lastPtr.y;
         moved += Math.hypot(dx, dy);
-        this.camYaw = Math.max(-0.95, Math.min(0.95, this.camYaw - dx * 0.006));
-        this.camPitch = Math.max(0.32, Math.min(1.05, this.camPitch + dy * 0.004));
+        this.camYaw = Math.max(-0.98, Math.min(0.98, this.camYaw - dx * 0.006));
+        this.camPitch = Math.max(0.32, Math.min(1.08, this.camPitch + dy * 0.004));
         this.lastPtr = { x: e.clientX, y: e.clientY };
       }
     });
@@ -256,7 +281,9 @@ export class OrchestraStage3D {
         const hits = this.raycaster.intersectObjects(this.hitMeshes, false);
         if (hits.length > 0) {
           const idx = hits[0].object.userData.voiceIndex;
-          if (typeof idx === 'number') this.onSelect?.(idx, idx > 0);
+          if (typeof idx === 'number') {
+            this.onSelect?.(idx, Boolean(this.voices[idx]?.audioPart));
+          }
         }
       }
     };
@@ -270,16 +297,17 @@ export class OrchestraStage3D {
       const active = i === idx;
       gsap.killTweensOf(b.mesh.position);
       gsap.to(b.mesh.position, {
-        y: b.baseY + (active ? 0.24 : 0),
+        y: b.baseY + (active ? 0.28 : 0),
         duration: 0.65,
         ease: 'power3.out',
       });
       b.edgeMat.color.setHex(active ? 0x9bffeb : 0xf4e4c2);
-      b.edgeMat.opacity = active ? 0.85 : 0.24;
+      b.edgeMat.opacity = active ? 0.92 : 0.22;
     });
     this.labelEls.forEach((el, i) => el.classList.toggle('active', i === idx));
 
-    const targetYaw = idx === 2 ? -0.34 : idx === 4 ? 0.34 : idx === 1 ? 0.08 : 0.14;
+    const anchor = this.labelAnchors[idx];
+    const targetYaw = anchor ? Math.max(-0.45, Math.min(0.45, Math.atan2(anchor.x, Math.max(1.2, -anchor.z + 2.2)) * 0.65)) : 0.12;
     gsap.to(this, { camYaw: targetYaw, duration: 1.0, ease: 'power3.out' });
   }
 
@@ -291,7 +319,7 @@ export class OrchestraStage3D {
     const dpr = getMaxPixelRatio(1.75);
     this.renderer.setSize(Math.round(w * dpr), Math.round(h * dpr), false);
     this.camera.aspect = w / h;
-    this.camera.fov = w < 420 ? 44 : 38;
+    this.camera.fov = w < 420 ? 48 : 39;
     this.camera.updateProjectionMatrix();
   }
 
@@ -299,7 +327,7 @@ export class OrchestraStage3D {
     if (this.isActive || !this.supported) return;
     this.isActive = true;
     const projVec = new THREE.Vector3();
-    const look = new THREE.Vector3(0, 0.35, -1.2);
+    const look = new THREE.Vector3(0, 0.35, -1.65);
     const shouldRender = createFrameLimiter(30);
     const render = (ms) => {
       if (!this.isActive || this.disposed) return;
@@ -311,25 +339,26 @@ export class OrchestraStage3D {
 
       const cx = Math.sin(this.camYaw) * Math.cos(this.camPitch) * this.camDist;
       const cy = Math.sin(this.camPitch) * this.camDist;
-      const cz = Math.cos(this.camYaw) * Math.cos(this.camPitch) * this.camDist - 0.8;
+      const cz = Math.cos(this.camYaw) * Math.cos(this.camPitch) * this.camDist - 1.15;
       this.camera.position.set(cx, cy, cz);
       this.camera.lookAt(look);
 
       const cw = this.canvas.clientWidth;
       const ch = this.canvas.clientHeight;
       this.blocks.forEach((b, i) => {
-        const lvl = i > 0 ? levels[i - 1] || 0 : 0;
+        const vIdx = this.voices[i]?.scoreVoiceIdx ?? -1;
+        const lvl = vIdx >= 0 ? levels[vIdx] || 0 : 0;
         const active = i === this.activeIndex;
-        b.mat.emissiveIntensity = (active ? 0.56 : 0.14) + lvl * 0.55;
+        b.mat.emissiveIntensity = (active ? 0.56 : 0.14) + lvl * 0.58;
         if (this.labelEls[i] && cw > 0 && ch > 0) {
           projVec.copy(this.labelAnchors[i]).add(this.root.position);
-          projVec.y += active ? 0.24 : 0;
+          projVec.y += active ? 0.3 : 0;
           projVec.project(this.camera);
-          const halfW = (this.labelEls[i].offsetWidth || 54) * 0.5 + 8;
+          const halfW = (this.labelEls[i].offsetWidth || 28) * 0.5 + 6;
           const rawLx = (projVec.x * 0.5 + 0.5) * cw;
           const rawLy = (-projVec.y * 0.5 + 0.5) * ch;
           const lx = Math.max(halfW, Math.min(cw - halfW, rawLx));
-          const ly = Math.max(20, Math.min(ch - 20, rawLy));
+          const ly = Math.max(18, Math.min(ch - 18, rawLy));
           this.labelEls[i].style.transform = `translate(${lx.toFixed(1)}px, ${ly.toFixed(1)}px) translate(-50%, -50%)`;
         }
       });

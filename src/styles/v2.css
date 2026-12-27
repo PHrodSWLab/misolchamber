@@ -566,7 +566,87 @@ body.light .realm-wave { display: none; }
 .stage3d-label:hover {
   border-color: var(--ice);
   color: var(--ice);
-  background: rgba(8, 28, 34, 0.9);
+  background: rgba(8, 28, 34, 0.92);
+  z-index: 6;
+}
+
+/* Full Symphony compact micro-pills that expand on hover/active without cluttering */
+.stage3d-label--symph {
+  padding: 2px 6px;
+  font-size: 9.5px;
+  letter-spacing: 0.05em;
+  border-color: rgba(222, 193, 142, 0.34);
+  background: rgba(5, 16, 23, 0.78);
+  z-index: 2;
+}
+
+.stage3d-label--symph abbr {
+  font-family: var(--font-latin);
+  font-weight: 500;
+  text-decoration: none;
+  line-height: 1.25;
+}
+
+.stage3d-label--symph span {
+  display: none;
+  font-family: var(--font-serif);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+}
+
+.stage3d-label--symph.active,
+.stage3d-label--symph:hover {
+  padding: 4px 10px;
+  z-index: 12;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.55);
+}
+
+.stage3d-label--symph.active abbr,
+.stage3d-label--symph:hover abbr {
+  display: none;
+}
+
+.stage3d-label--symph.active span,
+.stage3d-label--symph:hover span {
+  display: inline;
+}
+
+/* Grouped symphony section selector (#chairTabs) */
+#chairTabs.chair-groups {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  width: 100%;
+}
+
+.chair-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.chair-family-label {
+  font-family: var(--font-latin);
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(222, 193, 142, 0.72);
+  min-width: 108px;
+  flex-shrink: 0;
+}
+
+.chair-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.chair-pills button {
+  padding: 4px 10px;
+  font-size: 12px;
+  letter-spacing: 0.06em;
 }
 
 #seatSvg {
@@ -734,7 +814,8 @@ body.light .star-fallback-wrap,
 }
 
 .dot-gold,
-.dot-jade {
+.dot-jade,
+.dot-lavender {
   display: inline-block;
   width: 8px;
   height: 8px;
@@ -749,6 +830,11 @@ body.light .star-fallback-wrap,
 .dot-jade {
   background: #8fffe4;
   box-shadow: 0 0 8px #8fffe4;
+}
+
+.dot-lavender {
+  background: #c8b8ff;
+  box-shadow: 0 0 8px #c8b8ff;
 }
 
 .city-group {
@@ -766,18 +852,21 @@ body.light .star-fallback-wrap,
 .globe-controls .city-buttons {
   margin-top: 0;
   gap: 8px;
+  display: flex;
+  flex-wrap: wrap;
 }
 
-#globeMemberButtons {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  max-width: 340px;
-  gap: 8px;
+#globeMemberButtons,
+#globeFormerButtons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
 }
 
-#globeMemberButtons .city-btn {
+#globeMemberButtons .city-btn,
+#globeFormerButtons .city-btn {
   text-align: center;
-  padding: 7px 8px;
+  padding: 6px 11px;
   white-space: nowrap;
 }
 
@@ -791,6 +880,18 @@ body.light .star-fallback-wrap,
   border-color: #8fffe4;
   color: #8fffe4;
   background: rgba(143, 255, 228, 0.09);
+}
+
+.city-btn.is-former {
+  border-color: rgba(200, 184, 255, 0.3);
+  color: #dad0ff;
+}
+
+.city-btn.is-former:hover,
+.city-btn.is-former.active {
+  border-color: #c8b8ff;
+  color: #eee9ff;
+  background: rgba(200, 184, 255, 0.11);
 }
 
 /* ============================================================
