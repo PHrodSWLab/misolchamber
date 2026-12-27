@@ -381,6 +381,8 @@ const tr = () => REPERTOIRE_I18N[currentLang] || REPERTOIRE_I18N['zh-Hant'];
     smartQuery: "",
     studioTab: "wheel",
     studioOpen: false,
+    bridgeOpen: false,
+    visibleCount: 12,
     drawerTab: "rules",
     instFamily: "all",
     tapMode: "include",       // "include" | "optional" | "exclude"
@@ -1484,10 +1486,17 @@ const tr = () => REPERTOIRE_I18N[currentLang] || REPERTOIRE_I18N['zh-Hant'];
     </article>`;
   }
 
+  function resetVisibleCount() { state.visibleCount = 12; }
+
   function renderMain() {
     const { parsed, eff, list, isSoft } = runSearch();
     latestParsed = parsed;
     renderSummaryAndBridge(parsed, eff);
+    const dock = $("stage-summary-dock");
+    if (dock && !dock.classList.contains("hidden")) {
+      const jLabel = (tr().jumpResults || "↓ 查看 {n} 首結果").replace("{n}", String(list.length));
+      dock.insertAdjacentHTML("beforeend", `<button type="button" id="btn-jump-results" class="chip is-sage">${esc(jLabel)}</button>`);
+    }
     renderVisualPanels(eff);
     renderSplitPanel(eff, isSoft ? [] : list);
 
@@ -1495,11 +1504,28 @@ const tr = () => REPERTOIRE_I18N[currentLang] || REPERTOIRE_I18N['zh-Hant'];
     $("status-pill").textContent = isSoft ? `近似推薦 ${list.length} 首` : `${list.length} / ${total} 首`;
     const banner = $("fallback-banner");
     banner.classList.toggle("hidden", !isSoft);
-    if (isSoft) banner.innerHTML = `<strong>本地 ${total} 首精選中沒有完全吻合這組條件的作品</strong> — 已先列出最接近的候選；要查全站 26 萬+ 作品請直接點下方「<strong>直看經典曲目表 ↗</strong>」。`;
+    if (isSoft) banner.innerHTML = `<strong>本地 ${total} 首精選中沒有完全吻合這組條件的作品</strong> — 已先列出最接近的候選；要查全站 26 萬+ 作品請直接點上方「<strong>直看經典曲目表 ↗</strong>」。`;
 
-    $("results-area").innerHTML = list.length
-      ? list.map(renderCard).join("")
-      : `<div class="empty-state"><h3>本地精選庫暫時沒有符合的曲目</h3><p>建議調高「容許缺員」、改把缺席樂器設為「≈ 可缺」，或直接點下方 IMSLP 經典版直通車。</p><button type="button" class="btn btn-sage" id="btn-empty-relax">一鍵放寬為最多缺 2 聲部</button></div>`;
+    const shown = list.slice(0, state.visibleCount);
+    $("results-area").innerHTML = shown.length
+      ? shown.map(renderCard).join("")
+      : `<div class="empty-state"><h3>本地精選庫暫時沒有符合的曲目</h3><p>建議調高「容許缺員」、改把缺席樂器設為「≈ 可缺」，或直接點上方 IMSLP 經典版直通車。</p><button type="button" class="btn btn-sage" id="btn-empty-relax">一鍵放寬為最多缺 2 聲部</button></div>`;
+
+    const moreBar = $("results-more-bar");
+    if (moreBar) {
+      const rem = list.length - shown.length;
+      if (rem > 0) {
+        const d = tr();
+        const metaTxt = (d.showingCount || "目前顯示 {shown} / {total} 首").replace("{shown}", String(shown.length)).replace("{total}", String(list.length));
+        const moreTxt = (d.loadMore || "顯示更多曲目（尚餘 {n} 首）").replace("{n}", String(rem));
+        const allTxt = (d.showAll || "顯示全部（共 {n} 首）").replace("{n}", String(list.length));
+        moreBar.innerHTML = `<span class="results-more-meta">${esc(metaTxt)}</span><button type="button" id="btn-load-more" class="btn btn-primary btn-sm">${esc(moreTxt)}</button><button type="button" id="btn-show-all" class="btn btn-sm">${esc(allTxt)}</button>`;
+        moreBar.classList.remove("hidden");
+      } else {
+        moreBar.innerHTML = "";
+        moreBar.classList.add("hidden");
+      }
+    }
   }
 
   /* ========== 10. 排練單 & 自訂曲庫 ========== */
@@ -1627,6 +1653,12 @@ const tr = () => REPERTOIRE_I18N[currentLang] || REPERTOIRE_I18N['zh-Hant'];
     $("studio-body").classList.toggle("hidden", !state.studioOpen);
     $("studio-toggle-label").textContent = state.studioOpen ? d.studioClose : d.studioOpen;
 
+    if ($("bridge-extra")) $("bridge-extra").classList.toggle("hidden", !state.bridgeOpen);
+    if ($("btn-toggle-bridge")) {
+      $("btn-toggle-bridge").textContent = state.bridgeOpen ? d.bridgeMoreClose : d.bridgeMoreOpen;
+      $("btn-toggle-bridge").setAttribute("aria-expanded", String(state.bridgeOpen));
+    }
+
     document.querySelectorAll(".kg-card").forEach(b => {
       b.classList.toggle("is-active", state.keyGroup === b.dataset.kg && state.keyId === "all");
     });
@@ -1666,7 +1698,7 @@ const tr = () => REPERTOIRE_I18N[currentLang] || REPERTOIRE_I18N['zh-Hant'];
     $("f-sort").value = state.sort;
   }
 
-  function syncAll() { syncChrome(); renderMain(); renderSetlist(); serializeHash(); }
+  function syncAll() { resetVisibleCount(); syncChrome(); renderMain(); renderSetlist(); serializeHash(); }
 
   function openDrawer(id) {
     closeDrawers(false);
@@ -1734,7 +1766,7 @@ const tr = () => REPERTOIRE_I18N[currentLang] || REPERTOIRE_I18N['zh-Hant'];
       state.smartQuery = e.target.value;
       $("btn-clear-query").classList.toggle("hidden", !state.smartQuery.trim());
       clearTimeout(deb);
-      deb = setTimeout(() => { renderMain(); serializeHash(); }, 80);
+      deb = setTimeout(() => { resetVisibleCount(); renderMain(); serializeHash(); }, 80);
     });
     $("btn-clear-query").addEventListener("click", () => { state.smartQuery = ""; syncAll(); $("smart-query-input").focus(); });
 
@@ -1787,9 +1819,13 @@ const tr = () => REPERTOIRE_I18N[currentLang] || REPERTOIRE_I18N['zh-Hant'];
 
     // Secondary Studio tabs
     document.querySelectorAll(".studio-tab").forEach(b => b.addEventListener("click", () => {
-      state.studioTab = b.dataset.studioTab; state.studioOpen = true; syncChrome();
+      const tab = b.dataset.studioTab;
+      if (state.studioOpen && state.studioTab === tab) state.studioOpen = false;
+      else { state.studioTab = tab; state.studioOpen = true; }
+      syncChrome();
     }));
     $("btn-toggle-studio").addEventListener("click", () => { state.studioOpen = !state.studioOpen; syncChrome(); });
+    if ($("btn-toggle-bridge")) $("btn-toggle-bridge").addEventListener("click", () => { state.bridgeOpen = !state.bridgeOpen; syncChrome(); });
 
     const wheelClick = t => {
       const w = t.closest("[data-wheel-key]");
@@ -1878,6 +1914,11 @@ const tr = () => REPERTOIRE_I18N[currentLang] || REPERTOIRE_I18N['zh-Hant'];
 
     // Summary Dock
     $("stage-summary-dock").addEventListener("click", e => {
+      if (e.target.closest("#btn-jump-results")) {
+        const sec = $("results-section");
+        if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
+        return;
+      }
       if (e.target.closest("[data-lock-parsed]") && latestParsed) {
         Object.entries(latestParsed.instruments).forEach(([k, v]) => { state.selected[k] = Math.max(state.selected[k] || 0, v); });
         latestParsed.optionalOk.forEach(k => { state.optionalOk.add(k); state.excluded.delete(k); delete state.selected[k]; });
@@ -1923,8 +1964,14 @@ const tr = () => REPERTOIRE_I18N[currentLang] || REPERTOIRE_I18N['zh-Hant'];
       const sb = e.target.closest("[data-toggle-set]");
       if (sb) { const id = sb.dataset.toggleSet, i = setlistIds.indexOf(id); if (i === -1) { setlistIds.push(id); showToast("已加入排練單"); } else { setlistIds.splice(i, 1); showToast("已移出排練單"); } saveSetlist(); renderSetlist(); renderMain(); }
     });
+    if ($("results-more-bar")) {
+      $("results-more-bar").addEventListener("click", e => {
+        if (e.target.closest("#btn-load-more")) { state.visibleCount += 18; renderMain(); return; }
+        if (e.target.closest("#btn-show-all")) { state.visibleCount = 9999; renderMain(); }
+      });
+    }
 
-    $("f-sort").addEventListener("change", e => { state.sort = e.target.value; renderMain(); });
+    $("f-sort").addEventListener("change", e => { state.sort = e.target.value; resetVisibleCount(); renderMain(); });
     $("btn-open-setlist").addEventListener("click", () => { renderSetlist(); openDrawer("setlist-drawer"); });
     $("btn-open-settings").addEventListener("click", () => { state.drawerTab = "rules"; syncChrome(); renderCustomList(); openDrawer("settings-drawer"); });
     $("btn-open-guide").addEventListener("click", () => { state.drawerTab = "guide"; syncChrome(); openDrawer("settings-drawer"); });
@@ -2147,6 +2194,7 @@ const tr = () => REPERTOIRE_I18N[currentLang] || REPERTOIRE_I18N['zh-Hant'];
     setText("footer-note-text", d.footerNote);
 
     syncChrome();
+    renderMain();
   }
 
   try {

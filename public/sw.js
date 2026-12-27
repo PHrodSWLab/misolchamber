@@ -1,5 +1,5 @@
-/* MISOL Chamber Orchestra — Lightweight Same-Origin Service Worker (v3) */
-const STATIC_CACHE = 'misol-static-v3';
+/* MISOL Chamber Orchestra — Lightweight Same-Origin Service Worker (v4) */
+const STATIC_CACHE = 'misol-static-v4';
 const PRECACHE = ['./', './index.html', './repertoire.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png'];
 
 self.addEventListener('install', (event) => {

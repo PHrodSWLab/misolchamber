@@ -1433,4 +1433,72 @@ svg { display: block; flex-shrink: 0; }
   border-color: var(--accent);
 }
 
+/* First-time UX Hierarchy: Collapsed Studio, Compact Bridge & Progressive Pagination */
+.studio-panel:has(#studio-body.hidden) .studio-tabs-bar {
+  border-bottom: none;
+  border-radius: var(--radius-lg);
+}
 
+.bridge-extra {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+.bridge-extra.hidden {
+  display: none;
+}
+
+.results-more-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+.results-more-bar.hidden {
+  display: none;
+}
+.results-more-meta {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 600px) {
+  .hero {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+  .scenario-row {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 4px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .scenario-row::-webkit-scrollbar {
+    display: none;
+  }
+  .scenario-pill {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+  .bridge-panel {
+    gap: 10px;
+  }
+  .results-more-bar {
+    padding: 12px;
+    gap: 8px;
+  }
+}

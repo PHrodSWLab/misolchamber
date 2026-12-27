@@ -164,38 +164,8 @@
         </div>
       </section>
 
-      <!-- 3. 拆組輪演建議 -->
-      <section id="split-plan-panel" class="split-panel hidden" aria-live="polite"></section>
-
-      <!-- 4. 配對結果清單 -->
-      <section aria-label="推薦曲目清單" style="display:flex;flex-direction:column;gap:14px">
-        <div class="results-header">
-          <div>
-            <h2 class="results-title">
-              <span>今晚可演清單</span>
-              <span id="status-pill" class="status-pill">載入中</span>
-            </h2>
-            <div class="results-sub">含缺聲部救火建議、官方替代、移調／民俗調性防呆、琉璃／VSCO 和弦試聽與免費 XML/MIDI 來源</div>
-          </div>
-          <div class="results-controls">
-            <button type="button" id="btn-quick-print" class="btn btn-sm">列印清單</button>
-            <select id="f-sort" aria-label="排序方式" class="select-ctrl" style="width:auto;min-height:32px">
-              <option value="score">排序：匹配度優先</option>
-              <option value="dur_asc">排序：時長（短到長）</option>
-              <option value="diff_asc">排序：難度（易到難）</option>
-              <option value="year_asc">排序：年代（舊到新）</option>
-              <option value="year_desc">排序：年代（新到舊）</option>
-              <option value="composer">排序：作曲家 A–Z</option>
-            </select>
-          </div>
-        </div>
-
-        <div id="fallback-banner" class="banner hidden"></div>
-        <div id="results-area" class="results-grid"></div>
-      </section>
-
-      <!-- 5. 進階視覺工具面板 -->
-      <section class="panel" aria-label="進階視覺工具與 IMSLP 分類樹">
+      <!-- 3. 進階視覺工具面板（置於結果清單上方，篩選後直接往下看結果） -->
+      <section class="panel studio-panel" aria-label="進階視覺工具與 IMSLP 分類樹">
         <div class="studio-tabs-bar">
           <div class="studio-tabs-scroll" role="tablist" aria-label="進階工具分頁">
             <button type="button" role="tab" data-studio-tab="wheel" aria-selected="true" class="studio-tab is-active">
@@ -316,7 +286,7 @@
         </div>
       </section>
 
-      <!-- 6. 統一 IMSLP 經典版直通車 -->
+      <!-- 4. 統一 IMSLP 經典版直通車（精簡常駐＋可展開進階選項） -->
       <section class="bridge-panel" aria-label="IMSLP 經典版即時交集直通車">
         <div class="bridge-top">
           <div style="min-width:0;flex:1">
@@ -334,36 +304,69 @@
             <a id="imslp-relaxed-link" href="https://imslp.org/wiki/Category:Scores" target="_blank" rel="noopener noreferrer" class="btn btn-sm hidden">放寬一階</a>
             <a id="imslp-country-link" href="https://imslp.org/wiki/Category:People_by_nationality" target="_blank" rel="noopener noreferrer" class="btn btn-sm hidden">該國作曲家 ↗</a>
             <a id="imslp-google-link" href="https://www.google.com/search?q=site:imslp.org/wiki" target="_blank" rel="noopener noreferrer" class="btn btn-sm">Google 搜</a>
+            <button type="button" id="btn-toggle-bridge" class="btn btn-sm" aria-expanded="false" aria-controls="bridge-extra">原典・分譜・網址 ▾</button>
           </div>
         </div>
 
-        <div class="chip-row">
-          <select id="imslp-pd-select" aria-label="IMSLP 公版過濾" class="select-ctrl" style="width:auto;min-height:30px;font-size:12px">
-            <option value="none">IMSLP 公版過濾：不限</option>
-            <option value="global">全球安全公版 (排除美歐非PD)</option>
-            <option value="us">美國公版 (PD-US)</option>
-            <option value="eu">歐盟 70 年公版 (PD-EU)</option>
-          </select>
-          <button type="button" data-quick-icat="Manuscripts" class="chip quick-icat-btn">手稿</button>
-          <button type="button" data-quick-icat="Urtext" class="chip quick-icat-btn">原典版</button>
-          <button type="button" data-quick-icat="Pages_with_First_Editions" class="chip quick-icat-btn">初版</button>
-          <button type="button" data-quick-icat="Pages_with_parts" class="chip quick-icat-btn">附分譜</button>
-          <button type="button" data-quick-icat="WIMA_files" class="chip quick-icat-btn">WIMA打譜</button>
-          <button type="button" data-quick-icat="Pages_with_Mutopia_scores" class="chip quick-icat-btn">Mutopia打譜</button>
-          <button type="button" data-quick-icat="Pages_with_arrangements" class="chip quick-icat-btn">附改編</button>
-          <button type="button" data-quick-icat="Recordings" class="chip quick-icat-btn">附錄音</button>
-          <a id="imslp-mutopia-link" href="https://www.mutopiaproject.org/" target="_blank" rel="noopener noreferrer" class="chip is-sage">Mutopia 免費 MIDI/Ly ↗</a>
-          <a id="imslp-openscore-link" href="https://musescore.com/openscore" target="_blank" rel="noopener noreferrer" class="chip is-sage">OpenScore 免費 XML ↗</a>
+        <div id="bridge-extra" class="bridge-extra hidden">
+          <div class="chip-row">
+            <select id="imslp-pd-select" aria-label="IMSLP 公版過濾" class="select-ctrl" style="width:auto;min-height:30px;font-size:12px">
+              <option value="none">IMSLP 公版過濾：不限</option>
+              <option value="global">全球安全公版 (排除美歐非PD)</option>
+              <option value="us">美國公版 (PD-US)</option>
+              <option value="eu">歐盟 70 年公版 (PD-EU)</option>
+            </select>
+            <button type="button" data-quick-icat="Manuscripts" class="chip quick-icat-btn">手稿</button>
+            <button type="button" data-quick-icat="Urtext" class="chip quick-icat-btn">原典版</button>
+            <button type="button" data-quick-icat="Pages_with_First_Editions" class="chip quick-icat-btn">初版</button>
+            <button type="button" data-quick-icat="Pages_with_parts" class="chip quick-icat-btn">附分譜</button>
+            <button type="button" data-quick-icat="WIMA_files" class="chip quick-icat-btn">WIMA打譜</button>
+            <button type="button" data-quick-icat="Pages_with_Mutopia_scores" class="chip quick-icat-btn">Mutopia打譜</button>
+            <button type="button" data-quick-icat="Pages_with_arrangements" class="chip quick-icat-btn">附改編</button>
+            <button type="button" data-quick-icat="Recordings" class="chip quick-icat-btn">附錄音</button>
+            <a id="imslp-mutopia-link" href="https://www.mutopiaproject.org/" target="_blank" rel="noopener noreferrer" class="chip is-sage">Mutopia 免費 MIDI/Ly ↗</a>
+            <a id="imslp-openscore-link" href="https://musescore.com/openscore" target="_blank" rel="noopener noreferrer" class="chip is-sage">OpenScore 免費 XML ↗</a>
+          </div>
+
+          <div class="syntax-bar">
+            <code id="imslp-syntax-bar">https://imslp.org/wiki/Category:Scores</code>
+            <button type="button" id="btn-copy-imslp" class="btn btn-sm">複製網址</button>
+          </div>
+
+          <div class="clara-tip">
+            <strong>手機避開 clara.imslp.org 卡頓小抄：</strong>以上連結全部指向 <code>imslp.org/wiki/</code> 與 <code>index.php</code> 經典架構。若手機仍被強制導向 Clara 介面並要求登入，請在手機瀏覽器選單開啟「<strong>電腦版網站</strong>」或長按連結「<strong>在新分頁開啟</strong>」即可回到可瀏覽分類的舊版介面並使用免費下載。
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. 拆組輪演建議 & 配對結果清單 -->
+      <section id="split-plan-panel" class="split-panel hidden" aria-live="polite"></section>
+
+      <section id="results-section" aria-label="推薦曲目清單" style="display:flex;flex-direction:column;gap:14px">
+        <div class="results-header">
+          <div>
+            <h2 class="results-title">
+              <span>今晚可演清單</span>
+              <span id="status-pill" class="status-pill">載入中</span>
+            </h2>
+            <div class="results-sub">含缺聲部救火建議、官方替代、移調／民俗調性防呆、琉璃／VSCO 和弦試聽與免費 XML/MIDI 來源</div>
+          </div>
+          <div class="results-controls">
+            <button type="button" id="btn-quick-print" class="btn btn-sm">列印清單</button>
+            <select id="f-sort" aria-label="排序方式" class="select-ctrl" style="width:auto;min-height:32px">
+              <option value="score">排序：匹配度優先</option>
+              <option value="dur_asc">排序：時長（短到長）</option>
+              <option value="diff_asc">排序：難度（易到難）</option>
+              <option value="year_asc">排序：年代（舊到新）</option>
+              <option value="year_desc">排序：年代（新到舊）</option>
+              <option value="composer">排序：作曲家 A–Z</option>
+            </select>
+          </div>
         </div>
 
-        <div class="syntax-bar">
-          <code id="imslp-syntax-bar">https://imslp.org/wiki/Category:Scores</code>
-          <button type="button" id="btn-copy-imslp" class="btn btn-sm">複製網址</button>
-        </div>
-
-        <div class="clara-tip">
-          <strong>手機避開 clara.imslp.org 卡頓小抄：</strong>以上連結全部指向 <code>imslp.org/wiki/</code> 與 <code>index.php</code> 經典架構。若手機仍被強制導向 Clara 介面並要求登入，請在手機瀏覽器選單開啟「<strong>電腦版網站</strong>」或長按連結「<strong>在新分頁開啟</strong>」即可回到可瀏覽分類的舊版介面並使用免費下載。
-        </div>
+        <div id="fallback-banner" class="banner hidden"></div>
+        <div id="results-area" class="results-grid"></div>
+        <div id="results-more-bar" class="results-more-bar hidden"></div>
       </section>
     </main>
 
