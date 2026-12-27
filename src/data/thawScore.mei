@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mei xmlns="http://www.music-encoding.org/ns/mei" meiversion="5.0">
+  <meiHead>
+    <fileDesc>
+      <titleStmt>
+        <title>初融 (First Thaw) — F Lydian Chamber Miniature</title>
+        <composer>MISOL Chamber Orchestra</composer>
+      </titleStmt>
+      <pubStmt/>
+    </fileDesc>
+  </meiHead>
+  <music>
+    <body>
+      <mdiv>
+        <score>
+          <scoreDef keysig="1f" key.mode="major" meter.count="4" meter.unit="4" ppq="480">
+            <staffGrp symbol="bracket" bar.thru="true">
+              <staffDef n="1" lines="5" clef.shape="G" clef.line="2"><label>長笛</label></staffDef>
+              <staffDef n="2" lines="5" clef.shape="G" clef.line="2"><label>小提琴</label></staffDef>
+              <staffDef n="3" lines="5" clef.shape="C" clef.line="3"><label>中提琴</label></staffDef>
+              <staffDef n="4" lines="5" clef.shape="F" clef.line="4"><label>大提琴</label></staffDef>
+            </staffGrp>
+          </scoreDef>
+          <section>
+            <!-- Bar 1: Fmaj7 (pp) -->
+            <measure n="1" xml:id="tm1">
+              <staff n="1"><layer n="1">
+                <note xml:id="e-4" pname="c" oct="5" dur="2"/>
+                <note xml:id="e-5" pname="e" oct="5" dur="2"/>
+              </layer></staff>
+              <staff n="2"><layer n="1">
+                <note xml:id="e-2" pname="a" oct="4" dur="2"/>
+                <note xml:id="e-3" pname="g" oct="4" dur="2"/>
+              </layer></staff>
+              <staff n="3"><layer n="1">
+                <note xml:id="e-1" pname="c" oct="4" dur="1"/>
+              </layer></staff>
+              <staff n="4"><layer n="1">
+                <note xml:id="e-0" pname="f" oct="2" dur="1"/>
+              </layer></staff>
+              <dynam staff="1" tstamp="1">pp</dynam>
+              <slur staff="1" startid="#e-4" endid="#e-5" curvedir="above"/>
+              <slur staff="2" startid="#e-2" endid="#e-3" curvedir="above"/>
+            </measure>
+            <!-- Bar 2: G (Lydian II, p) -->
+            <measure n="2" xml:id="tm2">
+              <staff n="1"><layer n="1">
+                <note xml:id="e-10" pname="d" oct="5" dur="2"/>
+                <note xml:id="e-11" pname="b" oct="4" dur="2" accid="n"/>
+              </layer></staff>
+              <staff n="2"><layer n="1">
+                <note xml:id="e-8" pname="g" oct="4" dur="2"/>
+                <note xml:id="e-9" pname="d" oct="4" dur="2"/>
+              </layer></staff>
+              <staff n="3"><layer n="1">
+                <note xml:id="e-7" pname="b" oct="3" dur="1" accid="n"/>
+              </layer></staff>
+              <staff n="4"><layer n="1">
+                <note xml:id="e-6" pname="g" oct="2" dur="1"/>
+              </layer></staff>
+              <dynam staff="1" tstamp="1">p</dynam>
+              <slur staff="1" startid="#e-10" endid="#e-11" curvedir="above"/>
+              <slur staff="2" startid="#e-8" endid="#e-9" curvedir="above"/>
+            </measure>
+            <!-- Bar 3: Em7 (p) -->
+            <measure n="3" xml:id="tm3">
+              <staff n="1"><layer n="1">
+                <note xml:id="e-15" pname="g" oct="5" dur="2"/>
+                <note xml:id="e-16" pname="d" oct="5" dur="2"/>
+              </layer></staff>
+              <staff n="2"><layer n="1">
+                <note xml:id="e-14" pname="b" oct="4" dur="1" accid="n"/>
+              </layer></staff>
+              <staff n="3"><layer n="1">
+                <note xml:id="e-13" pname="g" oct="3" dur="1"/>
+              </layer></staff>
+              <staff n="4"><layer n="1">
+                <note xml:id="e-12" pname="e" oct="2" dur="1"/>
+              </layer></staff>
+              <slur staff="1" startid="#e-15" endid="#e-16" curvedir="above"/>
+            </measure>
+            <!-- Bar 4: Am9 (cresc.) -->
+            <measure n="4" xml:id="tm4">
+              <staff n="1"><layer n="1">
+                <note xml:id="e-21" pname="e" oct="5" dur="2"/>
+                <note xml:id="e-22" pname="c" oct="5" dur="2"/>
+              </layer></staff>
+              <staff n="2"><layer n="1">
+                <note xml:id="e-19" pname="b" oct="4" dur="2" accid="n"/>
+                <note xml:id="e-20" pname="a" oct="4" dur="2"/>
+              </layer></staff>
+              <staff n="3"><layer n="1">
+                <note xml:id="e-18" pname="g" oct="3" dur="1"/>
+              </layer></staff>
+              <staff n="4"><layer n="1">
+                <note xml:id="e-17" pname="a" oct="2" dur="1"/>
+              </layer></staff>
+              <hairpin staff="1" tstamp="1" tstamp2="0m+4.5" form="cres"/>
+              <slur staff="1" startid="#e-21" endid="#e-22" curvedir="above"/>
+            </measure>
+            <!-- Bar 5: Dm9 (mp) -->
+            <measure n="5" xml:id="tm5">
+              <staff n="1"><layer n="1">
+                <note xml:id="e-26" pname="f" oct="5" dur="2"/>
+                <note xml:id="e-27" pname="e" oct="5" dur="2"/>
+              </layer></staff>
+              <staff n="2"><layer n="1">
+                <note xml:id="e-25" pname="a" oct="4" dur="1"/>
+              </layer></staff>
+              <staff n="3"><layer n="1">
+                <note xml:id="e-24" pname="c" oct="4" dur="1"/>
+              </layer></staff>
+              <staff n="4"><layer n="1">
+                <note xml:id="e-23" pname="d" oct="3" dur="1"/>
+              </layer></staff>
+              <dynam staff="1" tstamp="1">mp</dynam>
+              <slur staff="1" startid="#e-26" endid="#e-27" curvedir="above"/>
+            </measure>
+            <!-- Bar 6: Bbmaj7 (mp) -->
+            <measure n="6" xml:id="tm6">
+              <staff n="1"><layer n="1">
+                <note xml:id="e-31" pname="d" oct="5" dur="2"/>
+                <note xml:id="e-32" pname="a" oct="4" dur="2"/>
+              </layer></staff>
+              <staff n="2"><layer n="1">
+                <note xml:id="e-30" pname="f" oct="4" dur="1"/>
+              </layer></staff>
+              <staff n="3"><layer n="1">
+                <note xml:id="e-29" pname="d" oct="4" dur="1"/>
+              </layer></staff>
+              <staff n="4"><layer n="1">
+                <note xml:id="e-28" pname="b" oct="2" dur="1" accid="f"/>
+              </layer></staff>
+              <slur staff="1" startid="#e-31" endid="#e-32" curvedir="above"/>
+            </measure>
+            <!-- Bar 7: C7sus4 -> C7 (dim.) -->
+            <measure n="7" xml:id="tm7">
+              <staff n="1"><layer n="1">
+                <note xml:id="e-37" pname="c" oct="5" dur="2"/>
+                <note xml:id="e-38" pname="d" oct="5" dur="2"/>
+              </layer></staff>
+              <staff n="2"><layer n="1">
+                <note xml:id="e-35" pname="f" oct="4" dur="2"/>
+                <note xml:id="e-36" pname="e" oct="4" dur="2"/>
+              </layer></staff>
+              <staff n="3"><layer n="1">
+                <note xml:id="e-34" pname="b" oct="3" dur="1" accid="f"/>
+              </layer></staff>
+              <staff n="4"><layer n="1">
+                <note xml:id="e-33" pname="c" oct="3" dur="1"/>
+              </layer></staff>
+              <hairpin staff="1" tstamp="1" tstamp2="0m+4.5" form="dim"/>
+              <slur staff="1" startid="#e-37" endid="#e-38" curvedir="above"/>
+            </measure>
+            <!-- Bar 8: Fmaj9 (pp) -->
+            <measure n="8" xml:id="tm8" right="end">
+              <staff n="1"><layer n="1">
+                <note xml:id="e-42" pname="e" oct="5" dur="2"/>
+                <note xml:id="e-43" pname="f" oct="5" dur="2"/>
+              </layer></staff>
+              <staff n="2"><layer n="1">
+                <note xml:id="e-41" pname="a" oct="4" dur="1"/>
+              </layer></staff>
+              <staff n="3"><layer n="1">
+                <note xml:id="e-40" pname="c" oct="4" dur="1"/>
+              </layer></staff>
+              <staff n="4"><layer n="1">
+                <note xml:id="e-39" pname="f" oct="2" dur="1"/>
+              </layer></staff>
+              <dynam staff="1" tstamp="1">pp</dynam>
+              <slur staff="1" startid="#e-42" endid="#e-43" curvedir="above"/>
+              <fermata staff="1" startid="#e-43" place="above"/>
+              <fermata staff="4" startid="#e-39" place="below"/>
+            </measure>
+          </section>
+        </score>
+      </mdiv>
+    </body>
+  </music>
+</mei>

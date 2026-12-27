@@ -1,0 +1,995 @@
+/* ============================================================
+   MISOL V2.0 LUXURY ENHANCEMENTS
+   - V1.1 7-Realm Weather & Shockwave Ripple
+   - Verovio 6.5.0 Dark-Obsidian & Glaze-Celadon ("琉璃色") Skin
+   - Dynamic Chronicle Line Graph (Parchment)
+   - 3D Concert Ticket Flip Cards
+   - Real 3D Orchestra Seating Stage & 3D Resonance Nebula
+   - Globe Member Region Legend
+   - Ancient Snow-Ruin Easter Egg Epilogue
+============================================================ */
+
+/* V1.1 Weather Particle Layer */
+.hero-weather-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+  display: block;
+}
+
+body.light .hero-weather-canvas {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-weather-canvas { display: none; }
+}
+
+/* Expanding luminous shockwave ring when switching realms */
+.realm-wave {
+  position: fixed;
+  width: 64px;
+  height: 64px;
+  margin: -32px;
+  border-radius: 50%;
+  border: 1.5px solid var(--wave-color, #9bf5f4);
+  box-shadow: 0 0 28px var(--wave-color, #9bf5f4);
+  pointer-events: none;
+  z-index: 40;
+  animation: misolRipple 1.25s cubic-bezier(0.2, 0.72, 0.3, 1) forwards;
+}
+
+@keyframes misolRipple {
+  from { transform: scale(0.5); opacity: 0.85; }
+  to { transform: scale(11.5); opacity: 0; }
+}
+
+body.light .realm-wave { display: none; }
+
+/* V1.1 Diamond realm pips */
+.realm-pips {
+  gap: 10px;
+}
+
+.realm-pip {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+}
+
+.realm-pip::before {
+  width: 8px;
+  height: 8px;
+  left: auto;
+  right: auto;
+  top: auto;
+  height: 8px;
+  background: transparent;
+  border: 1px solid var(--pip-color, rgba(222, 193, 142, 0.5));
+  transform: rotate(45deg);
+  transition: transform 0.35s var(--ease-luxury), background 0.35s ease, box-shadow 0.35s ease;
+}
+
+.realm-pip:hover::before {
+  transform: rotate(45deg) scale(1.32);
+}
+
+.realm-pip.active::before {
+  background: var(--pip-color, var(--ice));
+  border-color: var(--pip-color, var(--ice));
+  box-shadow: 0 0 14px var(--pip-color, var(--ice));
+  transform: rotate(45deg) scale(1.38);
+}
+
+/* ============================================================
+   VEROVIO 6.5.0 ENGRAVED SCORE SKIN
+============================================================ */
+.verovio-container {
+  width: 100%;
+  min-width: 680px;
+  display: flex;
+  justify-content: center;
+}
+
+.verovio-score-svg {
+  width: 100%;
+  max-height: 440px;
+  height: auto;
+  display: block;
+  overflow: visible;
+  background: transparent;
+}
+
+/* Base ink colors transformed to gold-on-obsidian */
+.verovio-score-svg .definition-scale {
+  color: #e9d5a6;
+}
+
+.verovio-score-svg g.staff > path {
+  stroke: #8eb0b5 !important;
+  stroke-opacity: 0.44;
+}
+
+.verovio-score-svg g.barLineAttr path {
+  stroke: #d8bb82 !important;
+  stroke-opacity: 0.55;
+}
+
+.verovio-score-svg g.grpSym path,
+.verovio-score-svg g.grpSym rect,
+.verovio-score-svg g.grpSym use,
+.verovio-score-svg g.system > path {
+  fill: #dec18e !important;
+  stroke: #dec18e !important;
+  stroke-opacity: 0.72;
+}
+
+.verovio-score-svg g.clef,
+.verovio-score-svg g.keySig,
+.verovio-score-svg g.meterSig,
+.verovio-score-svg g.dynam,
+.verovio-score-svg g.mNum,
+.verovio-score-svg g.fermata {
+  fill: #ebd19a !important;
+  color: #ebd19a !important;
+}
+
+.verovio-score-svg g.label,
+.verovio-score-svg g.label tspan {
+  fill: #ecd7ab !important;
+  font-family: var(--font-serif) !important;
+  letter-spacing: 0.08em;
+}
+
+.verovio-score-svg g.slur path {
+  stroke: #dec18e !important;
+  fill: #dec18e !important;
+  stroke-opacity: 0.65;
+  fill-opacity: 0.65;
+}
+
+.verovio-score-svg g.hairpin path,
+.verovio-score-svg g.hairpin polyline,
+.verovio-score-svg g.hairpin line {
+  fill: none !important;
+  stroke: #e2c58e !important;
+  stroke-opacity: 0.85;
+}
+
+.verovio-score-svg g.slur,
+.verovio-score-svg g.hairpin,
+.verovio-score-svg g.dynam {
+  transition: opacity 0.35s ease;
+}
+
+.verovio-score-svg g.note {
+  fill: #f4e8ce;
+  color: #f4e8ce;
+  transition: fill 0.18s ease, color 0.18s ease, filter 0.2s ease;
+}
+
+.verovio-score-svg g.note use,
+.verovio-score-svg g.note path,
+.verovio-score-svg g.note ellipse,
+.verovio-score-svg g.note rect {
+  fill: currentColor;
+  stroke: currentColor;
+}
+
+.verovio-score-svg g.note:hover {
+  fill: #9bf5f4;
+  color: #9bf5f4;
+}
+
+/* Playing note radiates luminous celadon-glaze ("琉璃色") light! */
+.verovio-score-svg g.note.is-lit {
+  fill: #8fffe4 !important;
+  color: #8fffe4 !important;
+  filter: drop-shadow(0 0 18px rgba(143, 255, 228, 0.95)) drop-shadow(0 0 38px rgba(110, 231, 216, 0.72));
+}
+
+.verovio-score-svg g.staff,
+.verovio-score-svg g.label {
+  transition: opacity 0.35s ease;
+}
+
+.verovio-score-svg g.staff.is-dimmed,
+.verovio-score-svg g.label.is-dimmed,
+.verovio-score-svg g.slur.is-dimmed,
+.verovio-score-svg g.hairpin.is-dimmed,
+.verovio-score-svg g.dynam.is-dimmed {
+  opacity: 0.16;
+}
+
+.desk-micro-legend {
+  margin: 14px 0 0;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  color: rgba(183, 200, 201, 0.68);
+  text-align: center;
+}
+
+#dynamicReadout {
+  font-family: var(--font-latin);
+  font-style: italic;
+  font-size: 14px;
+  min-width: 18px;
+  color: var(--gold-bright);
+  text-align: center;
+}
+
+#silenceState {
+  min-width: 30px;
+  text-align: right;
+  color: var(--ice);
+  opacity: 0.85;
+}
+
+/* ============================================================
+   01 / DYNAMIC CHRONICLE LINE GRAPH (Parchment)
+============================================================ */
+.chronicle-graph-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.graph-frame {
+  padding: 24px 22px 14px;
+  background: rgba(255, 252, 246, 0.66);
+  border: 1px solid rgba(125, 84, 39, 0.25);
+  box-shadow: 0 20px 50px rgba(18, 34, 38, 0.08);
+}
+
+.graph-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.graph-kicker {
+  font-family: var(--font-latin);
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  color: var(--ink-bronze-dark);
+}
+
+.graph-hint {
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  color: var(--ink-parchment-body);
+  opacity: 0.75;
+}
+
+.chronicle-graph-svg {
+  width: 100%;
+  display: block;
+}
+
+.graph-node {
+  outline: none;
+}
+
+.graph-node:focus-visible .node-pulse {
+  stroke: #185e63;
+  stroke-width: 2;
+  stroke-opacity: 0.95;
+  fill-opacity: 0.26;
+}
+
+.graph-node .node-core,
+.graph-node .node-pulse {
+  transition: r 0.3s var(--ease-luxury), fill 0.3s ease, fill-opacity 0.3s ease, stroke-opacity 0.3s ease;
+}
+
+.chronicle-detail-card {
+  padding: 26px 28px;
+  background: rgba(255, 252, 246, 0.78);
+  border-left: 2.5px solid #185e63;
+  border-top: 1px solid rgba(125, 84, 39, 0.16);
+  border-right: 1px solid rgba(125, 84, 39, 0.16);
+  border-bottom: 1px solid rgba(125, 84, 39, 0.16);
+  min-height: 175px;
+}
+
+.detail-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.detail-period {
+  font-family: var(--font-latin);
+  font-size: 16px;
+  letter-spacing: 0.16em;
+  color: var(--ink-bronze-dark);
+}
+
+.detail-stage {
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  color: #185e63;
+}
+
+.chronicle-detail-card h3 {
+  margin: 0 0 4px;
+  font-size: clamp(24px, 2.3vw, 32px);
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  color: var(--ink-parchment);
+}
+
+.detail-sub {
+  display: block;
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  color: var(--ink-bronze-dark);
+  margin-bottom: 12px;
+}
+
+.chronicle-detail-card p {
+  margin: 0 0 14px;
+  font-size: 15.5px;
+  line-height: 1.9;
+  color: var(--ink-parchment-body);
+}
+
+/* ============================================================
+   02 / 3D FLIP CARDS (Luxury Concert Tickets)
+============================================================ */
+.flip-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  perspective: 1200px;
+}
+
+.flip-card {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 224px;
+  perspective: 1200px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  text-align: left;
+  font-family: inherit;
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.25s ease-out;
+}
+
+.flip-inner {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.72s var(--ease-luxury);
+}
+
+.flip-card.is-flipped .flip-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 4px;
+  padding: 22px 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  border: 1px solid rgba(189, 149, 84, 0.42);
+  box-shadow:
+    inset 0 0 0 5px rgba(7, 20, 30, 0.92),
+    inset 0 0 0 6px rgba(189, 149, 84, 0.2),
+    0 18px 40px rgba(0, 0, 0, 0.4);
+}
+
+.flip-front {
+  background: linear-gradient(150deg, rgba(19, 48, 59, 0.94), rgba(7, 20, 30, 0.96));
+}
+
+/* Ticket perforated dashed line */
+.flip-front::before {
+  content: '';
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  top: 66px;
+  border-top: 1px dashed rgba(189, 149, 84, 0.42);
+}
+
+/* Metallic shimmer sweep */
+.flip-front::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 35%, rgba(255, 233, 184, 0.16) 50%, transparent 65%);
+  transform: translateX(-100%);
+  transition: transform 0.85s ease;
+}
+
+.flip-card:hover .flip-front::after {
+  transform: translateX(100%);
+}
+
+.flip-card:hover .flip-front {
+  border-color: rgba(243, 217, 160, 0.72);
+}
+
+.flip-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.flip-date {
+  font-family: var(--font-latin);
+  font-size: 19px;
+  letter-spacing: 0.14em;
+  color: var(--gold-bright);
+  font-variant-numeric: tabular-nums;
+}
+
+.flip-serial {
+  font-family: var(--font-latin);
+  font-size: 12px;
+  letter-spacing: 0.22em;
+  color: rgba(222, 193, 142, 0.65);
+}
+
+.flip-title {
+  margin: 0;
+  font-size: clamp(22px, 1.9vw, 27px);
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  color: #fff6e4;
+}
+
+.flip-bottom-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12.5px;
+  letter-spacing: 0.14em;
+  color: var(--ink-muted);
+}
+
+.flip-hint {
+  color: var(--ice);
+  opacity: 0.82;
+}
+
+.flip-back {
+  transform: rotateY(180deg);
+  background: linear-gradient(145deg, rgba(11, 31, 38, 0.98), rgba(4, 13, 20, 0.99));
+  border-color: rgba(143, 255, 228, 0.36);
+}
+
+.flip-back-note {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.82;
+  color: var(--ink-mist);
+}
+
+.flip-back-archive {
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  color: rgba(222, 193, 142, 0.72);
+}
+
+@media (max-width: 1024px) {
+  .flip-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 640px) {
+  .flip-grid { grid-template-columns: 1fr; }
+  .flip-card { height: 204px; }
+}
+
+/* ============================================================
+   03 / 3D ORCHESTRA SEATING STAGE
+============================================================ */
+.stage3d-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 11;
+  min-height: 300px;
+  margin: 10px 0;
+}
+
+#stage3dCanvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+.stage3d-labels {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.stage3d-label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: auto;
+  background: rgba(5, 16, 23, 0.72);
+  border: 1px solid rgba(222, 193, 142, 0.38);
+  border-radius: 999px;
+  padding: 4px 11px;
+  color: var(--gold-bright);
+  font-family: var(--font-serif);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  cursor: pointer;
+  white-space: nowrap;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.2;
+  backdrop-filter: blur(6px);
+  transition: border-color 0.25s ease, color 0.25s ease, background 0.25s ease;
+}
+
+.stage3d-label small {
+  font-family: var(--font-latin);
+  font-size: 9.5px;
+  color: var(--ink-muted);
+  letter-spacing: 0.1em;
+}
+
+.stage3d-label.active,
+.stage3d-label:hover {
+  border-color: var(--ice);
+  color: var(--ice);
+  background: rgba(8, 28, 34, 0.9);
+}
+
+#seatSvg {
+  display: none;
+}
+
+body.light #stage3dCanvas,
+body.light .stage3d-labels,
+.stage3d-wrap.is-fallback #stage3dCanvas,
+.stage3d-wrap.is-fallback .stage3d-labels {
+  display: none;
+}
+
+body.light #seatSvg,
+.stage3d-wrap.is-fallback #seatSvg {
+  display: block;
+}
+
+@media (max-width: 640px) {
+  .stage3d-label {
+    padding: 3px 7px;
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
+    gap: 0;
+  }
+
+  .stage3d-label small {
+    display: none;
+  }
+
+  .nebula-node-btn {
+    padding: 4px 9px;
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
+  }
+}
+
+.voice-ring-badge {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 12.5px;
+  letter-spacing: 0.14em;
+  color: var(--gold);
+  opacity: 0.88;
+}
+
+/* ============================================================
+   05 / 3D RESONANCE NEBULA & GLOBE MEMBER LEGEND
+============================================================ */
+.nebula-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 600 / 410;
+  min-height: 300px;
+  border: 1px solid var(--gold-hair);
+  background: radial-gradient(ellipse at 50% 50%, rgba(18, 56, 66, 0.34), rgba(4, 11, 17, 0.96) 78%);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+#nebulaCanvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+.nebula-labels {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.nebula-node-btn {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: auto;
+  background: rgba(6, 18, 26, 0.72);
+  border: 1px solid rgba(222, 193, 142, 0.42);
+  border-radius: 999px;
+  padding: 5px 13px;
+  color: var(--gold-bright);
+  font-family: var(--font-serif);
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  white-space: nowrap;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  transition: border-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.nebula-node-btn.is-primary {
+  border-color: var(--gold-bright);
+  color: #fff8e8;
+  box-shadow: 0 0 22px rgba(222, 193, 142, 0.32);
+}
+
+.nebula-node-btn.active,
+.nebula-node-btn:hover {
+  border-color: var(--ice);
+  color: var(--ice);
+  box-shadow: 0 0 22px rgba(143, 255, 228, 0.45);
+}
+
+.nebula-wrap .globe-hint {
+  position: absolute;
+  bottom: 10px;
+  left: 0;
+  right: 0;
+  margin: 0;
+  pointer-events: none;
+}
+
+body.light #nebulaCanvas,
+body.light .nebula-labels,
+.nebula-wrap.is-fallback #nebulaCanvas,
+.nebula-wrap.is-fallback .nebula-labels {
+  display: none;
+}
+
+body.light .star-fallback-wrap,
+.nebula-wrap.is-fallback .star-fallback-wrap {
+  display: block !important;
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.globe-controls {
+  margin-top: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.globe-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.legend-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px;
+  border: 1px solid rgba(222, 193, 142, 0.25);
+  background: rgba(6, 18, 26, 0.5);
+  color: var(--ink-mist);
+  font-family: var(--font-serif);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: border-color 0.25s ease, color 0.25s ease;
+}
+
+.legend-btn.active,
+.legend-btn:hover {
+  border-color: var(--gold-bright);
+  color: var(--gold-bright);
+}
+
+.dot-gold,
+.dot-jade {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.dot-gold {
+  background: #f2d194;
+  box-shadow: 0 0 8px #f2d194;
+}
+
+.dot-jade {
+  background: #8fffe4;
+  box-shadow: 0 0 8px #8fffe4;
+}
+
+.city-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.city-label {
+  font-size: 11.5px;
+  letter-spacing: 0.14em;
+  color: var(--ink-muted);
+}
+
+.globe-controls .city-buttons {
+  margin-top: 0;
+  gap: 8px;
+}
+
+#globeMemberButtons {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: 340px;
+  gap: 8px;
+}
+
+#globeMemberButtons .city-btn {
+  text-align: center;
+  padding: 7px 8px;
+  white-space: nowrap;
+}
+
+.city-btn.is-member {
+  border-color: rgba(143, 255, 228, 0.28);
+  color: #bceee2;
+}
+
+.city-btn.is-member:hover,
+.city-btn.is-member.active {
+  border-color: #8fffe4;
+  color: #8fffe4;
+  background: rgba(143, 255, 228, 0.09);
+}
+
+/* ============================================================
+   EASTER EGG TRIGGER & ANCIENT SNOW-RUIN EPILOGUE
+============================================================ */
+.easter-trigger-wrap {
+  margin-top: 32px;
+}
+
+.epilogue-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: none;
+  border: 1px solid rgba(222, 193, 142, 0.34);
+  border-radius: 999px;
+  padding: 9px 20px;
+  color: var(--gold-bright);
+  font-family: var(--font-serif);
+  font-size: 13px;
+  letter-spacing: 0.18em;
+  cursor: pointer;
+  transition: border-color 0.35s ease, color 0.35s ease, background 0.35s ease;
+}
+
+.epilogue-trigger:hover {
+  border-color: var(--ice);
+  color: var(--ice);
+  background: rgba(143, 255, 228, 0.06);
+}
+
+.footer-link-btn {
+  background: none;
+  border: none;
+  color: var(--gold);
+  font-family: var(--font-serif);
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  cursor: pointer;
+  padding: 0;
+  transition: color 0.25s ease;
+}
+
+.footer-link-btn:hover {
+  color: var(--ice);
+}
+
+.epilogue-sentinel {
+  height: 12px;
+  width: 100%;
+  pointer-events: none;
+}
+
+/* Fullscreen hushed snow-ruin Easter egg overlay */
+.finale-epilogue {
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  display: grid;
+  place-items: center;
+  background: #030a0f;
+  opacity: 0;
+  transition: opacity 1.35s ease;
+  overflow: hidden;
+}
+
+.finale-epilogue.is-open {
+  opacity: 1;
+}
+
+.epilogue-bg {
+  position: absolute;
+  inset: 0;
+}
+
+.epilogue-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 55%;
+  filter: brightness(0.76) contrast(1.06) saturate(0.9);
+  transform: scale(1.04);
+  transition: transform 8s ease-out;
+}
+
+.finale-epilogue.is-open .epilogue-bg img {
+  transform: scale(1.0);
+}
+
+.epilogue-vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 48%, rgba(4, 15, 22, 0.12) 0%, rgba(2, 8, 13, 0.72) 86%),
+    linear-gradient(180deg, rgba(2, 8, 13, 0.56) 0%, transparent 32%, transparent 64%, rgba(2, 7, 12, 0.88) 100%);
+}
+
+.epilogue-snow {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.epilogue-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  height: 100%;
+  width: 100%;
+  padding: 6vh 24px 10vh;
+  text-align: center;
+}
+
+.epilogue-quote {
+  margin: 0 0 28px;
+  font-size: clamp(22px, 3vw, 38px);
+  font-weight: 300;
+  letter-spacing: 0.24em;
+  color: #f4efe4;
+  text-shadow: 0 4px 30px rgba(0, 0, 0, 0.85), 0 0 18px rgba(143, 255, 228, 0.28);
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 1.8s ease 0.65s, transform 1.8s var(--ease-luxury) 0.65s;
+}
+
+.finale-epilogue.is-open .epilogue-quote {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.epilogue-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 6px;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 1.6s ease 1.75s, transform 1.6s var(--ease-luxury) 1.75s;
+}
+
+.finale-epilogue.is-open .epilogue-actions {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.epilogue-actions button {
+  background: none;
+  border: none;
+  border-bottom: 1px solid transparent;
+  padding: 6px 10px;
+  color: var(--gold-bright);
+  font-family: var(--font-serif);
+  font-size: clamp(14px, 1.3vw, 17px);
+  letter-spacing: 0.2em;
+  cursor: pointer;
+  transition: color 0.3s ease, border-color 0.3s ease;
+}
+
+.epilogue-actions button:hover {
+  color: #9bf5f4;
+  border-bottom-color: #9bf5f4;
+}
+
+.ep-sep {
+  color: rgba(222, 193, 142, 0.45);
+  font-size: 14px;
+  user-select: none;
+}
+
+.epilogue-close {
+  position: absolute;
+  top: 26px;
+  right: clamp(20px, 4vw, 48px);
+  background: rgba(4, 13, 20, 0.55);
+  border: 1px solid rgba(222, 193, 142, 0.32);
+  border-radius: 999px;
+  padding: 7px 16px;
+  color: rgba(242, 223, 183, 0.85);
+  font-family: var(--font-serif);
+  font-size: 12.5px;
+  letter-spacing: 0.14em;
+  cursor: pointer;
+  transition: border-color 0.3s ease, color 0.3s ease;
+}
+
+.epilogue-close:hover {
+  border-color: var(--ice);
+  color: var(--ice);
+}
+
+body.epilogue-active .site-header,
+body.epilogue-active .movement-rail {
+  opacity: 0 !important;
+  pointer-events: none;
+  transition: opacity 0.8s ease;
+}

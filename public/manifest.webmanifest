@@ -1,0 +1,26 @@
+{
+  "name": "迷獸室內樂團 · MISOL Chamber Orchestra",
+  "short_name": "MISOL",
+  "description": "迷獸室內樂團（MISOL Chamber Orchestra）創立於 2016 年 6 月 28 日。我們奏響每一種存在的聲音。",
+  "lang": "zh-Hant",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#06121b",
+  "theme_color": "#06121b",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

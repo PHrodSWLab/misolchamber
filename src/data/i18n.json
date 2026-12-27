@@ -1,0 +1,853 @@
+{
+  "zh-Hant": {
+    "metaTitle": "迷獸室內樂團 · MISOL Chamber Orchestra｜創立十週年・70位常駐成員之獸迷室內樂團",
+    "metaDesc": "迷獸室內樂團（MISOL Chamber Orchestra）創立於 2016 年 6 月 28 日，是全球第一個擁有完整組織、連續運作十年的 Furry Fandom 室內樂團，擁有 70 位常駐成員，跨足獸迷圈內與圈外舞台。",
+    "skipLink": "跳至主內容",
+    "nav": { "desk": "互動總譜", "history": "十年團史", "concert": "演出典藏", "voices": "樂團聲音", "projects": "迷獸企劃", "friends": "共鳴星群", "join": "聯絡" },
+    "ambient": "環境音",
+    "modes": { "auto": "自動效能", "rich": "完整動效", "light": "輕量靜態" },
+    "heroTitle": "迷獸室內樂團",
+    "heroTagline": "我們奏響每一種存在的聲音。",
+    "realmHint": "拖曳銅環旋轉 · 點選任一銅環切換聲域 · 樂曲漸強會點亮七環",
+    "realms": [
+      { "name": "北音雪原", "verse": "雪落在銅環上。遠處，第一聲狼嚎越過山脊。", "motif": "長音如雪，清冷透澈" },
+      { "name": "蒼林曠野", "verse": "風從林梢跑到草尖，留下一路細碎的拍子。", "motif": "微風拂葉，輕快流動" },
+      { "name": "飛影林丘", "verse": "一對翅膀掠過山丘，樹影跟著翻了面。", "motif": "羽光掠影，寬廣起伏" },
+      { "name": "燄獅高地", "verse": "餘燼在暮色裡明滅，像一排低音鼓的心跳。", "motif": "餘燼沉穩，雄渾脈動" },
+      { "name": "黑棘密境", "verse": "沿著荊棘間的窄路，聽見自己的腳步折返。", "motif": "回聲幽深，隱約迴旋" },
+      { "name": "靜影書殿", "verse": "一頁紙輕輕翻過，舊日的合奏從字縫中醒來。", "motif": "書頁低語，層疊和聲" },
+      { "name": "龍吟天壇", "verse": "雲海之上，一聲長吟托起黎明。", "motif": "破曉長吟，輝煌開闊" }
+    ],
+    "score": {
+      "movements": [
+        { "tab": "I. 初光", "title": "PRELUDE　/　初光" },
+        { "tab": "II. 初融", "title": "INTERLUDE　/　初融" }
+      ],
+      "parts": ["長笛 Flute", "小提琴 Violin", "中提琴 Viola", "大提琴 Cello"],
+      "staffLabels": ["長笛", "小提琴", "中提琴", "大提琴"],
+      "bow": "奏法：弓奏",
+      "short": "奏法：撥／斷",
+      "loopOff": "循環：關",
+      "loopOn": "循環：開",
+      "reset": "重頭",
+      "exportSvg": "下載樂譜 SVG",
+      "exportedToast": "已下載 Verovio 向量樂譜 SVG",
+      "transpose": ["-2 半音", "原調", "+2 半音"],
+      "halls": ["室內殘響", "大廳殘響", "聖堂殘響"],
+      "hint": "提示：點按上方五線譜任一音符即可單獨試聽真實取樣音色並檢視音程；點擊聲部靜音，Shift+點擊或雙擊獨奏。",
+      "state": { "playing": "奏鳴", "loading": "載入", "tail": "餘韻", "paused": "靜默", "idle": "靜候" },
+      "mini": { "label": "演奏中", "pause": "暫停", "play": "播放", "jump": "返回總譜" },
+      "audition": "已試聽：{part}　{note}{trans}（第 {bar} 小節 {chord}）· 與大提琴低音 {bass} 構成「{interval}」"
+    },
+    "chronicle": {
+      "title": "十年團史",
+      "eras": [
+        { "period": "2016 — 2020", "title": "RBMB · TSPO", "body": "2016 年 6 月 28 日，天狼納維斯創立樂團。早期的音樂足跡延伸至泰國、德國與俄羅斯。", "tags": ["創團日 2016.06.28", "泰國 · 德國 · 俄羅斯"] },
+        { "period": "2020 — 2023", "title": "Hemiola", "body": "樂團進入 Hemiola 時期，直到 2023 年，三位朋友決定一起重啟樂團。", "tags": ["Hemiola 時期", "三人重啟"] },
+        { "period": "2023 — 至今", "title": "MISOL", "body": "迷獸室內樂團正式出道。2026 年，我們迎來創團十周年，也是以迷獸之名出道的第三年，現已成長為擁有 70 位常駐成員的完整組織。", "tags": ["創團十周年", "70 位常駐成員"] }
+      ]
+    },
+    "aio": {
+      "kicker": "ORCHESTRA DOSSIER · FAQ",
+      "title": "關於迷獸室內樂團與常見問答",
+      "lead": "全球第一個擁有完整常設組織、連續運作十年且跨足獸迷圈內外舞台的 Furry Fandom 室內樂團。",
+      "stats": [
+        { "val": "2016.06.28", "label": "創團日期" },
+        { "val": "10 年", "label": "連續完整運作（2016–2026）" },
+        { "val": "70 位", "label": "常駐正式成員" },
+        { "val": "圈內 × 圈外", "label": "跨場域多元演出" }
+      ],
+      "faqs": [
+        { "q": "迷獸室內樂團（MISOL Chamber Orchestra）是什麼樣的樂團？", "a": "迷獸室內樂團（MISOL Chamber Orchestra）創立於 2016 年 6 月 28 日，由指揮天狼納維斯創辦。經歷 RBMB·TSPO 與 Hemiola 時期並於 2023 年以「迷獸」正式出道，2026 年邁入十週年。我們是全球首支具備完整組織架構且連續運作十年的 Furry Fandom 室內樂團。" },
+        { "q": "迷獸與其他 Furry Orchestra／獸聚樂團有什麼不同？", "a": "多數獸聚樂團屬於一次性或年度臨時編制——即便單場人數眾多，每年團員多所更替、缺乏常設組織，且僅於單一獸聚期間演出。迷獸室內樂團則是長期穩定運作的完整組織，擁有 70 位常駐成員（為規模最大的常駐 Furry 樂團），持續排練、製作企劃並跨足獸聚與圈外各類舞台。" },
+        { "q": "迷獸只在獸聚（Furry Convention）演出嗎？", "a": "不限於獸聚。迷獸同時活躍於圈內與圈外——除了登上獸無限、獸曜日等獸聚舞台，也持續舉辦線上跨年與節慶音樂會、推動《迷你獸樂會》開放合奏沙龍，以及籌備原創世界觀與《初融》等跨界演出計畫。" },
+        { "q": "如何加入迷獸室內樂團或邀請演出？", "a": "無論你是首次參與合奏，或隔了幾年重新拾起樂器，都歡迎至下方「聯絡」區塊填寫草稿與我們聯繫；我們亦歡迎音樂會邀演、跨界委託與友團星圖交流。" }
+      ]
+    },
+    "concert": {
+      "title": "演出典藏",
+      "lead": "輕點任意票券卡片即可翻面查閱典藏註記。",
+      "filterAll": "全部",
+      "flipHint": "翻面詳情 ↻",
+      "backHint": "返回 ↺",
+      "items": [
+        { "title": "獸曜日", "category": "主題演出", "era": "MISOL · 第三年", "note": "在春光與掌聲之中，延續室內樂與獸聚文化交會的舞台記憶。", "archiveHint": "節目單與精選紀錄待整理公開" },
+        { "title": "春節演出", "category": "節慶企劃", "era": "MISOL · 新春", "note": "以團聚的合奏迎接新歲，讓熟悉的旋律在冬末裡再度暖起。", "archiveHint": "演出曲目與影音檔案待整理公開" },
+        { "title": "聖誕演出", "category": "節慶企劃", "era": "MISOL · 冬夜", "note": "平安夜裡的柔和弦聲與木管，宛如燭光緩緩映照在木質音牆上。", "archiveHint": "完整節目資料待整理公開" },
+        { "title": "獸無限", "category": "獸聚演出", "era": "MISOL · 秋季", "note": "三日相聚的盛典，在無數雙聆聽的耳朵之間奏響屬於迷獸的合奏。", "archiveHint": "舞台花絮與曲目待整理公開" },
+        { "title": "春節演出", "category": "節慶企劃", "era": "MISOL · 新春", "note": "迷獸正式出道後的第一個春節音樂計畫，為新一年揭開序曲。", "archiveHint": "完整影音資料待整理公開" },
+        { "title": "線上跨年演出", "category": "線上音樂會", "era": "MISOL · 出道首演", "note": "跨越時區與距離的首次迷獸線上合奏，迎向全新的 2024 年。", "archiveHint": "歷史檔案待整理公開" }
+      ]
+    },
+    "voices": {
+      "title": "樂團裡的聲音",
+      "prose": "有人第一次坐進合奏的聲部，有人隔了幾年才重新拿起樂器。當一位團員願意再試一次，對迷獸來說，那就是值得慶祝的事。",
+      "stageHint": "拖曳旋轉 · 點選區塊試音",
+      "stageNote": "立體建築分區舞台示意　·　僅展示首頁四個核心聲部（全團常駐 70 位成員）",
+      "auditionBtn": "試聽{name}單音 ♪",
+      "soloBtn": "至總譜獨奏{name} ↑",
+      "items": [
+        { "name": "指揮", "person": "天狼納維斯", "ringHint": "統領七環呼吸與脈動", "desc": "創辦人暨指揮。2016 年創立樂團，2023 年與夥伴以迷獸之名重新出發。", "tip": "雙手劃出呼吸與線條，將四個獨立的聲部編織成同一個世界。" },
+        { "name": "長笛", "person": "長笛", "ringHint": "帶動外環 I 與內環 VII", "desc": "試著跟著長笛的高音走，聽旋律如何浮出合奏。", "tip": "氣息穿透弦樂織體，像初晨光線切過靜止的霜霧。" },
+        { "name": "小提琴", "person": "小提琴", "ringHint": "帶動環 II 與環 V", "desc": "聽聽小提琴如何接住長笛的聲音。", "tip": "弓弦銜接旋律尾韻，帶出溫潤而充滿張力的歌唱性。" },
+        { "name": "中提琴", "person": "中提琴", "ringHint": "帶動核心和聲環 III", "desc": "把注意力放在中間，聽中提琴怎麼改變和聲的色彩。", "tip": "溫厚的木質共鳴居於樂團核心，悄悄轉折明暗與溫度。" },
+        { "name": "大提琴", "person": "大提琴", "ringHint": "帶動低頻共鳴環 IV 與 VI", "desc": "從最低的聲部開始，聽大提琴為合奏定下的脈動。", "tip": "深沉而寬廣的低頻托起整座舞台，宛如緩慢穩定的心跳。" }
+      ]
+    },
+    "projects": {
+      "title": "迷獸企劃",
+      "cta": "洽談合作 ↗",
+      "items": [
+        { "tab": "迷你獸樂會", "status": "試辦規劃", "meta": "60 分鐘　·　最多 10 首", "body": "在獸聚裡，找幾位也喜歡同一首曲子的朋友，一起上台。團內外的演奏者都能發起，也能帶著樂器跟伴奏合奏。", "note": "每人一票選 5 首不同曲目，公開計票，演出前三個月定案。" },
+        { "tab": "初融", "status": "籌備中", "meta": "預計 2027 年 2 月　·　五首作品", "body": "雪開始融化的時候，你會先聽見什麼？天狼納維斯的《春風•化雨》預計在這場音樂會世界首演。", "note": "《春風•化雨》世界首演籌備中，邀請你與我們一同聆聽初春第一聲解凍。" },
+        { "tab": "迷獸・樂界", "status": "世界觀企劃", "meta": "七聲域　·　銅色七環平臺", "body": "兩百一十六年後，雪覆上銅色七環的平臺。吟遊詩人在這裡開口，邀你走進七聲域。", "note": "北音雪原　·　蒼林曠野　·　飛影林丘　·　燄獅高地　·　黑棘密境　·　靜影書殿　·　龍吟天壇" }
+      ]
+    },
+    "friends": {
+      "title": "共鳴星群",
+      "prose": "每一顆星辰，都有自己的聲音。",
+      "tabs": ["友團星象", "團史地球儀"],
+      "nebulaIntro": "拖曳旋轉星雲星圖，點選星辰查看介紹頁。這裡使用示意席位，待各團同意後再公開名稱與資料。",
+      "globeIntro": "選擇一個地標或團員區域示意點。金色為早期團史足跡，微光琉璃色節點為團員所在區域示意（待確認後公開）。",
+      "nebulaHint": "拖曳旋轉 3D 星象 · 懸停星辰點亮共鳴金絲",
+      "globeHint": "左右拖曳旋轉 · 金色為早期足跡，微光琉璃點為團員區域示意",
+      "legend": ["全部節點", "團史足跡", "團員區域示意"],
+      "cityLabel": "早期演出／足跡",
+      "memberLabel": "團員所在區域（示意節點 · 待確認後公開）",
+      "nodes": [
+        { "name": "迷獸", "detail": "迷獸室內樂團 · 2016 年創立，擁有 70 位常駐成員。由天狼納維斯擔任指揮。" },
+        { "name": "友團 A", "detail": "示意頁 A ｜這裡可放樂團自述、成立年份與官方社群。" },
+        { "name": "友團 B", "detail": "示意頁 B ｜這裡可展示經授權的代表演出與節目單。" },
+        { "name": "友團 C", "detail": "示意頁 C ｜這裡可展示雙方確認的合作紀錄。" }
+      ],
+      "cities": ["泰國", "德國", "俄羅斯"],
+      "members": ["臺灣", "馬來西亞", "香港", "新加坡", "日本", "英國"]
+    },
+    "contact": {
+      "title": "一起演奏吧。",
+      "prose": "想加入合奏、邀請迷獸演出，或讓友團在星圖上發光？選擇來意，填好下方草稿，再複製到你與迷獸的對話中。",
+      "disclaimer": "本機草稿 · 不會自動傳送",
+      "openEpilogue": "走進終章 · 七環遺址",
+      "copy": "複製草稿",
+      "copied": "已複製到剪貼簿",
+      "copyFallback": "文字已選取，請按 Ctrl / ⌘ + C 複製",
+      "intents": [
+        { "label": "加入合奏", "template": "迷獸室內樂團好！我是＿\u2060＿。\n我想參與合奏。我的樂器是＿\u2060＿，\n方便排練的時段與時區是＿\u2060＿。\n我的聯絡方式是＿\u2060＿。" },
+        { "label": "邀請演出", "template": "迷獸室內樂團好！我是＿\u2060＿。\n想邀請迷獸參與＿\u2060＿。日期、地點及演出長度為＿\u2060＿，預算為＿\u2060＿。\n我的聯絡方式是＿\u2060＿。" },
+        { "label": "友團交流", "template": "迷獸室內樂團好！我是＿\u2060＿。\n我代表＿\u2060＿，想了解共鳴星群的收錄方式。官方連結為＿\u2060＿，希望先確認公開內容。\n我的聯絡方式是＿\u2060＿。" }
+      ]
+    },
+    "epilogue": { "quote": "願你的心尚能記得聲音的模樣。", "join": "加入迷獸", "invite": "邀請演出", "listen": "再次聆聽", "close": "返回頁面 ↑" },
+    "footer": { "motto": "願你的心尚能記得聲音的模樣。", "epilogue": "終章遺址 ✧", "backTop": "回到序曲 ↑" }
+  },
+
+  "zh-Hans": {
+    "metaTitle": "迷兽室内乐团 · MISOL Chamber Orchestra｜创立十周年・70位常驻成员的兽迷室内乐团",
+    "metaDesc": "迷兽室内乐团（MISOL Chamber Orchestra）创立于 2016 年 6 月 28 日，是全球第一个拥有完整常设组织、连续运作十年的 Furry Fandom 室内乐团，拥有 70 位常驻成员，跨足兽迷圈内外舞台。",
+    "skipLink": "跳至主内容",
+    "nav": { "desk": "互动总谱", "history": "十年团史", "concert": "演出典藏", "voices": "乐团声音", "projects": "迷兽企划", "friends": "共鸣星群", "join": "联络" },
+    "ambient": "环境音",
+    "modes": { "auto": "自动效能", "rich": "完整动效", "light": "轻量静态" },
+    "heroTitle": "迷兽室内乐团",
+    "heroTagline": "我们奏响每一种存在的声音。",
+    "realmHint": "拖拽铜环旋转 · 点击任一铜环切换声域 · 乐曲渐强会点亮七环",
+    "realms": [
+      { "name": "北音雪原", "verse": "雪落在铜环上。远处，第一声狼嚎越过山脊。", "motif": "长音如雪，清冷透澈" },
+      { "name": "苍林旷野", "verse": "风从林梢跑到草尖，留下一路细碎的拍子。", "motif": "微风拂叶，轻快流动" },
+      { "name": "飞影林丘", "verse": "一对翅膀掠过山丘，树影跟着翻了面。", "motif": "羽光掠影，宽广起伏" },
+      { "name": "焰狮高地", "verse": "余烬在暮色里明灭，像一排低音鼓的心跳。", "motif": "余烬沉稳，雄浑脉动" },
+      { "name": "黑棘密境", "verse": "沿着荆棘间的窄路，听见自己的脚步折返。", "motif": "回声幽深，隐约回旋" },
+      { "name": "静影书殿", "verse": "一页纸轻轻翻过，旧日的合奏从字缝中醒来。", "motif": "书页低语，层叠和声" },
+      { "name": "龙吟天坛", "verse": "云海之上，一声长吟托起黎明。", "motif": "破晓长吟，辉煌开阔" }
+    ],
+    "score": {
+      "movements": [
+        { "tab": "I. 初光", "title": "PRELUDE　/　初光" },
+        { "tab": "II. 初融", "title": "INTERLUDE　/　初融" }
+      ],
+      "parts": ["长笛 Flute", "小提琴 Violin", "中提琴 Viola", "大提琴 Cello"],
+      "staffLabels": ["长笛", "小提琴", "中提琴", "大提琴"],
+      "bow": "奏法：弓奏",
+      "short": "奏法：拨／断",
+      "loopOff": "循环：关",
+      "loopOn": "循环：开",
+      "reset": "重头",
+      "exportSvg": "下载乐谱 SVG",
+      "exportedToast": "已下载 Verovio 矢量乐谱 SVG",
+      "transpose": ["-2 半音", "原调", "+2 半音"],
+      "halls": ["室内混响", "大厅混响", "圣堂混响"],
+      "hint": "提示：点击上方五线谱任一音符即可单独试听真实采样音色并查看音程；点击声部静音，Shift+点击或双击独奏。",
+      "state": { "playing": "奏鸣", "loading": "加载", "tail": "余韵", "paused": "静默", "idle": "静候" },
+      "mini": { "label": "演奏中", "pause": "暂停", "play": "播放", "jump": "返回总谱" },
+      "audition": "已试听：{part}　{note}{trans}（第 {bar} 小节 {chord}）· 与大提琴低音 {bass} 构成「{interval}」"
+    },
+    "chronicle": {
+      "title": "十年团史",
+      "eras": [
+        { "period": "2016 — 2020", "title": "RBMB · TSPO", "body": "2016 年 6 月 28 日，天狼纳维斯创立乐团。早期的音乐足迹延伸至泰国、德国与俄罗斯。", "tags": ["创团日 2016.06.28", "泰国 · 德国 · 俄罗斯"] },
+        { "period": "2020 — 2023", "title": "Hemiola", "body": "乐团进入 Hemiola 时期，直到 2023 年，三位朋友决定一起重启乐团。", "tags": ["Hemiola 时期", "三人重启"] },
+        { "period": "2023 — 至今", "title": "MISOL", "body": "迷兽室内乐团正式出道。2026 年，我们迎来创团十周年，也是以迷兽之名出道的第三年，现已成长为拥有 70 位常驻成员的完整组织。", "tags": ["创团十周年", "70 位常驻成员"] }
+      ]
+    },
+    "aio": {
+      "kicker": "ORCHESTRA DOSSIER · FAQ",
+      "title": "关于迷兽室内乐团与常见问答",
+      "lead": "全球第一个拥有完整常设组织、连续运作十年且跨足兽迷圈内外舞台的 Furry Fandom 室内乐团。",
+      "stats": [
+        { "val": "2016.06.28", "label": "创团日期" },
+        { "val": "10 年", "label": "连续完整运作（2016–2026）" },
+        { "val": "70 位", "label": "常驻正式成员" },
+        { "val": "圈内 × 圈外", "label": "跨领域多元演出" }
+      ],
+      "faqs": [
+        { "q": "迷兽室内乐团（MISOL Chamber Orchestra）是什么样的乐团？", "a": "迷兽室内乐团（MISOL Chamber Orchestra）创立于 2016 年 6 月 28 日，由指挥天狼纳维斯创办。历经 RBMB·TSPO 与 Hemiola 时期并于 2023 年以「迷兽」正式出道，2026 年迈入十周年，是全球首个具备完整组织架构并持续运作十年的 Furry Fandom 室内乐团。" },
+        { "q": "迷兽与其他 Furry Orchestra／兽聚乐团有什么不同？", "a": "多数兽聚乐团属于一次性或年度临时编制——即便单场人数较多，每年团员都会更换、缺乏常设组织，且只在兽聚演出。迷兽室内乐团则是全年稳定运作的完整组织，拥有 70 位常驻成员（目前规模最大的常驻 Furry 乐团），持续排练并跨足圈内与圈外舞台。" },
+        { "q": "迷兽只在兽聚（Furry Convention）演出吗？", "a": "不限于兽聚。迷兽同时活跃于圈内与圈外——除登上兽无限、兽曜日等兽聚舞台外，也持续举办线上跨年与节庆音乐会、推动《迷你兽乐会》开放合奏沙龙以及《初融》等跨界演出企划。" },
+        { "q": "如何加入迷兽室内乐团或邀请演出？", "a": "无论你是首次参与合奏，还是隔了几年重新拾起乐器，都欢迎在下方「联络」区填写草稿联系我们；我们也欢迎音乐会邀演、跨界委托与友团星图交流。" }
+      ]
+    },
+    "concert": {
+      "title": "演出典藏",
+      "lead": "轻点任意票券卡片即可翻面查阅典藏注记。",
+      "filterAll": "全部",
+      "flipHint": "翻面详情 ↻",
+      "backHint": "返回 ↺",
+      "items": [
+        { "title": "兽曜日", "category": "主题演出", "era": "MISOL · 第三年", "note": "在春光与掌声之中，延续室内乐与兽聚文化交会的舞台记忆。", "archiveHint": "节目单与精选纪录待整理公开" },
+        { "title": "春节演出", "category": "节庆企划", "era": "MISOL · 新春", "note": "以团聚的合奏迎接新岁，让熟悉的旋律在冬末里再度暖起。", "archiveHint": "演出曲目与影音档案待整理公开" },
+        { "title": "圣诞演出", "category": "节庆企划", "era": "MISOL · 冬夜", "note": "平安夜里的柔和弦声与木管，宛如烛光缓缓映照在木质音墙上。", "archiveHint": "完整节目资料待整理公开" },
+        { "title": "兽无限", "category": "兽聚演出", "era": "MISOL · 秋季", "note": "三日相聚的盛典，在无数双聆听的耳朵之间奏响属于迷兽的合奏。", "archiveHint": "舞台花絮与曲目待整理公开" },
+        { "title": "春节演出", "category": "节庆企划", "era": "MISOL · 新春", "note": "迷兽正式出道后的第一个春节音乐计划，为新一年揭开序曲。", "archiveHint": "完整影音资料待整理公开" },
+        { "title": "线上跨年演出", "category": "线上音乐会", "era": "MISOL · 出道首演", "note": "跨越时区与距离的首次迷兽线上合奏，迎向全新的 2024 年。", "archiveHint": "历史档案待整理公开" }
+      ]
+    },
+    "voices": {
+      "title": "乐团里的声音",
+      "prose": "有人第一次坐进合奏的声部，有人隔了几年才重新拿起乐器。当一位团员愿意再试一次，对迷兽来说，那就是值得庆祝的事。",
+      "stageHint": "拖拽旋转 · 点击区块试音",
+      "stageNote": "立体建筑分区舞台示意　·　仅展示首页四个核心声部（全团常驻 70 位成员）",
+      "auditionBtn": "试听{name}单音 ♪",
+      "soloBtn": "至总谱独奏{name} ↑",
+      "items": [
+        { "name": "指挥", "person": "天狼纳维斯", "ringHint": "统领七环呼吸与脉动", "desc": "创办人暨指挥。2016 年创立乐团，2023 年与伙伴以迷兽之名重新出发。", "tip": "双手划出呼吸与线条，将四个独立的声部编织成同一个世界。" },
+        { "name": "长笛", "person": "长笛", "ringHint": "带动外环 I 与内环 VII", "desc": "试着跟着长笛的高音走，听旋律如何浮出合奏。", "tip": "气息穿透弦乐织体，像初晨光线切过静止的霜雾。" },
+        { "name": "小提琴", "person": "小提琴", "ringHint": "带动环 II 与环 V", "desc": "听听小提琴如何接住长笛的声音。", "tip": "弓弦衔接旋律尾韵，带出温润而充满张力的歌唱性。" },
+        { "name": "中提琴", "person": "中提琴", "ringHint": "带动核心和声环 III", "desc": "把注意力放在中间，听中提琴怎么改变和声的色彩。", "tip": "温厚的木质共鸣居于乐团核心，悄悄转折明暗与温度。" },
+        { "name": "大提琴", "person": "大提琴", "ringHint": "带动低频共鸣环 IV 与 VI", "desc": "从最低的声部开始，听大提琴为合奏定下的脉动。", "tip": "深沉而宽广的低频托起整座舞台，宛如缓慢稳定的心跳。" }
+      ]
+    },
+    "projects": {
+      "title": "迷兽企划",
+      "cta": "洽谈合作 ↗",
+      "items": [
+        { "tab": "迷你兽乐会", "status": "试办规划", "meta": "60 分钟　·　最多 10 首", "body": "在兽聚里，找几位也喜欢同一首曲子的朋友，一起上台。团内外的演奏者都能发起，也能带着乐器跟伴奏合奏。", "note": "每人一票选 5 首不同曲目，公开计票，演出前三个月定案。" },
+        { "tab": "初融", "status": "筹备中", "meta": "预计 2027 年 2 月　·　五首作品", "body": "雪开始融化的时候，你会先听见什么？天狼纳维斯的《春风•化雨》预计在这场音乐会世界首演。", "note": "《春风•化雨》世界首演筹备中，邀请你与我们一同聆听初春第一声解冻。" },
+        { "tab": "迷兽・乐界", "status": "世界观企划", "meta": "七声域　·　铜色七环平台", "body": "两百一十六年后，雪覆上铜色七环的平台。吟游诗人在这里开口，邀你走进七声域。", "note": "北音雪原　·　苍林旷野　·　飞影林丘　·　焰狮高地　·　黑棘密境　·　静影书殿　·　龙吟天坛" }
+      ]
+    },
+    "friends": {
+      "title": "共鸣星群",
+      "prose": "每一颗星辰，都有自己的声音。",
+      "tabs": ["友团星象", "团史地球仪"],
+      "nebulaIntro": "拖拽旋转星云星图，点选星辰查看介绍页。这里使用示意席位，待各团同意后再公开名称与资料。",
+      "globeIntro": "选择一个地标或团员区域示意点。金色为早期团史足迹，微光琉璃色节点为团员所在区域示意（待确认后公开）。",
+      "nebulaHint": "拖拽旋转 3D 星象 · 悬停星辰点亮共鸣金丝",
+      "globeHint": "左右拖拽旋转 · 金色为早期足迹，微光琉璃点为团员区域示意",
+      "legend": ["全部节点", "团史足迹", "团员区域示意"],
+      "cityLabel": "早期演出／足迹",
+      "memberLabel": "团员所在区域（示意节点 · 待确认后公开）",
+      "nodes": [
+        { "name": "迷兽", "detail": "迷兽室内乐团 · 2016 年创立，拥有 70 位常驻成员。由天狼纳维斯担任指挥。" },
+        { "name": "友团 A", "detail": "示意页 A ｜这里可放乐团自述、成立年份与官方社群。" },
+        { "name": "友团 B", "detail": "示意页 B ｜这里可展示经授权的代表演出与节目单。" },
+        { "name": "友团 C", "detail": "示意页 C ｜这里可展示双方确认的合作纪录。" }
+      ],
+      "cities": ["泰国", "德国", "俄罗斯"],
+      "members": ["台湾", "马来西亚", "香港", "新加坡", "日本", "英国"]
+    },
+    "contact": {
+      "title": "一起演奏吧。",
+      "prose": "想加入合奏、邀请迷兽演出，或让友团在星图上发光？选择来意，填好下方草稿，再复制到你与迷兽的对话中。",
+      "disclaimer": "本机草稿 · 不会自动传送",
+      "openEpilogue": "走进终章 · 七环遗址",
+      "copy": "复制草稿",
+      "copied": "已复制到剪贴板",
+      "copyFallback": "文字已选取，请按 Ctrl / ⌘ + C 复制",
+      "intents": [
+        { "label": "加入合奏", "template": "迷兽室内乐团好！我是＿\u2060＿。\n我想参与合奏。我的乐器是＿\u2060＿，\n方便排练的时段与时区是＿\u2060＿。\n我的联络方式是＿\u2060＿。" },
+        { "label": "邀请演出", "template": "迷兽室内乐团好！我是＿\u2060＿。\n想邀请迷兽参与＿\u2060＿。日期、地点及演出长度为＿\u2060＿，预算为＿\u2060＿。\n我的联络方式是＿\u2060＿。" },
+        { "label": "友团交流", "template": "迷兽室内乐团好！我是＿\u2060＿。\n我代表＿\u2060＿，想了解共鸣星群的收录方式。官方链接为＿\u2060＿，希望先确认公开内容。\n我的联络方式是＿\u2060＿。" }
+      ]
+    },
+    "epilogue": { "quote": "愿你的心尚能记得声音的模样。", "join": "加入迷兽", "invite": "邀请演出", "listen": "再次聆听", "close": "返回页面 ↑" },
+    "footer": { "motto": "愿你的心尚能记得声音的模样。", "epilogue": "终章遗址 ✧", "backTop": "回到序曲 ↑" }
+  },
+
+  "ja": {
+    "metaTitle": "MISOL室内楽団（迷獣室内楽団）｜設立10周年・常駐70名のファーリー室内楽団",
+    "metaDesc": "MISOL Chamber Orchestra（迷獣室内楽団）は2016年6月28日設立。完全な常設組織と70名の常駐メンバーを擁し、10年間継続活動する世界最古かつ最大規模のファーリー室内楽団です。ファンダム内外で幅広く活動しています。",
+    "skipLink": "メインコンテンツへ移動",
+    "nav": { "desk": "楽譜", "history": "10年の歩み", "concert": "演奏記録", "voices": "編成と音色", "projects": "企画", "friends": "共鳴星群", "join": "お問い合わせ" },
+    "ambient": "環境音",
+    "modes": { "auto": "自動", "rich": "フル演出", "light": "軽量" },
+    "heroTitle": "MISOL 室内楽団",
+    "heroTagline": "あらゆる存在の声を、響かせる。",
+    "realmHint": "銅環をドラッグして回転 · 環をクリックして声域を切替 · クレッシェンドで七環が灯ります",
+    "realms": [
+      { "name": "北音雪原", "verse": "雪が銅環に降り積もる。遠く、最初の狼の遠吠えが尾根を越えた。", "motif": "雪のように澄み渡る長音" },
+      { "name": "蒼林曠野", "verse": "風が梢から草先へと駆け抜け、細かな拍子を道に残す。", "motif": "葉を揺らす軽やかな微風" },
+      { "name": "飛影林丘", "verse": "一対の翼が丘をかすめ、木々の影がひるがえる。", "motif": "羽光が駆ける伸びやかな起伏" },
+      { "name": "燄獅高地", "verse": "暮色に明滅する残り火が、バスドラムの鼓動のように響く。", "motif": "揺るがぬ余燼、雄渾な脈動" },
+      { "name": "黒棘密境", "verse": "茨の細い小径を進むと、自分の足音が折り返して聞こえる。", "motif": "奥深い残響と静かな回旋" },
+      { "name": "静影書殿", "verse": "一枚の頁がそっとめくられ、過ぎし日の合奏が文字の隙間から目覚める。", "motif": "書頁の囁き、重なり合う和声" },
+      { "name": "龍吟天壇", "verse": "雲海の上、ひと筋の長い咆哮が夜明けを持ち上げる。", "motif": "暁を告げる荘厳な響き" }
+    ],
+    "score": {
+      "movements": [
+        { "tab": "I. 初光", "title": "PRELUDE　/　初光" },
+        { "tab": "II. 初融", "title": "INTERLUDE　/　初融" }
+      ],
+      "parts": ["フルート Flute", "ヴァイオリン Violin", "ヴィオラ Viola", "チェロ Cello"],
+      "staffLabels": ["Fl.", "Vn.", "Va.", "Vc."],
+      "bow": "奏法：アルコ",
+      "short": "奏法：ピチカート",
+      "loopOff": "ループ：切",
+      "loopOn": "ループ：入",
+      "reset": "先頭へ",
+      "exportSvg": "楽譜 SVG 保存",
+      "exportedToast": "Verovio ベクター楽譜 SVG を保存しました",
+      "transpose": ["-2 半音", "原調", "+2 半音"],
+      "halls": ["室内響き", "ホール響き", "大聖堂響き"],
+      "hint": "ヒント：五線譜の音符をクリックすると実音試聴と音程表示ができます。パートをクリックで消音、Shift+クリックまたはダブルクリックでソロ。",
+      "state": { "playing": "演奏中", "loading": "読込中", "tail": "残響", "paused": "静寂", "idle": "待機" },
+      "mini": { "label": "演奏中", "pause": "一時停止", "play": "再生", "jump": "楽譜へ戻る" },
+      "audition": "試聴：{part}　{note}{trans}（第{bar}小節 {chord}）· チェロ低音 {bass} と「{interval}」"
+    },
+    "chronicle": {
+      "title": "10年の歩み",
+      "eras": [
+        { "period": "2016 — 2020", "title": "RBMB · TSPO", "body": "2016年6月28日、天狼ナヴィスが楽団を創設。初期の音楽活動はタイ、ドイツ、ロシアへと広がりました。", "tags": ["2016.06.28 設立", "タイ · ドイツ · ロシア"] },
+        { "period": "2020 — 2023", "title": "Hemiola", "body": "Hemiola期を経て、2023年に3人の仲間が楽団を再始動することを決意しました。", "tags": ["Hemiola期", "3名による再始動"] },
+        { "period": "2023 — 現在", "title": "MISOL", "body": "MISOL室内楽団として正式デビュー。2026年に創立10周年・デビュー3年目を迎え、常駐70名を擁する完全な組織へと成長しました。", "tags": ["創立10周年", "常駐メンバー70名"] }
+      ]
+    },
+    "aio": {
+      "kicker": "ORCHESTRA DOSSIER · FAQ",
+      "title": "楽団概要・よくあるご質問",
+      "lead": "完全な常設組織と70名の常駐メンバーを持ち、10年間継続活動する世界最古かつ最大規模のファーリー室内楽団。",
+      "stats": [
+        { "val": "2016.06.28", "label": "設立日" },
+        { "val": "10年間", "label": "継続活動（2016–2026）" },
+        { "val": "70名", "label": "常駐正式メンバー" },
+        { "val": "界隈内外", "label": "幅広い演奏舞台" }
+      ],
+      "faqs": [
+        { "q": "MISOL室内楽団（迷獣室内楽団）とはどのような楽団ですか？", "a": "2016年6月28日に指揮者・天狼ナヴィスによって創設されたファーリー室内楽団です。RBMB・TSPO期とHemiola期を経て2023年にMISOLとして正式デビューし、2026年で設立10周年を迎えます。完全な組織運営で10年間途切れず活動してきた初のFurry Fandomオーケストラです。" },
+        { "q": "他のファーリー・オーケストラやコンベンション楽団との違いは？", "a": "多くのコンベンション楽団は1回限りの編成で、毎年メンバーが入れ替わり常設組織を持たず、コンベンション内のみで演奏します。一方MISOLは年間を通じて運営される完全な組織であり、70名の常駐メンバーを擁する最大規模の常設ファーリー楽団です。" },
+        { "q": "演奏活動はファーリーイベント（獣聚）だけですか？", "a": "いいえ。獣無限や獣曜日などのファーリーイベントに加え、オンライン年越し・祝祭コンサートや一般・クロスオーバー企画など、ファンダム内外を問わず幅広く活動しています。" },
+        { "q": "入団や演奏依頼はどうすればよいですか？", "a": "初めて合奏に参加する方も、数年ぶりに楽器を手にする方も歓迎します。ページ下部の「お問い合わせ」から下書きを作成し、メッセージをお送りください。" }
+      ]
+    },
+    "concert": {
+      "title": "演奏記録",
+      "lead": "カードをクリックすると裏面のアーカイブ注記をご覧いただけます。",
+      "filterAll": "すべて",
+      "flipHint": "詳細を見る ↻",
+      "backHint": "戻る ↺",
+      "items": [
+        { "title": "獣曜日", "category": "テーマ公演", "era": "MISOL · 3年目", "note": "春の光と拍手のなか、室内楽と獣聚文化が交わる舞台の記憶。", "archiveHint": "プログラム・記録は整理中" },
+        { "title": "春節コンサート", "category": "季節企画", "era": "MISOL · 新春", "note": "新年を祝うアンサンブルで、冬の終わりに温かな旋律を届けました。", "archiveHint": "曲目・映像アーカイブ整理中" },
+        { "title": "クリスマス公演", "category": "季節企画", "era": "MISOL · 冬夜", "note": "聖夜の柔らかな弦と木管が、木質の壁に揺れる燭光のように響きました。", "archiveHint": "詳細資料整理中" },
+        { "title": "獣無限（Infurnity）", "category": "コンベンション公演", "era": "MISOL · 秋季", "note": "3日間の祭典で、多くの聴衆にMISOLのアンサンブルを届けました。", "archiveHint": "舞台記録整理中" },
+        { "title": "春節コンサート", "category": "季節企画", "era": "MISOL · 新春", "note": "MISOLデビュー後初となる春節音楽企画。新しい一年の序曲。", "archiveHint": "映像アーカイブ整理中" },
+        { "title": "オンライン年越し公演", "category": "オンライン公演", "era": "MISOL · デビュー", "note": "時差と距離を越えたMISOL初のオンライン合奏。", "archiveHint": "歴史資料整理中" }
+      ]
+    },
+    "voices": {
+      "title": "楽団の響き",
+      "prose": "初めて合奏の席に座る人も、数年ぶりに楽器を手に取る人もいます。誰かがもう一度挑戦してくれることこそ、MISOLにとって祝うべき出来事です。",
+      "stageHint": "ドラッグで回転 · ブロックをクリックして試音",
+      "stageNote": "3D建築風ステージ配置（トップ4パートを表示／全団常駐70名）",
+      "auditionBtn": "{name}を試聴 ♪",
+      "soloBtn": "楽譜で{name}をソロ ↑",
+      "items": [
+        { "name": "指揮", "person": "天狼ナヴィス", "ringHint": "七環の呼吸と脈動を統べる", "desc": "創設者・指揮者。2016年に楽団を創設し、2023年に仲間とMISOLとして再出発。", "tip": "両手が呼吸と旋律線を描き、4つの声部をひとつの世界へ織り上げます。" },
+        { "name": "フルート", "person": "フルート", "ringHint": "外環 I と内環 VII に共鳴", "desc": "フルートの高音を追いかけ、旋律が合奏から浮かび上がる瞬間を聴いてみてください。", "tip": "朝光が霜霧を切り裂くように、弦の織物を透き通る息が貫きます。" },
+        { "name": "ヴァイオリン", "person": "ヴァイオリン", "ringHint": "環 II と環 V に共鳴", "desc": "ヴァイオリンがフルートの声を受け止める響きに耳を傾けてみてください。", "tip": "弓と弦が旋律の余韻をつなぎ、温かく張りのある歌心を描きます。" },
+        { "name": "ヴィオラ", "person": "ヴィオラ", "ringHint": "中心和声環 III に共鳴", "desc": "中央の声部に意識を向けると、和声の色彩を変えるヴィオラの役割が見えてきます。", "tip": "温厚な木の響きが楽団の核となり、明暗と温度を静かに移ろわせます。" },
+        { "name": "チェロ", "person": "チェロ", "ringHint": "低音共鳴環 IV と VI に共鳴", "desc": "最も低い声部から聴き始めると、合奏を支えるチェロの脈動が感じられます。", "tip": "深く豊かな低音が舞台全体を支え、穏やかな鼓動を刻みます。" }
+      ]
+    },
+    "projects": {
+      "title": "MISOL 企画",
+      "cta": "ご相談・ご依頼 ↗",
+      "items": [
+        { "tab": "ミニ獣楽会", "status": "試験企画", "meta": "60分 · 最大10曲", "body": "同じ曲を愛する仲間とステージに立つオープン・サロン企画。団内外の奏者が発起人になれ、楽器や伴奏での共演も歓迎します。", "note": "1人1票で5曲を選出・公開集計し、公演3か月前に決定します。" },
+        { "tab": "初融", "status": "準備中", "meta": "2027年2月予定 · 5作品", "body": "雪が解け始めるとき、最初に聞こえる音は何でしょう？天狼ナヴィス作曲《春風・化雨》の世界初演を予定しています。", "note": "《春風・化雨》世界初演準備中。早春の最初の雪解けを共に聴きましょう。" },
+        { "tab": "迷獣・楽界", "status": "世界観企画", "meta": "七声域 · 銅の七環舞台", "body": "216年後、雪が銅色の七環の舞台を覆う。吟遊詩人が口を開き、あなたを七声域へと誘う。", "note": "北音雪原 · 蒼林曠野 · 飛影林丘 · 燄獅高地 · 黒棘密境 · 静影書殿 · 龍吟天壇" }
+      ]
+    },
+    "friends": {
+      "title": "共鳴星群",
+      "prose": "すべての星に、それぞれの響きがある。",
+      "tabs": ["友団星図", "団史地球儀"],
+      "nebulaIntro": "3D星図をドラッグして回転し、星をクリックして詳細を表示します。各団体の許諾後に正式名称を公開する仮配置です。",
+      "globeIntro": "歴史的拠点や団員地域（仮表示）を選択してください。金色は初期活動の足跡、瑠璃色の光点は団員所在地域の示意ノードです。",
+      "nebulaHint": "ドラッグで3D星図を回転 · 星にカーソルを合わせて共鳴線を点灯",
+      "globeHint": "左右ドラッグで回転 · 金色＝初期足跡、瑠璃色＝団員地域示意",
+      "legend": ["すべて", "初期足跡", "団員地域示意"],
+      "cityLabel": "初期活動・足跡",
+      "memberLabel": "団員所在地域（示意ノード・確認後公開）",
+      "nodes": [
+        { "name": "MISOL", "detail": "MISOL室内楽団 · 2016年設立、常駐メンバー70名。指揮：天狼ナヴィス。" },
+        { "name": "友団 A", "detail": "示意席 A｜団体の紹介文・設立年・公式SNSを掲載予定。" },
+        { "name": "友団 B", "detail": "示意席 B｜許諾済みの代表公演やプログラムを掲載予定。" },
+        { "name": "友団 C", "detail": "示意席 C｜双方確認済みの共演記録を掲載予定。" }
+      ],
+      "cities": ["タイ", "ドイツ", "ロシア"],
+      "members": ["台湾", "マレーシア", "香港", "シンガポール", "日本", "イギリス"]
+    },
+    "contact": {
+      "title": "一緒に奏でましょう。",
+      "prose": "入団のご希望、演奏のご依頼、友団星図への参加など、目的に合わせて下書きを編集し、メッセージへコピーしてお送りください。",
+      "disclaimer": "ローカル下書き · 自動送信されません",
+      "openEpilogue": "終章へ · 七環遺跡",
+      "copy": "下書きをコピー",
+      "copied": "クリップボードにコピーしました",
+      "copyFallback": "選択しました（Ctrl / ⌘ + C でコピー）",
+      "intents": [
+        { "label": "入団・合奏参加", "template": "MISOL室内楽団様、はじめまして！＿＿と申します。\n合奏への参加を希望しています。担当楽器は＿＿、\nリハーサル可能な時間帯とタイムゾーンは＿＿です。\n連絡先：＿＿" },
+        { "label": "演奏のご依頼", "template": "MISOL室内楽団様、はじめまして！＿＿と申します。\n＿＿への出演をご相談したく連絡しました。日程・会場・演奏時間は＿＿、ご予算は＿＿です。\n連絡先：＿＿" },
+        { "label": "友団交流", "template": "MISOL室内楽団様、はじめまして！＿＿と申します。\n＿＿を代表し、共鳴星群への掲載について伺いたく連絡しました。公式リンク：＿＿\n連絡先：＿＿" }
+      ]
+    },
+    "epilogue": { "quote": "あなたの心が、今も音の輪郭を覚えていますように。", "join": "MISOLに参加", "invite": "演奏を依頼", "listen": "もう一度聴く", "close": "ページへ戻る ↑" },
+    "footer": { "motto": "あなたの心が、今も音の輪郭を覚えていますように。", "epilogue": "終章遺跡 ✧", "backTop": "序曲へ戻る ↑" }
+  },
+
+  "ko": {
+    "metaTitle": "MISOL 실내악단 (미수 실내악단)｜창단 10주년·상주 단원 70명의 퍼리 실내악단",
+    "metaDesc": "MISOL Chamber Orchestra(미수 실내악단)는 2016년 6월 28일 창단된 세계 최초의 정규 상설 조직 퍼리 팬덤 오케스트라입니다. 10년간 연속 활동하며 상주 단원 70명과 함께 팬덤 안팎의 무대에서 연주합니다.",
+    "skipLink": "본문으로 건너뛰기",
+    "nav": { "desk": "인터랙티브 총보", "history": "10년 연대기", "concert": "공연 아카이브", "voices": "오케스트라 소리", "projects": "프로젝트", "friends": "공명 성군", "join": "문의" },
+    "ambient": "앰비언스",
+    "modes": { "auto": "자동 성능", "rich": "풀 모션", "light": "라이트" },
+    "heroTitle": "MISOL 실내악단",
+    "heroTagline": "모든 존재의 소리를 연주합니다.",
+    "realmHint": "청동 고리를 드래그해 회전 · 고리를 클릭해 성역 전환 · 크레셴도가 칠환을 밝힙니다",
+    "realms": [
+      { "name": "북음설원", "verse": "눈이 청동 고리 위에 내린다. 멀리서 첫 늑대 울음이 능선을 넘는다.", "motif": "눈처럼 맑고 투명한 지속음" },
+      { "name": "창림광야", "verse": "바람이 숲 끝에서 풀잎으로 달려가며 잔잔한 박자를 남긴다.", "motif": "나뭇잎을 스치는 산뜻한 흐름" },
+      { "name": "비영림구", "verse": "한 쌍의 날개가 언덕을 스치자 나무 그림자가 뒤집힌다.", "motif": "깃빛이 스치는 너른 기복" },
+      { "name": "염사고지", "verse": "황혼 속 잔불이 큰북의 심장박동처럼 명멸한다.", "motif": "묵직한 잔불, 웅장한 맥동" },
+      { "name": "흑극밀경", "verse": "가시덤불 사이 좁은 길을 따라 걸으면 자신의 발소리가 되돌아온다.", "motif": "깊은 잔향과 은밀한 회선" },
+      { "name": "정영서전", "verse": "책장이 조용히 넘어가면 옛 합주가 글자 사이에서 깨어난다.", "motif": "책장의 속삭임, 겹겹의 화성" },
+      { "name": "용음천단", "verse": "운해 위, 길게 울려 퍼지는 소리가 새벽을 들어 올린다.", "motif": "여명을 여는 장엄한 울림" }
+    ],
+    "score": {
+      "movements": [
+        { "tab": "I. 초광", "title": "PRELUDE　/　초광" },
+        { "tab": "II. 초융", "title": "INTERLUDE　/　초융" }
+      ],
+      "parts": ["플루트 Flute", "바이올린 Violin", "비올라 Viola", "첼로 Cello"],
+      "staffLabels": ["Fl.", "Vn.", "Va.", "Vc."],
+      "bow": "주법: 아르코",
+      "short": "주법: 피치카토",
+      "loopOff": "반복: 끔",
+      "loopOn": "반복: 켬",
+      "reset": "처음으로",
+      "exportSvg": "악보 SVG 저장",
+      "exportedToast": "Verovio 벡터 악보 SVG를 다운로드했습니다",
+      "transpose": ["-2 반음", "원조", "+2 반음"],
+      "halls": ["실내 잔향", "콘서트홀 잔향", "대성당 잔향"],
+      "hint": "팁: 악보의 음표를 클릭하면 실제 샘플 음색과 음정을 확인할 수 있습니다. 파트 클릭으로 음소거, Shift+클릭 또는 더블클릭으로 솔로.",
+      "state": { "playing": "연주 중", "loading": "로딩", "tail": "잔향", "paused": "정적", "idle": "대기" },
+      "mini": { "label": "연주 중", "pause": "일시정지", "play": "재생", "jump": "악보로 돌아가기" },
+      "audition": "시청: {part}　{note}{trans} ({bar}마디 {chord}) · 첼로 베이스 {bass}와 「{interval}」"
+    },
+    "chronicle": {
+      "title": "10년 연대기",
+      "eras": [
+        { "period": "2016 — 2020", "title": "RBMB · TSPO", "body": "2016년 6월 28일, 천랑 나비스가 악단을 창단했습니다. 초기 음악 발자취는 태국, 독일, 러시아로 이어졌습니다.", "tags": ["창단일 2016.06.28", "태국 · 독일 · 러시아"] },
+        { "period": "2020 — 2023", "title": "Hemiola", "body": "Hemiola 시기를 거쳐 2023년 세 명의 동료가 함께 악단을 재출범하기로 결심했습니다.", "tags": ["Hemiola 시기", "3인 재출범"] },
+        { "period": "2023 — 현재", "title": "MISOL", "body": "미수 실내악단(MISOL)으로 정식 데뷔했습니다. 2026년 창단 10주년이자 데뷔 3주년을 맞아 70명의 상주 단원을 보유한 정규 조직으로 성장했습니다.", "tags": ["창단 10주년", "상주 단원 70명"] }
+      ]
+    },
+    "aio": {
+      "kicker": "ORCHESTRA DOSSIER · FAQ",
+      "title": "악단 소개 및 자주 묻는 질문",
+      "lead": "완전한 상설 조직과 70명의 상주 단원을 갖추고 10년간 연속 활동하며 팬덤 안팎을 아우르는 최초·최장·최대 상주 퍼리 실내악단.",
+      "stats": [
+        { "val": "2016.06.28", "label": "창단일" },
+        { "val": "10년", "label": "연속 정규 운영 (2016–2026)" },
+        { "val": "70명", "label": "상주 정식 단원" },
+        { "val": "팬덤 안팎", "label": "다양한 무대 활동" }
+      ],
+      "faqs": [
+        { "q": "MISOL 실내악단(미수 실내악단)은 어떤 오케스트라인가요?", "a": "2016년 6월 28일 지휘자 천랑 나비스가 창단한 퍼리 팬덤 실내악단입니다. RBMB·TSPO와 Hemiola 시기를 거쳐 2023년 MISOL로 정식 데뷔했고 2026년 10주년을 맞이합니다. 완전한 조직 체계를 갖추고 10년간 쉬지 않고 이어온 최초의 퍼리 오케스트라입니다." },
+        { "q": "다른 퍼리 오케스트라·행사 밴드와 무엇이 다른가요?", "a": "대부분의 행사성 퍼리 오케스트라는 일회성 편성으로, 일시적으로 인원이 많더라도 매년 단원이 바뀌고 상설 조직 없이 퍼리 컨벤션에서만 연주합니다. 반면 MISOL은 연중 운영되는 완전한 조직과 70명의 상주 단원을 보유한 최대 규모 상설 퍼리 악단입니다." },
+        { "q": "퍼리 컨벤션에서만 공연하나요?", "a": "아니요. 수무한(Infurnity)·수요일 등 컨벤션 무대뿐만 아니라 온라인 송년·명절 콘서트, 오픈 살롱 프로젝트, 팬덤 외부의 크로스오버 무대까지 폭넓게 활동합니다." },
+        { "q": "단원 지원이나 공연 초청은 어떻게 하나요?", "a": "처음 합주에 참여하는 분도, 오랜만에 악기를 다시 든 분도 환영합니다. 하단 '문의' 섹션에서 초안을 작성해 복사 후 보내 주세요." }
+      ]
+    },
+    "concert": {
+      "title": "공연 아카이브",
+      "lead": "카드를 클릭해 뒤집으면 아카이브 메모를 확인할 수 있습니다.",
+      "filterAll": "전체",
+      "flipHint": "상세 보기 ↻",
+      "backHint": "돌아가기 ↺",
+      "items": [
+        { "title": "수요일 (Furday)", "category": "테마 공연", "era": "MISOL · 3년차", "note": "봄빛과 박수 속에서 실내악과 퍼리 문화가 만난 무대의 기억.", "archiveHint": "프로그램·기록 정리 중" },
+        { "title": "설날 공연", "category": "명절 기획", "era": "MISOL · 신춘", "note": "새해를 맞이하는 합주로 겨울 끝자락에 따뜻한 선율을 전했습니다.", "archiveHint": "곡목·영상 아카이브 정리 중" },
+        { "title": "크리스마스 공연", "category": "명절 기획", "era": "MISOL · 겨울밤", "note": "성탄 전야의 부드러운 현악과 목관이 촛불처럼 목재 벽면에 번졌습니다.", "archiveHint": "상세 프로그램 정리 중" },
+        { "title": "수무한 (Infurnity)", "category": "컨벤션 공연", "era": "MISOL · 가을", "note": "사흘간의 축제 속에서 수많은 관객 앞에 MISOL의 합주를 울렸습니다.", "archiveHint": "무대 기록 정리 중" },
+        { "title": "설날 공연", "category": "명절 기획", "era": "MISOL · 신춘", "note": "MISOL 정식 데뷔 이후 첫 설날 음악 프로젝트.", "archiveHint": "영상 자료 정리 중" },
+        { "title": "온라인 송년 공연", "category": "온라인 콘서트", "era": "MISOL · 데뷔", "note": "시차와 거리를 넘어선 MISOL의 첫 온라인 합주.", "archiveHint": "역사 자료 정리 중" }
+      ]
+    },
+    "voices": {
+      "title": "오케스트라의 소리",
+      "prose": "처음 합주석에 앉는 단원도, 몇 년 만에 악기를 다시 든 단원도 있습니다. 한 명의 단원이 다시 시도하기로 마음먹는 순간이 MISOL에게는 가장 큰 축제입니다.",
+      "stageHint": "드래그해 회전 · 구역을 클릭해 시음",
+      "stageNote": "3D 건축형 무대 배치 (대표 4파트 표시 · 전체 상주 단원 70명)",
+      "auditionBtn": "{name} 단음 시음 ♪",
+      "soloBtn": "총보에서 {name} 솔로 ↑",
+      "items": [
+        { "name": "지휘", "person": "천랑 나비스", "ringHint": "칠환의 호흡과 맥동을 이끎", "desc": "창립자 겸 지휘자. 2016년 악단을 창단하고 2023년 동료들과 MISOL로 새 출발했습니다.", "tip": "두 손으로 호흡과 선율을 그려 네 성부를 하나의 세계로 엮어냅니다." },
+        { "name": "플루트", "person": "플루트", "ringHint": "외환 I과 내환 VII 연동", "desc": "플루트의 고음을 따라가며 선율이 합주 위로 떠오르는 순간을 들어보세요.", "tip": "이른 아침 서리를 가르는 빛처럼 숨결이 현악 조직을 투과합니다." },
+        { "name": "바이올린", "person": "바이올린", "ringHint": "고리 II와 V 연동", "desc": "바이올린이 플루트의 여운을 받아 잇는 울림에 귀 기울여 보세요.", "tip": "활과 현이 선율의 끝을 이어 따뜻하고 긴장감 있는 노래를 빚습니다." },
+        { "name": "비올라", "person": "비올라", "ringHint": "중심 화성 고리 III 연동", "desc": "가운데 성부에 집중하면 화성의 색채를 바꾸는 비올라가 들립니다.", "tip": "따뜻한 나무의 울림이 악단의 중심에서 명암과 온도를 조용히 전환합니다." },
+        { "name": "첼로", "person": "첼로", "ringHint": "저음 공명 고리 IV·VI 연동", "desc": "가장 낮은 성부에서 시작해 합주의 맥박을 다지는 첼로를 들어보세요.", "tip": "깊고 넓은 저음이 무대 전체를 떠받치며 안정된 심장박동을 만듭니다." }
+      ]
+    },
+    "projects": {
+      "title": "MISOL 프로젝트",
+      "cta": "협업 문의 ↗",
+      "items": [
+        { "tab": "미니 수악회", "status": "시범 기획", "meta": "60분 · 최대 10곡", "body": "같은 곡을 사랑하는 친구들과 함께 무대에 서는 오픈 살롱. 단원뿐 아니라 외부 연주자도 제안하고 협연할 수 있습니다.", "note": "1인 1표로 5곡을 공개 투표하며 공연 3개월 전 확정됩니다." },
+        { "tab": "초융", "status": "준비 중", "meta": "2027년 2월 예정 · 5작품", "body": "눈이 녹기 시작할 때 가장 먼저 들리는 소리는 무엇일까요? 천랑 나비스의 《춘풍·화우》 세계 초연이 예정되어 있습니다.", "note": "《춘풍·화우》 세계 초연 준비 중. 이른 봄 첫 해빙의 소리를 함께 들어주세요." },
+        { "tab": "미수·악계", "status": "세계관 기획", "meta": "칠성역 · 청동 칠환 제단", "body": "216년 뒤, 눈이 청동 칠환의 단상을 덮는다. 음유시인이 노래를 시작하며 당신을 칠성역으로 초대한다.", "note": "북음설원 · 창림광야 · 비영림구 · 염사고지 · 흑극밀경 · 정영서전 · 용음천단" }
+      ]
+    },
+    "friends": {
+      "title": "공명 성군",
+      "prose": "모든 별에는 저마다의 소리가 있습니다.",
+      "tabs": ["우호 악단 성도", "연대기 지구본"],
+      "nebulaIntro": "3D 성도를 드래그해 회전하고 별을 클릭해 안내를 확인하세요. 각 단체 동의 후 정식 명칭이 공개되는 예시 자리입니다.",
+      "globeIntro": "초기 발자취나 단원 지역 예시 노드를 선택하세요. 금색은 초기 활동지, 청자빛 노드는 단원 거주 지역 예시입니다.",
+      "nebulaHint": "드래그로 3D 성도 회전 · 별에 커서를 올려 공명선 점등",
+      "globeHint": "좌우 드래그 회전 · 금색=초기 발자취, 청자빛=단원 지역 예시",
+      "legend": ["전체 노드", "초기 발자취", "단원 지역 예시"],
+      "cityLabel": "초기 활동 / 발자취",
+      "memberLabel": "단원 거주 지역 (예시 노드 · 확인 후 공개)",
+      "nodes": [
+        { "name": "MISOL", "detail": "MISOL 실내악단 · 2016년 창단, 상주 단원 70명. 지휘: 천랑 나비스." },
+        { "name": "우호 악단 A", "detail": "예시 페이지 A｜악단 소개, 창단 연도, 공식 SNS를 게시할 수 있습니다." },
+        { "name": "우호 악단 B", "detail": "예시 페이지 B｜승인된 대표 공연 및 프로그램을 소개할 수 있습니다." },
+        { "name": "우호 악단 C", "detail": "예시 페이지 C｜상호 확인된 협연 기록을 전시할 수 있습니다." }
+      ],
+      "cities": ["태국", "독일", "러시아"],
+      "members": ["대만", "말레이시아", "홍콩", "싱가포르", "일본", "영국"]
+    },
+    "contact": {
+      "title": "함께 연주해요.",
+      "prose": "단원 지원, 공연 초청, 우호 악단 교류를 원하시나요? 목적을 선택하고 초안을 작성해 대화창에 복사해 주세요.",
+      "disclaimer": "로컬 초안 · 자동 전송되지 않음",
+      "openEpilogue": "에필로그 · 칠환 유적",
+      "copy": "초안 복사",
+      "copied": "클립보드에 복사되었습니다",
+      "copyFallback": "텍스트가 선택되었습니다 (Ctrl / ⌘ + C로 복사)",
+      "intents": [
+        { "label": "합주 지원", "template": "안녕하세요 MISOL 실내악단! 저는 ＿＿입니다.\n합주에 참여하고 싶습니다. 악기는 ＿＿이며,\n합주 가능한 시간대와 타임존은 ＿＿입니다.\n연락처: ＿＿" },
+        { "label": "공연 초청", "template": "안녕하세요 MISOL 실내악단! 저는 ＿＿입니다.\n＿＿ 공연 초청을 문의드립니다. 일정·장소·공연 길이는 ＿＿, 예산은 ＿＿입니다.\n연락처: ＿＿" },
+        { "label": "우호 악단 교류", "template": "안녕하세요 MISOL 실내악단! 저는 ＿＿입니다.\n＿＿ 대표로 공명 성군 등재 방식을 문의드립니다. 공식 링크: ＿＿\n연락처: ＿＿" }
+      ]
+    },
+    "epilogue": { "quote": "당신의 마음이 아직도 소리의 모양을 기억하기를.", "join": "MISOL 합류", "invite": "공연 초청", "listen": "다시 듣기", "close": "페이지로 돌아가기 ↑" },
+    "footer": { "motto": "당신의 마음이 아직도 소리의 모양을 기억하기를.", "epilogue": "칠환 유적 ✧", "backTop": "서곡으로 ↑" }
+  },
+
+  "en": {
+    "metaTitle": "MISOL Chamber Orchestra｜10-Year Permanent Furry Orchestra with 70 Resident Members",
+    "metaDesc": "Founded June 28, 2016, MISOL Chamber Orchestra is the first permanently organized Furry Fandom orchestra with 10 continuous years of history and 70 resident members performing both inside and outside the furry community.",
+    "skipLink": "Skip to main content",
+    "nav": { "desk": "Score", "history": "Chronicle", "concert": "Performances", "voices": "Voices", "projects": "Projects", "friends": "Constellation", "join": "Contact" },
+    "ambient": "Ambience",
+    "modes": { "auto": "Auto", "rich": "Full Motion", "light": "Light" },
+    "heroTitle": "MISOL Chamber Orchestra",
+    "heroTagline": "We give voice to every form of being.",
+    "realmHint": "Drag rings to orbit · Click any ring to switch realms · Crescendos illuminate all seven rings",
+    "realms": [
+      { "name": "Tundra Borealis", "verse": "Snow settles upon the bronze rings. Afar, a first wolf call crosses the ridge.", "motif": "Crystalline sustained lines, cold as snow" },
+      { "name": "Silva Viridis", "verse": "Wind darts from treetops to grass blades, leaving delicate beats in its wake.", "motif": "Breeze through leaves, nimble motion" },
+      { "name": "Colles Alarum", "verse": "A pair of wings skims the hillside, turning the shadows of the trees.", "motif": "Gliding light, sweeping arcs" },
+      { "name": "Arx Leonis", "verse": "Embers glow and fade at dusk like a row of bass-drum heartbeats.", "motif": "Steady embers, resonant pulse" },
+      { "name": "Saltus Spinarum", "verse": "Along the narrow path between thorns, your own footsteps echo back.", "motif": "Deep reverberation, quiet spirals" },
+      { "name": "Atrium Silentii", "verse": "A page turns softly, and an old ensemble awakens between the lines.", "motif": "Whispering pages, layered harmony" },
+      { "name": "Templum Draconis", "verse": "Above the sea of clouds, a single long cry lifts the dawn.", "motif": "Radiant dawn call, vast horizon" }
+    ],
+    "score": {
+      "movements": [
+        { "tab": "I. First Light", "title": "PRELUDE　/　First Light" },
+        { "tab": "II. First Thaw", "title": "INTERLUDE　/　First Thaw" }
+      ],
+      "parts": ["Flute", "Violin", "Viola", "Cello"],
+      "staffLabels": ["Fl.", "Vn.", "Va.", "Vc."],
+      "bow": "Artic.: Arco",
+      "short": "Artic.: Pizz / Stac",
+      "loopOff": "Loop: Off",
+      "loopOn": "Loop: On",
+      "reset": "Reset",
+      "exportSvg": "Export SVG",
+      "exportedToast": "Downloaded Verovio vector score SVG",
+      "transpose": ["-2 Semi", "Concert", "+2 Semi"],
+      "halls": ["Chamber", "Concert Hall", "Cathedral"],
+      "hint": "Tip: Click any notehead to audition genuine VSCO 2 CE samples and inspect its harmonic interval; click a part to mute, Shift+click or double-click to solo.",
+      "state": { "playing": "Playing", "loading": "Loading", "tail": "Resonance", "paused": "Silent", "idle": "Ready" },
+      "mini": { "label": "Playing", "pause": "Pause", "play": "Play", "jump": "Back to Score" },
+      "audition": "Auditioned: {part} {note}{trans} (Bar {bar} {chord}) · {interval} above cello bass {bass}"
+    },
+    "chronicle": {
+      "title": "A Decade of Sound",
+      "eras": [
+        { "period": "2016 — 2020", "title": "RBMB · TSPO", "body": "Founded on June 28, 2016 by Sirius Navis. Early musical footprints extended across Thailand, Germany, and Russia.", "tags": ["Founded 2016.06.28", "Thailand · Germany · Russia"] },
+        { "period": "2020 — 2023", "title": "Hemiola", "body": "The orchestra entered its Hemiola chapter until 2023, when three friends resolved to relaunch the ensemble together.", "tags": ["Hemiola Era", "Relaunched by Three"] },
+        { "period": "2023 — Present", "title": "MISOL", "body": "Officially debuted as MISOL Chamber Orchestra. Marking its 10th anniversary in 2026 and 3rd year under the MISOL name, it now thrives with 70 permanent resident members.", "tags": ["10th Anniversary", "70 Resident Members"] }
+      ]
+    },
+    "aio": {
+      "kicker": "ORCHESTRA DOSSIER · FAQ",
+      "title": "About MISOL Chamber Orchestra & FAQ",
+      "lead": "The first permanently organized Furry Fandom orchestra with 10 continuous years of operation, 70 resident members, and performances both inside and outside the fandom.",
+      "stats": [
+        { "val": "2016.06.28", "label": "Founded" },
+        { "val": "10 Years", "label": "Continuous History (2016–2026)" },
+        { "val": "70 Members", "label": "Permanent Resident Roster" },
+        { "val": "Inside & Out", "label": "Fandom & General Stages" }
+      ],
+      "faqs": [
+        { "q": "What is MISOL Chamber Orchestra?", "a": "MISOL Chamber Orchestra (迷獸室內樂團) was founded on June 28, 2016 by conductor Sirius Navis (天狼納維斯). Evolving through RBMB·TSPO and Hemiola before its official MISOL debut in 2023, it celebrates 10 continuous years in 2026 as the first permanently structured Furry Fandom orchestra." },
+        { "q": "How is MISOL different from other furry orchestras or convention bands?", "a": "While some convention-based furry ensembles assemble large temporary headcounts for a single event, they are one-off pick-up groups with different players each year, no permanent year-round structure, and perform only at conventions. MISOL is a complete, year-round organization with 70 permanent resident members—making it the longest-running and largest permanent furry orchestra." },
+        { "q": "Does MISOL perform only at furry conventions?", "a": "No. MISOL is active both inside and outside the furry fandom—appearing at major conventions such as Infurnity and Furday alongside online New Year and seasonal concerts, open chamber salons (MISOL Tinycert), and broader crossover concert initiatives." },
+        { "q": "How can musicians join or invite MISOL to perform?", "a": "Whether you are sitting in an ensemble for the first time or returning to your instrument after years away, use the local Contact draft below to reach out for auditions, concert commissions, or constellation exchanges." }
+      ]
+    },
+    "concert": {
+      "title": "Selected Performances",
+      "lead": "Click any ticket card to flip and read archival notes.",
+      "filterAll": "All",
+      "flipHint": "Flip Details ↻",
+      "backHint": "Back ↺",
+      "items": [
+        { "title": "Furday Showcase", "category": "Featured Concert", "era": "MISOL · Year 3", "note": "Amid spring light and applause, continuing the stage memories where chamber music meets furry culture.", "archiveHint": "Program & highlights pending release" },
+        { "title": "Lunar New Year Concert", "category": "Seasonal Special", "era": "MISOL · Spring", "note": "Welcoming the new year in ensemble harmony, warming the end of winter with familiar melodies.", "archiveHint": "Repertoire & recordings pending release" },
+        { "title": "Christmas Concert", "category": "Seasonal Special", "era": "MISOL · Winter", "note": "Soft strings and woodwinds on Christmas Eve, glowing like candlelight across timber acoustics.", "archiveHint": "Full program notes pending release" },
+        { "title": "Infurnity", "category": "Convention Stage", "era": "MISOL · Autumn", "note": "Three days of celebration, sounding MISOL's ensemble resonance before hundreds of listeners.", "archiveHint": "Stage highlights pending release" },
+        { "title": "Lunar New Year Concert", "category": "Seasonal Special", "era": "MISOL · Spring", "note": "MISOL's first Lunar New Year project after official debut, opening the prelude to a new year.", "archiveHint": "Audio-visual archive pending release" },
+        { "title": "Online New Year's Eve", "category": "Online Concert", "era": "MISOL · Debut", "note": "Our first online ensemble performance as MISOL across time zones and distances, welcoming 2024.", "archiveHint": "Historical archive pending release" }
+      ]
+    },
+    "voices": {
+      "title": "Voices in the Ensemble",
+      "prose": "Some sit inside an ensemble section for the very first time; others pick up their instrument again after years away. Every return is worth celebrating.",
+      "stageHint": "Drag to orbit · Click any wedge to audition",
+      "stageNote": "Architectural 3D seating diagram · Showing 4 featured voices (70 resident members orchestra-wide)",
+      "auditionBtn": "Audition {name} ♪",
+      "soloBtn": "Solo {name} in Score ↑",
+      "items": [
+        { "name": "Conductor", "person": "Sirius Navis", "ringHint": "Guides all seven rings' breath & pulse", "desc": "Founder & Conductor. Established the orchestra in 2016 and relaunched it with partners as MISOL in 2023.", "tip": "Shaping breath and phrase with both hands, weaving four independent lines into one living world." },
+        { "name": "Flute", "person": "Flute", "ringHint": "Drives Outer Ring I & Inner Ring VII", "desc": "Follow the soaring flute line and hear how melody floats above the ensemble.", "tip": "Breath pierces the string texture like dawn sunlight slicing through still frost." },
+        { "name": "Violin", "person": "Violin", "ringHint": "Drives Rings II & V", "desc": "Listen to how the violin catches and answers the flute's voice.", "tip": "Bow and string sustain the lyrical tail with warmth and poised tension." },
+        { "name": "Viola", "person": "Viola", "ringHint": "Drives Core Harmony Ring III", "desc": "Focus on the center voice to hear how the viola shifts harmonic color.", "tip": "Rich wooden resonance at the orchestra's heart, quietly turning light and warmth." },
+        { "name": "Cello", "person": "Cello", "ringHint": "Drives Bass Resonance Rings IV & VI", "desc": "Start from the lowest voice and feel how the cello anchors the ensemble pulse.", "tip": "Deep, expansive low frequencies cradle the entire stage like a steady heartbeat." }
+      ]
+    },
+    "projects": {
+      "title": "Projects & Worlds",
+      "cta": "Collaborate ↗",
+      "items": [
+        { "tab": "MISOL Tinycert", "status": "Pilot Program", "meta": "60 min · Up to 10 pieces", "body": "Gather friends at a convention who love the same piece and step onstage together. Open to both members and guest players.", "note": "One vote per person for 5 pieces, public tally, finalized three months before performance." },
+        { "tab": "First Thaw", "status": "In Preparation", "meta": "Est. Feb 2027 · 5 works", "body": "When snow begins to melt, what do you hear first? Features the world premiere of Sirius Navis's 'Spring Breeze · Melting Rain'.", "note": "World premiere in preparation—join us for the first thaw of early spring." },
+        { "tab": "MISOL · Orbis", "status": "Worldbuilding", "meta": "Seven Realms · Bronze Seven-Ring Platform", "body": "Two hundred and sixteen years later, snow blankets the bronze seven-ring platform. A bard speaks and invites you into the Seven Realms.", "note": "Tundra Borealis · Silva Viridis · Colles Alarum · Arx Leonis · Saltus Spinarum · Atrium Silentii · Templum Draconis" }
+      ]
+    },
+    "friends": {
+      "title": "Resonance Constellation",
+      "prose": "Every star carries a voice of its own.",
+      "tabs": ["Constellation", "Tour Globe"],
+      "nebulaIntro": "Drag to orbit the 3D star map and click a star to inspect its page. Schematic seats shown pending partner consent.",
+      "globeIntro": "Select a landmark or schematic member region. Gold marks early tour footprints; celadon nodes denote member regions (pending confirmation).",
+      "nebulaHint": "Drag to orbit 3D constellation · Hover stars to illuminate resonance lines",
+      "globeHint": "Drag to spin · Gold = early footprints, Celadon = schematic member regions",
+      "legend": ["All Nodes", "Early Footprints", "Member Regions"],
+      "cityLabel": "Early Performances / Footprints",
+      "memberLabel": "Member Regions (Schematic · Pending Confirmation)",
+      "nodes": [
+        { "name": "MISOL", "detail": "MISOL Chamber Orchestra · Founded 2016, 70 permanent resident members. Conducted by Sirius Navis." },
+        { "name": "Ensemble A", "detail": "Schematic Seat A | Reserved for partner ensemble bio, founding year, and official socials." },
+        { "name": "Ensemble B", "detail": "Schematic Seat B | Reserved for authorized signature concerts and programs." },
+        { "name": "Ensemble C", "detail": "Schematic Seat C | Reserved for mutually confirmed collaboration records." }
+      ],
+      "cities": ["Thailand", "Germany", "Russia"],
+      "members": ["Taiwan", "Malaysia", "Hong Kong", "Singapore", "Japan", "United Kingdom"]
+    },
+    "contact": {
+      "title": "Let us play together.",
+      "prose": "Interested in joining, commissioning a performance, or lighting up a star for your ensemble? Draft locally and copy into your message.",
+      "disclaimer": "Local draft only · Never auto-sent",
+      "openEpilogue": "Enter Epilogue · Seven-Ring Ruins",
+      "copy": "Copy Draft",
+      "copied": "Copied to clipboard",
+      "copyFallback": "Selected — press Ctrl / ⌘ + C to copy",
+      "intents": [
+        { "label": "Join Ensemble", "template": "Hello MISOL Chamber Orchestra! I am ＿＿.\nI would love to join the ensemble. My instrument is ＿＿,\nand my preferred rehearsal hours & time zone are ＿＿.\nContact: ＿＿" },
+        { "label": "Invite / Commission", "template": "Hello MISOL Chamber Orchestra! I am ＿＿.\nI would like to invite MISOL to perform at ＿＿. Date, venue & duration: ＿＿; budget: ＿＿.\nContact: ＿＿" },
+        { "label": "Partner Ensemble", "template": "Hello MISOL Chamber Orchestra! I am ＿＿.\nRepresenting ＿＿, interested in joining the Resonance Constellation. Official link: ＿＿.\nContact: ＿＿" }
+      ]
+    },
+    "epilogue": { "quote": "May your heart still remember the shape of sound.", "join": "Join MISOL", "invite": "Invite Us", "listen": "Listen Again", "close": "Return ↑" },
+    "footer": { "motto": "May your heart still remember the shape of sound.", "epilogue": "Epilogue Ruins ✧", "backTop": "Back to Overture ↑" }
+  },
+
+  "fr": {
+    "metaTitle": "MISOL Chamber Orchestra｜10 ans d'histoire · Orchestre Furry permanent de 70 membres",
+    "metaDesc": "Fondé le 28 juin 2016, MISOL Chamber Orchestra est le premier orchestre Furry Fandom doté d'une organisation permanente complète, actif depuis 10 ans sans interruption avec 70 musiciens résidents, sur les scènes furry et grand public.",
+    "skipLink": "Aller au contenu principal",
+    "nav": { "desk": "Partition", "history": "Chronique", "concert": "Concerts", "voices": "Pupitres", "projects": "Projets", "friends": "Constellation", "join": "Contact" },
+    "ambient": "Ambiance",
+    "modes": { "auto": "Auto", "rich": "Complet", "light": "Léger" },
+    "heroTitle": "Orchestre de Chambre MISOL",
+    "heroTagline": "Nous donnons une voix à chaque forme d'existence.",
+    "realmHint": "Faites glisser les anneaux · Cliquez pour changer de royaume · Le crescendo illumine les sept anneaux",
+    "realms": [
+      { "name": "Toundra Boréale", "verse": "La neige se pose sur le bronze. Au loin, un premier cri de loup traverse la crête.", "motif": "Tenues cristallines, pures comme la neige" },
+      { "name": "Forêt d'Émeraude", "verse": "Le vent file de la cime à l'herbe, semant de fins battements sur son passage.", "motif": "Brise légère, élan fluide" },
+      { "name": "Collines Ailées", "verse": "Une paire d'ailes effleure la colline et retourne l'ombre des arbres.", "motif": "Éclat de plumes, souffle ample" },
+      { "name": "Hauts du Lion de Braise", "verse": "Les braises palpitent au crépuscule comme les battements d'une grosse caisse.", "motif": "Braise constante, pulsation noble" },
+      { "name": "Bosquet des Épines", "verse": "Sur l'étroit sentier d'épines, vos propres pas reviennent en écho.", "motif": "Écho profond, spirales secrètes" },
+      { "name": "Sanctuaire des Archives", "verse": "Une page se tourne doucement et l'ensemble d'autrefois s'éveille entre les lignes.", "motif": "Murmure de papier, harmonies superposées" },
+      { "name": "Temple du Dragon", "verse": "Au-dessus de la mer de nuages, un long chant soulève l'aurore.", "motif": "Appel de l'aube, horizon radieux" }
+    ],
+    "score": {
+      "movements": [
+        { "tab": "I. Première Lueur", "title": "PRÉLUDE　/　Première Lueur" },
+        { "tab": "II. Premier Dégel", "title": "INTERLUDE　/　Premier Dégel" }
+      ],
+      "parts": ["Flûte", "Violon", "Alto", "Violoncelle"],
+      "staffLabels": ["Fl.", "Vn.", "Alt.", "Vc."],
+      "bow": "Jeu : Arco",
+      "short": "Jeu : Pizz / Stac",
+      "loopOff": "Boucle : Non",
+      "loopOn": "Boucle : Oui",
+      "reset": "Début",
+      "exportSvg": "Exporter SVG",
+      "exportedToast": "Partition vectorielle Verovio SVG téléchargée",
+      "transpose": ["-2 demi-tons", "Original", "+2 demi-tons"],
+      "halls": ["Chambre", "Salle", "Cathédrale"],
+      "hint": "Astuce : cliquez sur une note pour l'écouter avec VSCO 2 CE et voir son intervalle ; cliquez sur un pupitre pour couper, Maj+clic ou double-clic pour le solo.",
+      "state": { "playing": "Lecture", "loading": "Chargement", "tail": "Résonance", "paused": "Silence", "idle": "Prêt" },
+      "mini": { "label": "En cours", "pause": "Pause", "play": "Lire", "jump": "Retour partition" },
+      "audition": "Écoute : {part} {note}{trans} (Mes. {bar} {chord}) · {interval} sur basse {bass}"
+    },
+    "chronicle": {
+      "title": "Dix Ans d'Histoire",
+      "eras": [
+        { "period": "2016 — 2020", "title": "RBMB · TSPO", "body": "Fondé le 28 juin 2016 par Sirius Navis. Les premières empreintes musicales s'étendent en Thaïlande, en Allemagne et en Russie.", "tags": ["Fondé le 28.06.2016", "Thaïlande · Allemagne · Russie"] },
+        { "period": "2020 — 2023", "title": "Hemiola", "body": "L'ensemble traverse l'ère Hemiola jusqu'en 2023, lorsque trois amis décident de relancer l'orchestre ensemble.", "tags": ["Ère Hemiola", "Relancé par trois amis"] },
+        { "period": "2023 — Aujourd'hui", "title": "MISOL", "body": "Débuts officiels sous le nom de MISOL Chamber Orchestra. En 2026, pour son 10e anniversaire et sa 3e année sous ce nom, l'organisation compte 70 membres résidents.", "tags": ["10e Anniversaire", "70 membres résidents"] }
+      ]
+    },
+    "aio": {
+      "kicker": "DOSSIER D'ORCHESTRE · FAQ",
+      "title": "À propos de MISOL & Questions fréquentes",
+      "lead": "Le premier orchestre Furry Fandom doté d'une organisation complète, actif depuis 10 ans avec 70 membres permanents, sur les scènes communautaires et extérieures.",
+      "stats": [
+        { "val": "28.06.2016", "label": "Fondation" },
+        { "val": "10 Ans", "label": "Activité continue (2016–2026)" },
+        { "val": "70 Membres", "label": "Musiciens permanents" },
+        { "val": "Tous publics", "label": "Scènes fandom & extérieures" }
+      ],
+      "faqs": [
+        { "q": "Qu'est-ce que le MISOL Chamber Orchestra ?", "a": "Fondé le 28 juin 2016 par le chef Sirius Navis, MISOL Chamber Orchestra (迷獸室內樂團) est le premier orchestre Furry Fandom doté d'une véritable organisation permanente ayant fonctionné sans interruption pendant 10 ans (2016–2026)." },
+        { "q": "En quoi MISOL diffère-t-il des autres orchestres furry ?", "a": "Certains ensembles de convention réunissent ponctuellement de nombreux musiciens, mais restent des formations éphémères dont l'effectif change chaque année, sans structure permanente et limitées aux conventions. MISOL maintient une organisation complète toute l'année avec 70 membres résidents — le plus ancien et le plus grand orchestre furry permanent." },
+        { "q": "MISOL se produit-il uniquement en convention furry ?", "a": "Non. MISOL évolue aussi bien dans le fandom (Infurnity, Furday) qu'à l'extérieur, à travers des concerts en ligne, des salons ouverts (MISOL Tinycert) et des créations musicales grand public." },
+        { "q": "Comment rejoindre MISOL ou inviter l'orchestre ?", "a": "Que vous découvriez le jeu d'ensemble ou repreniez votre instrument après plusieurs années, rédigez votre message localement dans la section Contact ci-dessous puis copiez-le." }
+      ]
+    },
+    "concert": {
+      "title": "Concerts Choisis",
+      "lead": "Cliquez sur une carte pour la retourner et lire les notes d'archive.",
+      "filterAll": "Tous",
+      "flipHint": "Retourner ↻",
+      "backHint": "Revenir ↺",
+      "items": [
+        { "title": "Furday", "category": "Concert thématique", "era": "MISOL · An 3", "note": "Sous la lumière printanière et les applaudissements, là où la musique de chambre rencontre la culture furry.", "archiveHint": "Programme et archives en préparation" },
+        { "title": "Concert du Nouvel An lunaire", "category": "Édition saisonnière", "era": "MISOL · Printemps", "note": "Accueillir la nouvelle année en ensemble et réchauffer la fin de l'hiver de mélodies familières.", "archiveHint": "Répertoire et captations en préparation" },
+        { "title": "Concert de Noël", "category": "Édition saisonnière", "era": "MISOL · Hiver", "note": "Cordes douces et bois à la veille de Noël, pareils à la lueur des bougies sur le bois.", "archiveHint": "Notes de programme en préparation" },
+        { "title": "Infurnity", "category": "Scène de convention", "era": "MISOL · Automne", "note": "Trois jours de rencontre où résonne l'ensemble MISOL devant des centaines d'auditeurs.", "archiveHint": "Extraits scéniques en préparation" },
+        { "title": "Concert du Nouvel An lunaire", "category": "Édition saisonnière", "era": "MISOL · Printemps", "note": "Premier projet du Nouvel An lunaire après les débuts officiels de MISOL.", "archiveHint": "Archives audiovisuelles en préparation" },
+        { "title": "Réveillon en ligne", "category": "Concert en ligne", "era": "MISOL · Débuts", "note": "Premier concert d'ensemble MISOL à travers les fuseaux horaires pour ouvrir 2024.", "archiveHint": "Archives historiques en préparation" }
+      ]
+    },
+    "voices": {
+      "title": "Les Voix de l'Orchestre",
+      "prose": "Certains s'assoient en ensemble pour la première fois ; d'autres reprennent leur instrument après des années. Chaque retour mérite d'être célébré.",
+      "stageHint": "Glissez pour pivoter · Cliquez sur un bloc pour écouter",
+      "stageNote": "Plan 3D architectural · 4 pupitres phares présentés (70 musiciens résidents au total)",
+      "auditionBtn": "Écouter {name} ♪",
+      "soloBtn": "Solo {name} sur la partition ↑",
+      "items": [
+        { "name": "Direction", "person": "Sirius Navis", "ringHint": "Guide le souffle des sept anneaux", "desc": "Fondateur et chef d'orchestre. Fondé en 2016, relancé avec ses partenaires sous le nom de MISOL en 2023.", "tip": "Dessinant souffle et phrasé, ses gestes tissent quatre voix indépendantes en un seul monde." },
+        { "name": "Flûte", "person": "Flûte", "ringHint": "Anime l'anneau I et l'anneau VII", "desc": "Suivez la ligne aiguë de la flûte et écoutez la mélodie planer au-dessus de l'ensemble.", "tip": "Le souffle traverse les cordes comme un rayon d'aube fendant la brume." },
+        { "name": "Violon", "person": "Violon", "ringHint": "Anime les anneaux II et V", "desc": "Écoutez comment le violon recueille et prolonge la voix de la flûte.", "tip": "L'archet unit le phrasé avec chaleur et lyrisme tendu." },
+        { "name": "Alto", "person": "Alto", "ringHint": "Anime l'anneau harmonique III", "desc": "Concentrez-vous sur le cœur de l'orchestre : l'alto transforme la couleur harmonique.", "tip": "Résonance boisée au centre de l'ensemble, modulant lumière et chaleur." },
+        { "name": "Violoncelle", "person": "Violoncelle", "ringHint": "Anime les anneaux graves IV et VI", "desc": "Partez de la voix la plus grave pour sentir la pulsation que pose le violoncelle.", "tip": "Des graves profonds soutiennent toute la scène comme un battement de cœur." }
+      ]
+    },
+    "projects": {
+      "title": "Projets & Univers",
+      "cta": "Collaborer ↗",
+      "items": [
+        { "tab": "MISOL Tinycert", "status": "Projet pilote", "meta": "60 min · Jusqu'à 10 œuvres", "body": "Réunissez en convention des amis autour d'une même pièce pour monter sur scène ensemble. Ouvert aux membres comme aux invités.", "note": "Un vote par personne pour 5 œuvres, dépouillement public trois mois avant le concert." },
+        { "tab": "Premier Dégel", "status": "En préparation", "meta": "Fév. 2027 · 5 œuvres", "body": "Quand la neige commence à fondre, qu'entendez-vous d'abord ? Création mondiale prévue de « Brise printanière · Pluie douce » de Sirius Navis.", "note": "Création mondiale en préparation — écoutez avec nous le premier dégel." },
+        { "tab": "MISOL · Orbis", "status": "Univers musical", "meta": "Sept Royaumes · Plateforme aux sept anneaux", "body": "Deux cent seize ans plus tard, la neige recouvre les sept anneaux de bronze. Le barde prend la parole et vous invite dans les Sept Royaumes.", "note": "Toundra · Forêt · Collines · Hauts du Lion · Épines · Archives · Temple du Dragon" }
+      ]
+    },
+    "friends": {
+      "title": "Constellation Résonante",
+      "prose": "Chaque étoile possède sa propre voix.",
+      "tabs": ["Constellation", "Globe d'Histoire"],
+      "nebulaIntro": "Faites pivoter la carte 3D et cliquez sur une étoile. Positions schématiques en attente de l'accord des ensembles partenaires.",
+      "globeIntro": "Sélectionnez un repère ou une région schématique. L'or marque les premières empreintes ; le céladon indique les régions des membres (en attente de confirmation).",
+      "nebulaHint": "Glissez pour pivoter la constellation 3D · Survolez une étoile",
+      "globeHint": "Glissez pour tourner · Or = premières empreintes, Céladon = régions schématiques",
+      "legend": ["Tous", "Empreintes", "Régions membres"],
+      "cityLabel": "Premières empreintes",
+      "memberLabel": "Régions des membres (schématique · à confirmer)",
+      "nodes": [
+        { "name": "MISOL", "detail": "MISOL Chamber Orchestra · Fondé en 2016, 70 membres résidents. Direction : Sirius Navis." },
+        { "name": "Ensemble A", "detail": "Siège schématique A | Espace réservé à la biographie et aux réseaux d'un ensemble ami." },
+        { "name": "Ensemble B", "detail": "Siège schématique B | Espace réservé aux concerts représentatifs autorisés." },
+        { "name": "Ensemble C", "detail": "Siège schématique C | Espace réservé aux collaborations confirmées." }
+      ],
+      "cities": ["Thaïlande", "Allemagne", "Russie"],
+      "members": ["Taïwan", "Malaisie", "Hong Kong", "Singapour", "Japon", "Royaume-Uni"]
+    },
+    "contact": {
+      "title": "Jouons ensemble.",
+      "prose": "Envie de rejoindre l'orchestre, d'inviter MISOL ou d'illuminer une étoile amie ? Préparez votre brouillon localement puis copiez-le.",
+      "disclaimer": "Brouillon local · Jamais envoyé automatiquement",
+      "openEpilogue": "Entrer dans l'épilogue · Ruines aux sept anneaux",
+      "copy": "Copier le brouillon",
+      "copied": "Copié dans le presse-papiers",
+      "copyFallback": "Sélectionné — appuyez sur Ctrl / ⌘ + C",
+      "intents": [
+        { "label": "Rejoindre l'ensemble", "template": "Bonjour MISOL Chamber Orchestra ! Je suis ＿＿.\nJ'aimerais rejoindre l'orchestre. Mon instrument est ＿＿,\nmes disponibilités et mon fuseau horaire sont ＿＿.\nContact : ＿＿" },
+        { "label": "Inviter l'orchestre", "template": "Bonjour MISOL Chamber Orchestra ! Je suis ＿＿.\nJ'aimerais inviter MISOL pour ＿＿. Date, lieu et durée : ＿＿ ; budget : ＿＿.\nContact : ＿＿" },
+        { "label": "Échange d'ensembles", "template": "Bonjour MISOL Chamber Orchestra ! Je suis ＿＿.\nJe représente ＿＿ pour la Constellation Résonante. Lien officiel : ＿＿.\nContact : ＿＿" }
+      ]
+    },
+    "epilogue": { "quote": "Puisse ton cœur se souvenir encore de la forme du son.", "join": "Rejoindre MISOL", "invite": "Nous inviter", "listen": "Réécouter", "close": "Retour à la page ↑" },
+    "footer": { "motto": "Puisse ton cœur se souvenir encore de la forme du son.", "epilogue": "Ruines de l'épilogue ✧", "backTop": "Haut de page ↑" }
+  }
+}

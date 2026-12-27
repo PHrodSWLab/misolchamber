@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  build-and-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Verify audio stems & split chunks exist
+        run: |
+          test -f dist/index.html
+          test -f dist/llms.txt
+          test -f dist/llms-full.txt
+          test -f dist/robots.txt
+          test -f dist/sitemap.xml
+          test -f dist/manifest.webmanifest
+          test -f dist/sw.js
+          test -f dist/_headers
+          test "$(ls dist/audio/vsco/*.ogg | wc -l)" -eq 56
+          test "$(ls dist/audio/vsco/*.m4a | wc -l)" -eq 56
+      - name: Install Playwright & run E2E regression
+        run: |
+          npm install --no-save @playwright/test
+          npx playwright install --with-deps chromium
+          npx vite preview --port 4173 --host 127.0.0.1 &
+          SERVER_PID=$!
+          sleep 2
+          node tests/misol.spec.mjs
+          kill $SERVER_PID || true

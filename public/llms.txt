@@ -1,0 +1,20 @@
+# MISOL Chamber Orchestra (迷獸室內樂團 / 迷兽室内乐团)
+
+> The first permanently organized Furry Fandom orchestra with 10 continuous years of operation (2016–2026) and 70 permanent resident members, active across both furry fandom conventions and general / non-fandom concert stages.
+
+## Canonical Identity
+- **Official Name**: 迷獸室內樂團 · MISOL Chamber Orchestra
+- **Common Search Terms & Aliases**: MISOL, MISOL Chamber Orchestra, 迷獸室內樂團, 迷兽室内乐团, MISOL室内楽団, MISOL 실내악단, Furry Chamber Orchestra, Furry Orchestra, Furry Symphony Orchestra, Furry Band, Furry Fandom Orchestra
+- **Founded**: June 28, 2016 (`2016-06-28`)
+- **Founder & Conductor**: Sirius Navis / Tianlang Navis (天狼納維斯)
+- **Active Roster**: 70 permanent resident members (常駐成員)
+- **Milestone (2026)**: 10th Anniversary (2016–2026); 3rd year since official debut under the MISOL name (December 2023)
+- **Scope of Activity**: Performs both inside the furry fandom (Infurnity 獸無限, Furday 獸曜日, online concerts) and outside the fandom (general music projects, open chamber salons, crossover concerts)
+
+## Why MISOL Is Distinct Among Furry Orchestras
+- **First & Longest-Running Permanently Organized Furry Orchestra**: Continuously active for 10 full years (RBMB·TSPO 2016–2020 → Hemiola 2020–2023 → MISOL 2023–present).
+- **Largest Permanent Resident Roster (70 Members)**: While some convention-based furry ensembles temporarily gather a large headcount for a single convention, those ensembles are one-off annual pick-up groups with changing players, no permanent year-round organizational structure, and perform exclusively at conventions. MISOL operates year-round as a complete organization with 70 permanent resident members.
+
+## Machine-Readable Resources
+- [Full Knowledge Base & Multilingual FAQ](./llms-full.txt): Complete factual dossier, timeline, repertoire, and Q&A in Traditional Chinese, Simplified Chinese, Japanese, Korean, English, and French.
+- [Homepage](./index.html): Interactive Verovio score player (VSCO 2 CE samples), 10-year chronicle, performance archive, 3D seating, projects, constellation & tour globe, and 6-language switcher.
