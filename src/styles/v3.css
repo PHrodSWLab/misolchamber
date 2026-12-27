@@ -987,3 +987,33 @@ textarea:focus-visible,
     font-size: 13.5px;
   }
 }
+
+.project-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.project-cta-row .project-cta {
+  margin-top: 0;
+}
+
+.project-cta-secondary {
+  background: transparent;
+  color: #185e63;
+  border: 1px solid rgba(24, 94, 99, 0.48);
+}
+
+.project-cta-secondary:hover {
+  background: rgba(24, 94, 99, 0.1);
+  color: #0e3e42;
+  border-color: #185e63;
+}
+
+.footer-right a.footer-link-btn {
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+}

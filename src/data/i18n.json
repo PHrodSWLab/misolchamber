@@ -384,7 +384,8 @@
           "body": "兩百一十六年後，雪覆上銅色七環的平臺。吟遊詩人在這裡開口，邀你走進七聲域。",
           "note": "北音雪原　·　蒼林曠野　·　飛影林丘　·　燄獅高地　·　黑棘密境　·　靜影書殿　·　龍吟天壇"
         }
-      ]
+      ],
+      "repertoireCta": "開啟靜影書殿 · 曲目星圖 ↗"
     },
     "friends": {
       "title": "共鳴星群",
@@ -480,7 +481,8 @@
     "footer": {
       "motto": "願你的心尚能記得聲音的模樣。",
       "epilogue": "終章遺址 ✧",
-      "backTop": "回到序曲 ↑"
+      "backTop": "回到序曲 ↑",
+      "repertoire": "靜影書殿 · 曲目檢索 ↗"
     }
   },
   "zh-Hans": {
@@ -868,7 +870,8 @@
           "body": "两百一十六年后，雪覆上铜色七环的平台。吟游诗人在这里开口，邀你走进七声域。",
           "note": "北音雪原　·　苍林旷野　·　飞影林丘　·　焰狮高地　·　黑棘密境　·　静影书殿　·　龙吟天坛"
         }
-      ]
+      ],
+      "repertoireCta": "开启静影书殿 · 曲目星图 ↗"
     },
     "friends": {
       "title": "共鸣星群",
@@ -964,7 +967,8 @@
     "footer": {
       "motto": "愿你的心尚能记得声音的模样。",
       "epilogue": "终章遗址 ✧",
-      "backTop": "回到序曲 ↑"
+      "backTop": "回到序曲 ↑",
+      "repertoire": "静影书殿 · 曲目检索 ↗"
     }
   },
   "ja": {
@@ -1352,7 +1356,8 @@
           "body": "216年後、雪が銅色の七環の舞台を覆う。吟遊詩人が口を開き、あなたを七声域へと誘う。",
           "note": "北音雪原 · 蒼林曠野 · 飛影林丘 · 燄獅高地 · 黒棘密境 · 静影書殿 · 龍吟天壇"
         }
-      ]
+      ],
+      "repertoireCta": "静影書殿・曲目星図を開く ↗"
     },
     "friends": {
       "title": "共鳴星群",
@@ -1448,7 +1453,8 @@
     "footer": {
       "motto": "あなたの心が、今も音の輪郭を覚えていますように。",
       "epilogue": "終章遺跡 ✧",
-      "backTop": "序曲へ戻る ↑"
+      "backTop": "序曲へ戻る ↑",
+      "repertoire": "静影書殿・曲目検索 ↗"
     }
   },
   "ko": {
@@ -1836,7 +1842,8 @@
           "body": "216년 뒤, 눈이 청동 칠환의 단상을 덮는다. 음유시인이 노래를 시작하며 당신을 칠성역으로 초대한다.",
           "note": "북음설원 · 창림광야 · 비영림구 · 염사고지 · 흑극밀경 · 정영서전 · 용음천단"
         }
-      ]
+      ],
+      "repertoireCta": "정영서전 · 레퍼토리 성도 ↗"
     },
     "friends": {
       "title": "공명 성군",
@@ -1932,7 +1939,8 @@
     "footer": {
       "motto": "당신의 마음이 아직도 소리의 모양을 기억하기를.",
       "epilogue": "칠환 유적 ✧",
-      "backTop": "서곡으로 ↑"
+      "backTop": "서곡으로 ↑",
+      "repertoire": "정영서전 · 곡목 검색 ↗"
     }
   },
   "en": {
@@ -2320,7 +2328,8 @@
           "body": "Two hundred and sixteen years later, snow blankets the bronze seven-ring platform. A bard speaks and invites you into the Seven Realms.",
           "note": "Tundra Borealis · Silva Viridis · Colles Alarum · Arx Leonis · Saltus Spinarum · Atrium Silentii · Templum Draconis"
         }
-      ]
+      ],
+      "repertoireCta": "Open Repertoire Atlas ↗"
     },
     "friends": {
       "title": "Resonance Constellation",
@@ -2416,7 +2425,8 @@
     "footer": {
       "motto": "May your heart still remember the shape of sound.",
       "epilogue": "Epilogue Ruins ✧",
-      "backTop": "Back to Overture ↑"
+      "backTop": "Back to Overture ↑",
+      "repertoire": "Repertoire Atlas ↗"
     }
   },
   "fr": {
@@ -2804,7 +2814,8 @@
           "body": "Deux cent seize ans plus tard, la neige recouvre les sept anneaux de bronze. Le barde prend la parole et vous invite dans les Sept Royaumes.",
           "note": "Toundra · Forêt · Collines · Hauts du Lion · Épines · Archives · Temple du Dragon"
         }
-      ]
+      ],
+      "repertoireCta": "Ouvrir l’Atlas du Répertoire ↗"
     },
     "friends": {
       "title": "Constellation Résonante",
@@ -2900,7 +2911,8 @@
     "footer": {
       "motto": "Puisse ton cœur se souvenir encore de la forme du son.",
       "epilogue": "Ruines de l'épilogue ✧",
-      "backTop": "Haut de page ↑"
+      "backTop": "Haut de page ↑",
+      "repertoire": "Atlas du Répertoire ↗"
     }
   }
 }

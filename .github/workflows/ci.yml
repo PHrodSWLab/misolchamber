@@ -19,6 +19,7 @@ jobs:
       - name: Verify audio stems & split chunks exist
         run: |
           test -f dist/index.html
+          test -f dist/repertoire.html
           test -f dist/llms.txt
           test -f dist/llms-full.txt
           test -f dist/robots.txt

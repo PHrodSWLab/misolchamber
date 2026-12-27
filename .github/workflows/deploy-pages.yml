@@ -36,6 +36,7 @@ jobs:
       - name: Verify required static & AIO assets
         run: |
           test -f dist/index.html
+          test -f dist/repertoire.html
           test -f dist/llms.txt
           test -f dist/llms-full.txt
           test -f dist/robots.txt

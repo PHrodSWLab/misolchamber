@@ -1002,7 +1002,10 @@ function selectProject(idx) {
     <p>${escapeHtml(pLoc.body)}</p>
     <p class="project-meta">${escapeHtml(pLoc.meta)}</p>
     <p>${escapeHtml(pLoc.note)}</p>
-    <a href="#join" class="project-cta">${escapeHtml(pDict?.cta || '洽談合作 ↗')}</a>
+    <div class="project-cta-row">
+      <a href="#join" class="project-cta">${escapeHtml(pDict?.cta || '洽談合作 ↗')}</a>
+      ${idx === 0 ? `<a href="./repertoire.html" class="project-cta project-cta-secondary">${escapeHtml(pDict?.repertoireCta || '開啟靜影書殿 · 曲目星圖 ↗')}</a>` : ''}
+    </div>
   `;
 
   if (!isLightMode) {
@@ -1722,6 +1725,7 @@ function applyLanguage(lang) {
   setText('#closeEpilogueBtn', d.epilogue.close);
 
   setText('.footer-motto', d.footer.motto);
+  setText('#footerRepertoireLink', d.footer.repertoire);
   setText('#footerEpilogueBtn', d.footer.epilogue);
   setText('.back-top', d.footer.backTop);
 }
