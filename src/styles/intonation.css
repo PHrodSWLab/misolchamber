@@ -1073,12 +1073,57 @@ a { color: inherit; text-decoration: none; }
 }
 .report-frame canvas { display: block; width: 100%; height: auto; }
 
-/* Toast */
+/* Live Mic RMS Meter & Octave Stepper */
+.mic-meter-wrap {
+  width: 72px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.mic-meter-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--jade), var(--ok));
+  transition: width 0.06s linear;
+}
+.oct-ctrl {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.oct-ctrl .stepper-btn {
+  width: 24px;
+  height: 24px;
+  font-size: 13px;
+  border-radius: 7px;
+}
+.oct-display {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--accent);
+  min-width: 34px;
+  text-align: center;
+}
+.select-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+@media (max-width: 600px) {
+  .select-grid-3 { grid-template-columns: 1fr; }
+}
+
+/* Toast (positioned top-center so it never obscures pitch chart or stand dock) */
 .toast {
   position: fixed;
   left: 50%;
-  bottom: 84px;
-  transform: translate(-50%, 14px);
+  top: 68px;
+  transform: translate(-50%, -12px);
   opacity: 0;
   pointer-events: none;
   z-index: 80;

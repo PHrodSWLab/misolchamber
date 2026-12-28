@@ -127,6 +127,9 @@ export const INTONATION_I18N = {
     simLabel: '試拉示範',
     liveLabel: '實拉',
     wakeLockHint: '螢幕保持常亮中',
+    lblMicSens: '麥克風靈敏度',
+    micSensOpts: ["近距防噪","譜架標準","高靈敏 (1.5m+)"],
+    headphoneTip: '同時開啟長音與麥克風時，建議配戴耳機以免長音回授干擾偵測',
   },
   'zh-Hans': {
     metaTitle: '北音雪原 · 音准冰镜｜MISOL Chamber Orchestra 盲测音准与纯律长音台',
@@ -248,6 +251,9 @@ export const INTONATION_I18N = {
     simLabel: '试拉示范',
     liveLabel: '实拉',
     wakeLockHint: '屏幕保持常亮中',
+    lblMicSens: '麦克风灵敏度',
+    micSensOpts: ["近距防噪","谱架标准","高灵敏 (1.5m+)"],
+    headphoneTip: '同时开启长音与麦克风时，建议佩戴耳机以免长音回授干扰检测',
   },
   ja: {
     metaTitle: '北音雪原 · 音準氷鏡｜MISOL Chamber Orchestra ブラインド音程鏡＆純正律ドローン',
@@ -369,6 +375,9 @@ export const INTONATION_I18N = {
     simLabel: '試奏デモ',
     liveLabel: '実奏',
     wakeLockHint: '画面常時点灯中',
+    lblMicSens: 'マイク感度',
+    micSensOpts: ["近距離","譜面台標準","高感度 (1.5m+)"],
+    headphoneTip: 'ドローンとマイクの同時使用時は、回り込み防止のためイヤホン推奨です',
   },
   ko: {
     metaTitle: '북음설원 · 음정빙경｜MISOL Chamber Orchestra 블라인드 음정 거울 & 순정률 드론',
@@ -490,6 +499,9 @@ export const INTONATION_I18N = {
     simLabel: '시뮬',
     liveLabel: '실연',
     wakeLockHint: '화면 켜짐 유지 중',
+    lblMicSens: '마이크 감도',
+    micSensOpts: ["근거리","보면대 표준","고감도 (1.5m+)"],
+    headphoneTip: '드론과 마이크를 동시에 쓸 때는 피드백 방지를 위해 이어폰 사용을 권장합니다',
   },
   en: {
     metaTitle: 'Speculum Boreale · Blind Intonation Mirror | MISOL Chamber Orchestra',
@@ -611,6 +623,9 @@ export const INTONATION_I18N = {
     simLabel: 'Demo',
     liveLabel: 'Take',
     wakeLockHint: 'Screen kept awake',
+    lblMicSens: 'Mic sensitivity',
+    micSensOpts: ["Near (low noise)","Stand (default)","High (1.5m+)"],
+    headphoneTip: 'Use headphones when running drone + mic together to avoid feedback',
   },
   fr: {
     metaTitle: 'Speculum Boreale · Miroir de Justesse | MISOL Chamber Orchestra',
@@ -732,5 +747,8 @@ export const INTONATION_I18N = {
     simLabel: 'Démo',
     liveLabel: 'Prise',
     wakeLockHint: 'Écran maintenu actif',
+    lblMicSens: 'Sensibilité micro',
+    micSensOpts: ["Proche","Pupitre (défaut)","Haute (1.5m+)"],
+    headphoneTip: 'Utilisez un casque avec le bourdon et le micro pour éviter tout larsen',
   },
 };

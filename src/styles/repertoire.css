@@ -1502,3 +1502,137 @@ svg { display: block; flex-shrink: 0; }
     gap: 8px;
   }
 }
+
+/* ============================================================
+   Sirius Arrangement Desk (Option A: Transparent 4-Tier Wishes)
+   ============================================================ */
+.sirius-panel {
+  margin-top: 8px;
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  background:
+    radial-gradient(ellipse 60% 70% at 90% 0%, rgba(155, 245, 244, 0.08), transparent 65%),
+    var(--surface);
+  border: 1px solid var(--accent-border);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.sirius-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+.sirius-kicker {
+  font-family: var(--font-display);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: var(--accent);
+  text-transform: uppercase;
+  margin-bottom: 3px;
+}
+.sirius-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text);
+}
+.sirius-lead {
+  margin: 4px 0 0;
+  font-size: 12.5px;
+  color: var(--text-muted);
+  max-width: 680px;
+  line-height: 1.55;
+}
+.sirius-inst-pill {
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--sage-bg);
+  border: 1px solid var(--sage-border);
+  color: var(--sage);
+  font-size: 12px;
+  font-weight: 600;
+  max-width: 100%;
+}
+.sirius-tiers-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+.sirius-tier-card {
+  text-align: left;
+  padding: 13px 14px;
+  border-radius: var(--radius-md);
+  background: var(--surface-inset);
+  border: 1px solid var(--border);
+  color: var(--text-soft);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  transition: border-color 0.16s ease, background 0.16s ease, transform 0.12s ease;
+}
+.sirius-tier-card:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-1px);
+}
+.sirius-tier-card.is-selected {
+  background: var(--accent-bg);
+  border-color: var(--accent);
+  box-shadow: 0 0 18px rgba(222, 193, 142, 0.16);
+}
+.sirius-tier-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+.sirius-tier-name {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--text);
+}
+.sirius-tier-card.is-selected .sirius-tier-name { color: var(--accent); }
+.sirius-tier-price {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--sage);
+  white-space: nowrap;
+}
+.sirius-tier-eta {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--accent);
+}
+.sirius-tier-desc {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+.sirius-form-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+.sirius-form-row .input-ctrl {
+  flex: 1;
+  min-width: 240px;
+}
+.sirius-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+@media (max-width: 900px) {
+  .sirius-tiers-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .sirius-panel { padding: 14px; }
+  .sirius-tiers-grid { grid-template-columns: 1fr; }
+}

@@ -85,6 +85,9 @@
           <div class="stage-status-wrap">
             <span id="stage-dot" class="status-dot" aria-hidden="true"></span>
             <span id="stage-status" class="stage-status">冰鏡待機中 — 準備好用耳朵聽見真實音準</span>
+            <div id="mic-meter-wrap" class="mic-meter-wrap hidden" aria-hidden="true">
+              <div id="mic-meter-fill" class="mic-meter-fill"></div>
+            </div>
           </div>
           <div class="stage-actions">
             <button type="button" id="btn-reveal-now" class="btn btn-accent hidden">❄ 立即顯影</button>
@@ -205,7 +208,14 @@
                   <button type="button" id="scale-minor-btn">小調</button>
                 </div>
               </div>
-              <span id="tonic-hz-readout" class="readout-mono">D3 = 147.50 Hz</span>
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+                <div class="oct-ctrl" role="group" aria-label="八度選擇">
+                  <button type="button" id="oct-dec" class="stepper-btn" aria-label="降低八度">−</button>
+                  <span id="oct-display" class="oct-display">Oct 3</span>
+                  <button type="button" id="oct-inc" class="stepper-btn" aria-label="提高八度">＋</button>
+                </div>
+                <span id="tonic-hz-readout" class="readout-mono">D3 = 147.50 Hz</span>
+              </div>
             </div>
             <div id="tonic-grid" class="tonic-grid"></div>
           </div>
@@ -300,7 +310,7 @@
             </button>
           </div>
 
-          <div class="select-grid-2">
+          <div class="select-grid-3">
             <div>
               <label for="sel-silence" class="field-label" id="lbl-silence">停弓多久自動顯影</label>
               <select id="sel-silence" class="select-ctrl">
@@ -316,6 +326,14 @@
                 <option value="5">±5 音分（職業嚴格）</option>
                 <option value="8" selected>±8 音分（進階推薦）</option>
                 <option value="14">±14 音分（日常寬鬆）</option>
+              </select>
+            </div>
+            <div>
+              <label for="sel-mic-sens" class="field-label" id="lbl-mic-sens">麥克風靈敏度</label>
+              <select id="sel-mic-sens" class="select-ctrl">
+                <option value="near">近距防噪</option>
+                <option value="stand" selected>譜架標準</option>
+                <option value="high">高靈敏 (1.5m+)</option>
               </select>
             </div>
           </div>

@@ -383,6 +383,7 @@ const tr = () => REPERTOIRE_I18N[currentLang] || REPERTOIRE_I18N['zh-Hant'];
     studioOpen: false,
     bridgeOpen: false,
     visibleCount: 12,
+    siriusTier: "free",
     drawerTab: "rules",
     instFamily: "all",
     tapMode: "include",       // "include" | "optional" | "exclude"
@@ -821,11 +822,24 @@ const tr = () => REPERTOIRE_I18N[currentLang] || REPERTOIRE_I18N['zh-Hant'];
       exactCat = `For_${partsStr}`;
     }
 
+    let singleMultiCat = null;
     if (sel.length === 1 && sel[0][1] === 1 && eff.sizeFilter === "1") {
       const m = INST_META[sel[0][0]];
       if (m) {
         cats.push({ cat: m.solo, display: `${m.name}獨奏` + (m.approx ? `→${m.approx}` : "") });
         qTerms.push(m.aliases[0], "solo");
+      }
+    } else if (sel.length === 1 && sel[0][1] >= 2) {
+      const [id, c] = sel[0];
+      const m = INST_META[id];
+      const plSlug = m ? (m.imslpPl || (id === "tin_whistle" ? "recorders" : id === "hulusi" ? "flutes" : "")) : "";
+      if (m && plSlug) {
+        singleMultiCat = `For_${c}_${plSlug}`;
+        cats.push({ cat: singleMultiCat, display: `${c}× ${m.name} (For ${c} ${plSlug.replace(/_/g, " ")})` });
+        qTerms.push(`${c} ${plSlug.replace(/_/g, " ")}`);
+      } else if (m) {
+        cats.push({ cat: m.feat, display: m.name + (m.approx ? `→${m.approx}` : "") });
+        qTerms.push(`${c} ${m.aliases[0]}`);
       }
     } else {
       sel.forEach(([id, c]) => {
@@ -876,7 +890,7 @@ const tr = () => REPERTOIRE_I18N[currentLang] || REPERTOIRE_I18N['zh-Hant'];
 
     const intersectUrl = buildImslpUrl(posNames, negNames, "intersect");
     const walkerUrl = buildImslpUrl(posNames, negNames, "walker");
-    const exactUrl = (exactCat && (sel.length >= 2 || total >= 2))
+    const exactUrl = (exactCat && exactCat !== singleMultiCat && (sel.length >= 2 || total >= 2))
       ? buildImslpUrl([exactCat, ...extraCats.map(c => c.cat)], negNames, "intersect")
       : null;
     const relaxedUrl = posNames.length >= 3 ? buildImslpUrl(posNames.slice(0, -1), negNames, "intersect") : null;
@@ -1488,6 +1502,31 @@ const tr = () => REPERTOIRE_I18N[currentLang] || REPERTOIRE_I18N['zh-Hant'];
 
   function resetVisibleCount() { state.visibleCount = 12; }
 
+  function renderSiriusDesk(eff) {
+    const d = tr();
+    const sumEl = $("sirius-inst-summary");
+    if (sumEl) {
+      const selStr = formatParts(eff ? eff.selected : state.selected);
+      sumEl.textContent = selStr
+        ? `${d.siriusInstPrefix || "目前編制："}${selStr}`
+        : (d.siriusInstEmpty || "目前編制：未指定樂器");
+    }
+    const grid = $("sirius-tiers-grid");
+    if (grid && Array.isArray(d.siriusTiers)) {
+      grid.innerHTML = d.siriusTiers.map((t) => {
+        const on = state.siriusTier === t.id;
+        return `<button type="button" role="radio" aria-checked="${on}" data-sirius-tier="${esc(t.id)}" class="sirius-tier-card ${on ? "is-selected" : ""}">
+          <div class="sirius-tier-top">
+            <span class="sirius-tier-name">${esc(t.name)}</span>
+            <span class="sirius-tier-price">${esc(t.price)}</span>
+          </div>
+          <div class="sirius-tier-eta">${esc(t.eta)}</div>
+          <div class="sirius-tier-desc">${esc(t.desc)}</div>
+        </button>`;
+      }).join("");
+    }
+  }
+
   function renderMain() {
     const { parsed, eff, list, isSoft } = runSearch();
     latestParsed = parsed;
@@ -1499,17 +1538,20 @@ const tr = () => REPERTOIRE_I18N[currentLang] || REPERTOIRE_I18N['zh-Hant'];
     }
     renderVisualPanels(eff);
     renderSplitPanel(eff, isSoft ? [] : list);
+    renderSiriusDesk(eff);
 
     const total = getAllWorks().length;
+    const d = tr();
+    const jumpSiriusLabel = d.siriusJumpBtn || "✦ 向天狼星許願編曲";
     $("status-pill").textContent = isSoft ? `近似推薦 ${list.length} 首` : `${list.length} / ${total} 首`;
     const banner = $("fallback-banner");
     banner.classList.toggle("hidden", !isSoft);
-    if (isSoft) banner.innerHTML = `<strong>本地 ${total} 首精選中沒有完全吻合這組條件的作品</strong> — 已先列出最接近的候選；要查全站 26 萬+ 作品請直接點上方「<strong>直看經典曲目表 ↗</strong>」。`;
+    if (isSoft) banner.innerHTML = `<strong>本地 ${total} 首精選中沒有完全吻合這組條件的作品</strong> — 已先列出最接近的候選；要查全站 26 萬+ 作品請點上方「<strong>直看經典曲目表 ↗</strong>」，或 <button type="button" id="btn-jump-sirius" class="btn btn-sm btn-tinycert" style="margin-left:6px">${esc(jumpSiriusLabel)}</button>`;
 
     const shown = list.slice(0, state.visibleCount);
     $("results-area").innerHTML = shown.length
       ? shown.map(renderCard).join("")
-      : `<div class="empty-state"><h3>本地精選庫暫時沒有符合的曲目</h3><p>建議調高「容許缺員」、改把缺席樂器設為「≈ 可缺」，或直接點上方 IMSLP 經典版直通車。</p><button type="button" class="btn btn-sage" id="btn-empty-relax">一鍵放寬為最多缺 2 聲部</button></div>`;
+      : `<div class="empty-state"><h3>本地精選庫暫時沒有符合的曲目</h3><p>建議調高「容許缺員」、改把缺席樂器設為「≈ 可缺」，或直接點上方 IMSLP 經典版直通車。</p><div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button type="button" class="btn btn-sage" id="btn-empty-relax">一鍵放寬為最多缺 2 聲部</button><button type="button" class="btn btn-tinycert" id="btn-jump-sirius">${esc(jumpSiriusLabel)}</button></div></div>`;
 
     const moreBar = $("results-more-bar");
     if (moreBar) {
@@ -1960,10 +2002,47 @@ const tr = () => REPERTOIRE_I18N[currentLang] || REPERTOIRE_I18N['zh-Hant'];
     // Results actions
     $("results-area").addEventListener("click", e => {
       if (e.target.closest("#btn-empty-relax")) { state.matchMode = "flex"; state.maxMissing = 2; syncAll(); return; }
+      if (e.target.closest("#btn-jump-sirius")) {
+        const sp = $("sirius-wish-panel");
+        if (sp) sp.scrollIntoView({ behavior: "smooth", block: "center" });
+        return;
+      }
       const pb = e.target.closest("[data-play-key]"); if (pb) { playKeyPreview(pb.dataset.playKey); return; }
       const sb = e.target.closest("[data-toggle-set]");
       if (sb) { const id = sb.dataset.toggleSet, i = setlistIds.indexOf(id); if (i === -1) { setlistIds.push(id); showToast("已加入排練單"); } else { setlistIds.splice(i, 1); showToast("已移出排練單"); } saveSetlist(); renderSetlist(); renderMain(); }
     });
+    if ($("fallback-banner")) {
+      $("fallback-banner").addEventListener("click", e => {
+        if (e.target.closest("#btn-jump-sirius")) {
+          const sp = $("sirius-wish-panel");
+          if (sp) sp.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+      });
+    }
+    if ($("sirius-tiers-grid")) {
+      $("sirius-tiers-grid").addEventListener("click", e => {
+        const b = e.target.closest("[data-sirius-tier]");
+        if (!b) return;
+        state.siriusTier = b.dataset.siriusTier;
+        renderSiriusDesk();
+      });
+    }
+    if ($("btn-copy-sirius-wish")) {
+      $("btn-copy-sirius-wish").addEventListener("click", () => {
+        const d = tr();
+        const tier = (d.siriusTiers || []).find(t => t.id === state.siriusTier) || (d.siriusTiers && d.siriusTiers[0]);
+        const selStr = formatParts(state.selected) || "(未指定 / TBD)";
+        const note = ($("sirius-wish-input") && $("sirius-wish-input").value.trim()) || "(曲名／需求待補充)";
+        const lines = [
+          "【MISOL · 天狼星編曲許願 / Sirius Arrangement Request】",
+          `編制 / Instrumentation: ${selStr}`,
+          `方案 / Tier: ${tier ? `${tier.name} (${tier.price} · ${tier.eta})` : state.siriusTier}`,
+          `需求備註 / Notes: ${note}`,
+          "聯絡方式 / Contact: ＿＿",
+        ];
+        copyText(lines.join("\n"), d.siriusCopied || "已複製天狼星編曲許願草稿");
+      });
+    }
     if ($("results-more-bar")) {
       $("results-more-bar").addEventListener("click", e => {
         if (e.target.closest("#btn-load-more")) { state.visibleCount += 18; renderMain(); return; }
@@ -2193,6 +2272,13 @@ const tr = () => REPERTOIRE_I18N[currentLang] || REPERTOIRE_I18N['zh-Hant'];
     setText("btn-copy-md", d.copyMdBtn);
     setText("btn-print-setlist", d.printSetlistBtn);
     setText("btn-clear-setlist", d.clearSetlistBtn);
+    setText("sirius-kicker", d.siriusKicker);
+    setText("sirius-title", d.siriusTitle);
+    setText("sirius-lead", d.siriusLead);
+    const swInput = $("sirius-wish-input");
+    if (swInput && d.siriusInputPlaceholder) swInput.placeholder = d.siriusInputPlaceholder;
+    setText("btn-copy-sirius-wish", d.siriusCopyBtn);
+    setText("btn-sirius-contact", d.siriusContactBtn);
     setText("footer-note-text", d.footerNote);
 
     syncChrome();

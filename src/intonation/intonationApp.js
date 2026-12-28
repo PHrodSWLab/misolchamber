@@ -115,6 +115,7 @@ import { INTONATION_I18N, SUPPORTED_LANGS } from './intonationI18n.js';
     droneOn: false,
     droneVoice: 'glass',
     droneVol: 0.32,
+    micSens: 'stand',
     dsInterval: 'P5',
     dsUseJI: true,
     micActive: false,
@@ -134,6 +135,8 @@ import { INTONATION_I18N, SUPPORTED_LANGS } from './intonationI18n.js';
     hoverX: null,
   };
 
+  const MIC_RMS_THRESHOLDS = { near: 0.020, stand: 0.011, high: 0.0055 };
+
   let audioCtx = null;
   let masterLimiter = null;
   let droneNodes = null;
@@ -145,6 +148,11 @@ import { INTONATION_I18N, SUPPORTED_LANGS } from './intonationI18n.js';
   let recordedChunks = [];
   let rafId = null;
   let simTimers = [];
+  let simOscs = [];
+  let idealTimers = [];
+  let idealOscs = [];
+  let analysisCache = { key: '', result: null };
+  let headphoneTipShown = false;
   let simPresetIndex = 0;
   let wakeLock = null;
   let lastCanvasTapMs = 0;
@@ -161,6 +169,7 @@ import { INTONATION_I18N, SUPPORTED_LANGS } from './intonationI18n.js';
       if (['ji', 'pyth', 'et'].includes(raw.temperament)) state.temperament = raw.temperament;
       if (['glass', 'pure', 'warm', 'cello'].includes(raw.droneVoice)) state.droneVoice = raw.droneVoice;
       if (typeof raw.droneVol === 'number' && raw.droneVol >= 0.05 && raw.droneVol <= 0.8) state.droneVol = raw.droneVol;
+      if (['near', 'stand', 'high'].includes(raw.micSens)) state.micSens = raw.micSens;
       if ([5, 8, 14].includes(raw.toleranceCents)) state.toleranceCents = raw.toleranceCents;
       if ([0, 800, 1200, 1800].includes(raw.silenceDelayMs)) state.silenceDelayMs = raw.silenceDelayMs;
     } catch {}
@@ -177,6 +186,7 @@ import { INTONATION_I18N, SUPPORTED_LANGS } from './intonationI18n.js';
           temperament: state.temperament,
           droneVoice: state.droneVoice,
           droneVol: state.droneVol,
+          micSens: state.micSens,
           toleranceCents: state.toleranceCents,
           silenceDelayMs: state.silenceDelayMs,
         })
@@ -355,7 +365,8 @@ import { INTONATION_I18N, SUPPORTED_LANGS } from './intonationI18n.js';
     let rms = 0;
     for (let i = 0; i < n; i++) rms += buf[i] * buf[i];
     rms = Math.sqrt(rms / n);
-    if (rms < 0.011) return { hz: null, rms, prob: 0 };
+    const rmsFloor = MIC_RMS_THRESHOLDS[state.micSens] || 0.011;
+    if (rms < rmsFloor) return { hz: null, rms, prob: 0 };
 
     const half = Math.floor(n / 2);
     const minTau = Math.max(16, Math.floor(sampleRate / 1800));
@@ -489,6 +500,10 @@ import { INTONATION_I18N, SUPPORTED_LANGS } from './intonationI18n.js';
       state.droneOn = true;
       syncWakeLock();
       syncControlsUI();
+      if (state.micActive && !headphoneTipShown) {
+        headphoneTipShown = true;
+        showToast(tr().headphoneTip);
+      }
     } catch (err) {
       showToast(err.message);
     }
@@ -531,6 +546,15 @@ import { INTONATION_I18N, SUPPORTED_LANGS } from './intonationI18n.js';
     });
   }
 
+  function stopIdealPlayback() {
+    idealTimers.forEach((t) => clearTimeout(t));
+    idealTimers = [];
+    idealOscs.forEach((o) => {
+      try { o.stop(); o.disconnect(); } catch {}
+    });
+    idealOscs = [];
+  }
+
   function playSinglePureNote(midiInt, durSec = 1.0, tonicPc = state.tonicPc, tempId = state.temperament, a4 = state.a4Hz) {
     try {
       const ctx = ensureAudioCtx();
@@ -560,6 +584,11 @@ import { INTONATION_I18N, SUPPORTED_LANGS } from './intonationI18n.js';
       g2.connect(flt);
       flt.connect(gain);
       gain.connect(masterLimiter || ctx.destination);
+      idealOscs.push(osc, osc2);
+      osc.onended = () => {
+        [osc, osc2, flt, g2, gain].forEach((n) => { try { n.disconnect(); } catch {} });
+        idealOscs = idealOscs.filter((x) => x !== osc && x !== osc2);
+      };
       osc.start(now);
       osc2.start(now);
       osc.stop(now + durSec + 0.04);
@@ -568,6 +597,15 @@ import { INTONATION_I18N, SUPPORTED_LANGS } from './intonationI18n.js';
   }
 
   /* ========== 7. 樂句微距分段與診斷引擎 ========== */
+  function getCachedAnalysis(tk) {
+    if (!tk) return { smoothed: [], segments: [], stats: null };
+    const key = `${tk.id}|${state.tonicPc}|${state.scaleMode}|${state.temperament}|${state.toleranceCents}`;
+    if (analysisCache.key === key && analysisCache.result) return analysisCache.result;
+    const res = analyzePhrase(tk.frames, state.tonicPc, state.scaleMode, state.temperament, tk.a4Hz);
+    analysisCache = { key, result: res };
+    return res;
+  }
+
   function analyzePhrase(frames, tonicPc, scaleMode, tempId, a4Hz) {
     if (!frames.length) return { smoothed: [], segments: [], stats: null };
 
@@ -766,7 +804,12 @@ import { INTONATION_I18N, SUPPORTED_LANGS } from './intonationI18n.js';
       if (state.mode === 'blind') startEphemeralRecorder();
       syncWakeLock();
       syncControlsUI();
-      showToast(state.mode === 'blind' ? tr().statusListeningRec : tr().statusLive);
+      if (state.droneOn && !headphoneTipShown) {
+        headphoneTipShown = true;
+        showToast(tr().headphoneTip);
+      } else {
+        showToast(state.mode === 'blind' ? tr().statusListeningRec : tr().statusLive);
+      }
     } catch {
       showToast('Mic permission unavailable — try Demo Phrase');
     }
@@ -781,6 +824,8 @@ import { INTONATION_I18N, SUPPORTED_LANGS } from './intonationI18n.js';
     if (analyser) { try { analyser.disconnect(); } catch {} analyser = null; }
     if (micStream) { micStream.getTracks().forEach((t) => t.stop()); micStream = null; }
     state.liveRms = 0;
+    const fill = $('mic-meter-fill');
+    if (fill) fill.style.width = '0%';
     if (state.phase === 'listening') state.phase = state.activeTake ? 'revealed' : 'idle';
     syncWakeLock();
     syncControlsUI();
@@ -791,6 +836,11 @@ import { INTONATION_I18N, SUPPORTED_LANGS } from './intonationI18n.js';
     analyser.getFloatTimeDomainData(timeBuf);
     const { hz, rms } = detectPitchYIN(timeBuf, audioCtx.sampleRate);
     state.liveRms = state.liveRms * 0.7 + rms * 0.3;
+    const fill = $('mic-meter-fill');
+    if (fill) {
+      const pct = Math.min(100, Math.round(state.liveRms * 520));
+      fill.style.width = `${pct}%`;
+    }
 
     if (hz) {
       const midi = hzToMidi(hz, state.a4Hz);
@@ -846,13 +896,19 @@ import { INTONATION_I18N, SUPPORTED_LANGS } from './intonationI18n.js';
   function stopSimulation() {
     simTimers.forEach((t) => clearTimeout(t));
     simTimers = [];
+    simOscs.forEach((o) => {
+      try { o.stop(); o.disconnect(); } catch {}
+    });
+    simOscs = [];
     state.simRunning = false;
+    state.liveRms = 0;
     syncWakeLock();
     syncControlsUI();
   }
 
   function runViolinSimulation() {
     if (state.micActive) stopMic();
+    stopIdealPlayback();
     stopSimulation();
 
     try {
@@ -910,6 +966,11 @@ import { INTONATION_I18N, SUPPORTED_LANGS } from './intonationI18n.js';
         osc.connect(flt);
         flt.connect(g);
         g.connect(masterLimiter || ctx.destination);
+        simOscs.push(osc, lfo);
+        osc.onended = () => {
+          [osc, lfo, lfoG, flt, g].forEach((n) => { try { n.disconnect(); } catch {} });
+          simOscs = simOscs.filter((x) => x !== osc && x !== lfo);
+        };
         osc.start(startAudio);
         lfo.start(startAudio);
         osc.stop(startAudio + durSec + 0.03);
@@ -1394,6 +1455,10 @@ import { INTONATION_I18N, SUPPORTED_LANGS } from './intonationI18n.js';
   }
 
   function renderLoop(nowMs) {
+    if (document.hidden && !state.micActive && !state.simRunning) {
+      rafId = null;
+      return;
+    }
     pollMicrophone(nowMs);
     drawBackdrop(ctx2d, cssW, cssH, nowMs, state.liveRms);
 
@@ -1414,7 +1479,7 @@ import { INTONATION_I18N, SUPPORTED_LANGS } from './intonationI18n.js';
       renderPitchPlot(ctx2d, { x: 0, y: 12, w: cssW, h: cssH - 12 }, state.liveRing, state.tonicPc, state.scaleMode, state.temperament, state.a4Hz, 1, null, true, null);
     } else if (isRevealedPlot) {
       const tk = state.activeTake;
-      const re = analyzePhrase(tk.frames, state.tonicPc, state.scaleMode, state.temperament, tk.a4Hz);
+      const re = getCachedAnalysis(tk);
       legend.classList.remove('hidden');
       $('legend-target-name').textContent = `${getTempShort()} (${getKeyLabel()})`;
       renderPitchPlot(ctx2d, { x: 0, y: 12, w: cssW, h: cssH - 12 }, tk.frames, state.tonicPc, state.scaleMode, state.temperament, tk.a4Hz, state.revealProgress, state.hoverX, false, re.stats);
@@ -1439,7 +1504,7 @@ import { INTONATION_I18N, SUPPORTED_LANGS } from './intonationI18n.js';
     const W = 1200;
     const H = 680;
 
-    const re = analyzePhrase(tk.frames, state.tonicPc, state.scaleMode, state.temperament, tk.a4Hz);
+    const re = getCachedAnalysis(tk);
     const st = re.stats;
     if (!st) return;
 
@@ -1596,7 +1661,7 @@ import { INTONATION_I18N, SUPPORTED_LANGS } from './intonationI18n.js';
       bar.classList.add('hidden');
       return;
     }
-    const re = analyzePhrase(tk.frames, state.tonicPc, state.scaleMode, state.temperament, tk.a4Hz);
+    const re = getCachedAnalysis(tk);
     const st = re.stats;
     if (!st) { bar.classList.add('hidden'); return; }
 
@@ -1670,6 +1735,7 @@ import { INTONATION_I18N, SUPPORTED_LANGS } from './intonationI18n.js';
     const micBtn = $('btn-mic-toggle');
     $('mic-btn-label').textContent = state.micActive ? d.btnMicStop : d.btnMicStart;
     micBtn.className = state.micActive ? 'btn btn-danger' : 'btn btn-jade';
+    if ($('mic-meter-wrap')) $('mic-meter-wrap').classList.toggle('hidden', !state.micActive);
 
     $('drone-active-badge').classList.toggle('hidden', !state.droneOn);
     $('drone-icon').textContent = state.droneOn ? '■' : '▶';
@@ -1680,6 +1746,7 @@ import { INTONATION_I18N, SUPPORTED_LANGS } from './intonationI18n.js';
     $('scale-minor-btn').className = state.scaleMode === 'minor' ? 'is-jade' : '';
 
     const labels = state.scaleMode === 'minor' ? TONIC_LABELS_MINOR : TONIC_LABELS_MAJOR;
+    if ($('oct-display')) $('oct-display').textContent = `Oct ${state.tonicOct}`;
     $('tonic-hz-readout').textContent = `${midiToName(getTonicDroneMidi())} = ${getTonicDroneFreq().toFixed(2)} Hz`;
     $('tonic-grid').innerHTML = labels.map((n, pc) => {
       const on = state.tonicPc === pc;
@@ -1730,6 +1797,7 @@ import { INTONATION_I18N, SUPPORTED_LANGS } from './intonationI18n.js';
     });
     $('sel-silence').value = String(state.silenceDelayMs);
     $('sel-tolerance').value = String(state.toleranceCents);
+    if ($('sel-mic-sens')) $('sel-mic-sens').value = state.micSens;
 
     // Sticky Stand Dock sync
     const dockDrone = $('dock-drone');
@@ -1834,8 +1902,12 @@ import { INTONATION_I18N, SUPPORTED_LANGS } from './intonationI18n.js';
     setText('temp-et-desc', d.tempETDesc);
     setText('lbl-silence', d.lblSilence);
     setText('lbl-tol', d.lblTol);
+    setText('lbl-mic-sens', d.lblMicSens);
     Array.from($('sel-silence').options).forEach((o, i) => { if (d.silenceOpts[i]) o.textContent = d.silenceOpts[i]; });
     Array.from($('sel-tolerance').options).forEach((o, i) => { if (d.tolOpts[i]) o.textContent = d.tolOpts[i]; });
+    if ($('sel-mic-sens') && Array.isArray(d.micSensOpts)) {
+      Array.from($('sel-mic-sens').options).forEach((o, i) => { if (d.micSensOpts[i]) o.textContent = d.micSensOpts[i]; });
+    }
     setText('lbl-hist-title', d.histTitle);
 
     setText('report-modal-title', d.reportTitle);
@@ -1918,10 +1990,19 @@ import { INTONATION_I18N, SUPPORTED_LANGS } from './intonationI18n.js';
       const b = e.target.closest('[data-tonic]');
       if (!b) return;
       state.tonicPc = parseInt(b.dataset.tonic, 10);
-      state.tonicOct = 3;
       updateDronePitchSmooth();
       syncControlsUI();
       renderAnalysisBar();
+    });
+    if ($('oct-dec')) $('oct-dec').addEventListener('click', () => {
+      state.tonicOct = Math.max(1, state.tonicOct - 1);
+      updateDronePitchSmooth();
+      syncControlsUI();
+    });
+    if ($('oct-inc')) $('oct-inc').addEventListener('click', () => {
+      state.tonicOct = Math.min(5, state.tonicOct + 1);
+      updateDronePitchSmooth();
+      syncControlsUI();
     });
 
     $('ds-interval-grid').addEventListener('click', (e) => {
@@ -1975,6 +2056,10 @@ import { INTONATION_I18N, SUPPORTED_LANGS } from './intonationI18n.js';
     }));
     $('sel-silence').addEventListener('change', (e) => { state.silenceDelayMs = parseInt(e.target.value, 10) || 0; savePrefs(); });
     $('sel-tolerance').addEventListener('change', (e) => { state.toleranceCents = parseInt(e.target.value, 10) || 8; savePrefs(); renderAnalysisBar(); });
+    if ($('sel-mic-sens')) $('sel-mic-sens').addEventListener('change', (e) => {
+      state.micSens = ['near', 'stand', 'high'].includes(e.target.value) ? e.target.value : 'stand';
+      savePrefs();
+    });
 
     $('btn-play-ram').addEventListener('click', () => {
       if (!state.activeTake || !state.activeTake.audioUrl) return;
@@ -1982,10 +2067,12 @@ import { INTONATION_I18N, SUPPORTED_LANGS } from './intonationI18n.js';
     });
     $('btn-play-ideal').addEventListener('click', () => {
       if (!state.activeTake) return;
-      const re = analyzePhrase(state.activeTake.frames, state.tonicPc, state.scaleMode, state.temperament, state.activeTake.a4Hz);
+      stopIdealPlayback();
+      const re = getCachedAnalysis(state.activeTake);
       if (!re.segments.length) return;
       re.segments.forEach((seg, i) => {
-        setTimeout(() => playSinglePureNote(seg.midiInt, 0.72, state.tonicPc, state.temperament, state.activeTake.a4Hz), i * 520);
+        const tid = setTimeout(() => playSinglePureNote(seg.midiInt, 0.72, state.tonicPc, state.temperament, state.activeTake.a4Hz), i * 520);
+        idealTimers.push(tid);
       });
     });
 
@@ -2009,12 +2096,14 @@ import { INTONATION_I18N, SUPPORTED_LANGS } from './intonationI18n.js';
     $('note-segments-list').addEventListener('click', (e) => {
       const b = e.target.closest('[data-play-seg]');
       if (!b) return;
+      stopIdealPlayback();
       const m = parseInt(b.dataset.playSeg, 10);
       playSinglePureNote(m, 1.1);
       showToast(`${midiToName(m)} (${getTargetRatio(m)})`);
     });
 
     $('btn-clear-trace').addEventListener('click', () => {
+      stopIdealPlayback();
       state.activeTake = null;
       state.phase = state.micActive ? 'listening' : 'idle';
       renderAnalysisBar();
@@ -2027,6 +2116,7 @@ import { INTONATION_I18N, SUPPORTED_LANGS } from './intonationI18n.js';
       if (!b) return;
       const found = state.history.find((t) => t.id === b.dataset.loadTake);
       if (found) {
+        stopIdealPlayback();
         state.activeTake = found;
         state.phase = 'revealed';
         triggerCinematicReveal();
@@ -2083,7 +2173,23 @@ import { INTONATION_I18N, SUPPORTED_LANGS } from './intonationI18n.js';
       }
     });
 
-    document.addEventListener('visibilitychange', syncWakeLock);
+    document.addEventListener('visibilitychange', () => {
+      syncWakeLock();
+      if (!document.hidden && !rafId) {
+        rafId = requestAnimationFrame(renderLoop);
+      }
+    });
+    window.addEventListener('pagehide', () => {
+      stopIdealPlayback();
+      stopSimulation();
+      stopDrone(true);
+      if (state.micActive) stopMic();
+      if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+      if (wakeLock) { try { wakeLock.release(); } catch {} wakeLock = null; }
+      state.history.forEach((tk) => {
+        if (tk && tk.audioUrl) { try { URL.revokeObjectURL(tk.audioUrl); } catch {} }
+      });
+    });
     window.addEventListener('resize', resizeCanvas);
   }
 
