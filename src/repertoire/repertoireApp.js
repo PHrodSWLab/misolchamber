@@ -2125,6 +2125,8 @@ const tr = () => REPERTOIRE_I18N[currentLang] || REPERTOIRE_I18N['zh-Hant'];
     setSel(".brand-title", d.brandTitle);
     setSel(".brand-sub", d.brandSub);
     setText("back-main-link", d.backMain);
+    setText("to-intonation-link", d.toIntonation);
+    setText("footer-intonation-link", d.footerIntonation);
     setSel("#btn-open-setlist > span:first-child", d.setlistBtn);
     setText("btn-open-guide", d.guideBtn);
     setText("btn-open-settings", d.settingsBtn);

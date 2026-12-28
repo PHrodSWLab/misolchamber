@@ -14,6 +14,7 @@ export default defineConfig({
       input: {
         main: resolve(__dirname, 'index.html'),
         repertoire: resolve(__dirname, 'repertoire.html'),
+        intonation: resolve(__dirname, 'intonation.html'),
       },
       output: {
         manualChunks(id) {

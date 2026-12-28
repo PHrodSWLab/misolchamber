@@ -482,7 +482,8 @@
       "motto": "願你的心尚能記得聲音的模樣。",
       "epilogue": "終章遺址 ✧",
       "backTop": "回到序曲 ↑",
-      "repertoire": "靜影書殿 · 曲目檢索 ↗"
+      "repertoire": "靜影書殿 · 曲目檢索 ↗",
+      "intonation": "北音雪原 · 音準冰鏡 ↗"
     }
   },
   "zh-Hans": {
@@ -968,7 +969,8 @@
       "motto": "愿你的心尚能记得声音的模样。",
       "epilogue": "终章遗址 ✧",
       "backTop": "回到序曲 ↑",
-      "repertoire": "静影书殿 · 曲目检索 ↗"
+      "repertoire": "静影书殿 · 曲目检索 ↗",
+      "intonation": "北音雪原 · 音准冰镜 ↗"
     }
   },
   "ja": {
@@ -1454,7 +1456,8 @@
       "motto": "あなたの心が、今も音の輪郭を覚えていますように。",
       "epilogue": "終章遺跡 ✧",
       "backTop": "序曲へ戻る ↑",
-      "repertoire": "静影書殿・曲目検索 ↗"
+      "repertoire": "静影書殿・曲目検索 ↗",
+      "intonation": "北音雪原・音準氷鏡 ↗"
     }
   },
   "ko": {
@@ -1940,7 +1943,8 @@
       "motto": "당신의 마음이 아직도 소리의 모양을 기억하기를.",
       "epilogue": "칠환 유적 ✧",
       "backTop": "서곡으로 ↑",
-      "repertoire": "정영서전 · 곡목 검색 ↗"
+      "repertoire": "정영서전 · 곡목 검색 ↗",
+      "intonation": "북음설원 · 음정빙경 ↗"
     }
   },
   "en": {
@@ -2426,7 +2430,8 @@
       "motto": "May your heart still remember the shape of sound.",
       "epilogue": "Epilogue Ruins ✧",
       "backTop": "Back to Overture ↑",
-      "repertoire": "Repertoire Atlas ↗"
+      "repertoire": "Repertoire Atlas ↗",
+      "intonation": "Intonation Mirror ↗"
     }
   },
   "fr": {
@@ -2912,7 +2917,8 @@
       "motto": "Puisse ton cœur se souvenir encore de la forme du son.",
       "epilogue": "Ruines de l'épilogue ✧",
       "backTop": "Haut de page ↑",
-      "repertoire": "Atlas du Répertoire ↗"
+      "repertoire": "Atlas du Répertoire ↗",
+      "intonation": "Miroir de Justesse ↗"
     }
   }
 }

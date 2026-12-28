@@ -1726,6 +1726,7 @@ function applyLanguage(lang) {
 
   setText('.footer-motto', d.footer.motto);
   setText('#footerRepertoireLink', d.footer.repertoire);
+  setText('#footerIntonationLink', d.footer.intonation);
   setText('#footerEpilogueBtn', d.footer.epilogue);
   setText('.back-top', d.footer.backTop);
 }
