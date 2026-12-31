@@ -1393,11 +1393,13 @@ function initEpilogue() {
           if (!epilogueOpenedOnce && window.scrollY > 1200 && isAtPageBottom()) {
             clearTimeout(epilogueAutoTimer);
             epilogueAutoTimer = window.setTimeout(() => {
-              if (epilogueSentinelInView && !epilogueOpenedOnce && isAtPageBottom()) {
+              const activeEl = document.activeElement;
+              const userBusyInContact = activeEl && activeEl.closest?.('#join, footer');
+              if (epilogueSentinelInView && !epilogueOpenedOnce && isAtPageBottom() && !userBusyInContact) {
                 epilogueOpenedOnce = true;
                 openEpilogue();
               }
-            }, 1500);
+            }, 2600);
           }
         });
       },
@@ -1410,11 +1412,13 @@ function initEpilogue() {
         if (epilogueOpenedOnce || !isAtPageBottom() || window.scrollY <= 1200) return;
         clearTimeout(epilogueAutoTimer);
         epilogueAutoTimer = window.setTimeout(() => {
-          if (!epilogueOpenedOnce && isAtPageBottom()) {
+          const activeEl = document.activeElement;
+          const userBusyInContact = activeEl && activeEl.closest?.('#join, footer');
+          if (!epilogueOpenedOnce && isAtPageBottom() && !userBusyInContact) {
             epilogueOpenedOnce = true;
             openEpilogue();
           }
-        }, 1500);
+        }, 2600);
       },
       { passive: true }
     );
@@ -1478,47 +1482,57 @@ function initChrome() {
   const ring = $('#cursorRing');
   if (window.matchMedia('(hover: hover) and (pointer: fine)').matches && !isLightMode) {
     let rx = 0, ry = 0, tx = 0, ty = 0, visible = false;
+    const follow = () => {
+      rx += (tx - rx) * 0.2;
+      ry += (ty - ry) * 0.2;
+      ring.style.transform = `translate3d(${rx}px, ${ry}px, 0) translate(-50%, -50%)`;
+      if (Math.hypot(tx - rx, ty - ry) > 0.45 && visible) {
+        cursorRafId = requestAnimationFrame(follow);
+      } else {
+        cursorRafId = 0;
+      }
+    };
     window.addEventListener('pointermove', (e) => {
       tx = e.clientX;
       ty = e.clientY;
-      dot.style.left = `${tx}px`;
-      dot.style.top = `${ty}px`;
+      dot.style.transform = `translate3d(${tx}px, ${ty}px, 0) translate(-50%, -50%)`;
       if (!visible) {
         visible = true;
+        rx = tx;
+        ry = ty;
+        ring.style.transform = `translate3d(${rx}px, ${ry}px, 0) translate(-50%, -50%)`;
         dot.style.opacity = '1';
         ring.style.opacity = '1';
       }
       const interactive = e.target.closest('a, button, summary, select, input, .flip-card, g.note, .era-col, #armillaryCanvas, #stage3dCanvas, #nebulaCanvas, #globeCanvas');
       ring.classList.toggle('is-hover', Boolean(interactive));
-    });
-    const follow = () => {
-      rx += (tx - rx) * 0.16;
-      ry += (ty - ry) * 0.16;
-      ring.style.left = `${rx}px`;
-      ring.style.top = `${ry}px`;
-      requestAnimationFrame(follow);
-    };
-    requestAnimationFrame(follow);
+      if (!cursorRafId) cursorRafId = requestAnimationFrame(follow);
+    }, { passive: true });
     document.addEventListener('mouseleave', () => {
       dot.style.opacity = '0';
       ring.style.opacity = '0';
       visible = false;
+      if (cursorRafId) {
+        cancelAnimationFrame(cursorRafId);
+        cursorRafId = 0;
+      }
     });
   }
 }
 
 function initMotionChoreography() {
   const veil = $('#overtureVeil');
-  if (isLightMode) {
+  const reduced = reducedQuery.matches;
+  if (isLightMode || reduced) {
     if (veil) veil.style.display = 'none';
     return;
   }
 
   const tl = gsap.timeline({ onComplete: () => { if (veil) veil.style.display = 'none'; } });
-  tl.fromTo('.overture-mark', { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: 0.45, ease: 'power2.out' })
-    .to('#overtureVeil', { opacity: 0, duration: 0.65, ease: 'power3.inOut' }, '+=0.15')
-    .from('.hero-reveal', { y: 24, opacity: 0, duration: 0.85, stagger: 0.08, ease: 'power3.out' }, '-=0.45')
-    .from('#armillaryWrap', { scale: 0.92, opacity: 0, duration: 1.05, ease: 'power3.out' }, '-=0.85');
+  tl.fromTo('.overture-mark', { opacity: 0, scale: 0.96 }, { opacity: 1, scale: 1, duration: 0.24, ease: 'power2.out' })
+    .to('#overtureVeil', { opacity: 0, duration: 0.36, ease: 'power3.out' }, '+=0.06')
+    .from('.hero-reveal', { y: 18, opacity: 0, duration: 0.68, stagger: 0.06, ease: 'expo.out', clearProps: 'opacity,transform' }, '-=0.26')
+    .from('#armillaryWrap', { scale: 0.95, opacity: 0, duration: 0.78, ease: 'expo.out', clearProps: 'opacity,transform' }, '-=0.62');
 
   ScrollTrigger.create({
     trigger: '#opening',
@@ -1530,22 +1544,23 @@ function initMotionChoreography() {
 
   $$('.reveal-up').forEach((el) => {
     gsap.from(el, {
-      y: 26,
+      y: 18,
       opacity: 0,
-      duration: 0.82,
+      duration: 0.66,
       ease: 'power3.out',
-      scrollTrigger: { trigger: el, start: 'top 86%', once: true },
+      clearProps: 'opacity,transform',
+      scrollTrigger: { trigger: el, start: 'top 89%', once: true },
     });
   });
 
-  // Animated draw-in of the 3 horizontal bronze timeline lines (image.png style!)
+  // Animated draw-in of the 3 horizontal bronze timeline lines (refined exponential deceleration)
   ScrollTrigger.create({
     trigger: '#chronicleSpread',
-    start: 'top 78%',
+    start: 'top 80%',
     once: true,
     onEnter: () => {
-      gsap.from('.era-line', { scaleX: 0, transformOrigin: 'left', duration: 0.95, stagger: 0.18, ease: 'power3.out' });
-      gsap.from('.era-diamond', { scale: 0, rotation: 0, duration: 0.65, stagger: 0.18, ease: 'back.out(1.7)' });
+      gsap.from('.era-line', { scaleX: 0, transformOrigin: 'left', duration: 0.85, stagger: 0.14, ease: 'expo.out', clearProps: 'transform' });
+      gsap.from('.era-diamond', { scale: 0.3, opacity: 0, duration: 0.52, stagger: 0.14, ease: 'power3.out', clearProps: 'opacity,transform' });
     },
   });
 }
